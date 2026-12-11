@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="bib-container header__inner">
+    <!-- Menu compact (mobile) -->
+    <button
+      mat-icon-button
+      class="header__burger"
+      type="button"
+      [matMenuTriggerFor]="mobileMenu"
+      aria-label="Ouvrir le menu de navigation"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #mobileMenu="matMenu">
+      @for (item of nav(); track item.route) {
+        <a mat-menu-item [routerLink]="item.route">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </mat-menu>
+
+    <app-brand-logo />
+
+    <!-- Navigation principale (desktop) -->
+    <nav class="header__nav" aria-label="Navigation principale">
+      @for (item of nav(); track item.route) {
+        <a
+          mat-button
+          class="header__link"
+          [routerLink]="item.route"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          ariaCurrentWhenActive="page"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="header__actions">
+      <app-theme-toggle />
+      <ng-content />
+    </div>
+  </div>
+</header>

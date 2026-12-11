@@ -1,0 +1,91 @@
+.sg {
+  display: grid;
+  gap: var(--bib-space-12);
+  padding-block: var(--bib-space-12);
+}
+
+.sg__swatches,
+.sg__covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--bib-space-3);
+  margin: 0 0 var(--bib-space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.sg__swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-2);
+  font-size: var(--bib-text-xs);
+}
+
+.sg__chip {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-sm);
+}
+
+.sg__cover {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 2 / 3;
+  padding: var(--bib-space-3);
+  border-radius: var(--bib-radius-xs) var(--bib-radius-md) var(--bib-radius-md) var(--bib-radius-xs);
+  box-shadow: var(--bib-shadow-md);
+  color: var(--bib-on-cover);
+  font-family: var(--bib-font-display);
+}
+
+.sg__display {
+  font-family: var(--bib-font-display);
+  font-size: var(--bib-text-4xl);
+  font-style: italic;
+  line-height: var(--bib-leading-tight);
+}
+
+.sg__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bib-space-3);
+  margin-bottom: var(--bib-space-4);
+}
+
+.sg__badge {
+  padding: 2px var(--bib-space-3);
+  border-radius: var(--bib-radius-pill);
+  font-size: var(--bib-text-sm);
+  font-weight: var(--bib-weight-medium);
+
+  &[data-ton='success'] {
+    background: var(--bib-color-success-soft);
+    color: var(--bib-color-success);
+  }
+  &[data-ton='info'] {
+    background: var(--bib-color-info-soft);
+    color: var(--bib-color-info);
+  }
+  &[data-ton='warning'] {
+    background: var(--bib-color-warning-soft);
+    color: var(--bib-color-warning);
+  }
+  &[data-ton='danger'] {
+    background: var(--bib-color-danger-soft);
+    color: var(--bib-color-danger);
+  }
+  &[data-ton='neutral'] {
+    background: var(--bib-color-neutral-soft);
+    color: var(--bib-color-text-muted);
+  }
+}
+
+.sg__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--bib-space-6);
+  align-items: start;
+}

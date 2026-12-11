@@ -1,0 +1,87 @@
+<h2 mat-dialog-title>{{ data.livre ? 'Modifier le livre' : 'Ajouter un livre' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
+  <mat-dialog-content>
+    <div class="bib-form-grid">
+      <mat-form-field appearance="outline" class="bib-form-grid__full">
+        <mat-label>Titre</mat-label>
+        <input matInput formControlName="titre" />
+        <mat-error>{{ messageErreurChamp(form.controls.titre) }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>ISBN</mat-label>
+        <input matInput formControlName="isbn" placeholder="978…" />
+        <mat-hint>10 ou 13 chiffres</mat-hint>
+        <mat-error>{{ messageErreurChamp(form.controls.isbn) }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Année de publication</mat-label>
+        <input matInput type="number" formControlName="annee_publication" />
+        <mat-error>{{ messageErreurChamp(form.controls.annee_publication) }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="bib-form-grid__full">
+        <mat-label>Auteurs</mat-label>
+        <mat-select formControlName="auteurs" multiple>
+          @for (a of auteurs(); track a.id_auteur) {
+            <mat-option [value]="a.id_auteur">{{ a.prenom }} {{ a.nom }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Au moins un auteur</mat-hint>
+        <mat-error>Choisissez au moins un auteur</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Catégorie</mat-label>
+        <mat-select formControlName="id_categorie">
+          <mat-option [value]="null">Aucune</mat-option>
+          @for (c of categories(); track c.id_categorie) {
+            <mat-option [value]="c.id_categorie">{{ c.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Éditeur</mat-label>
+        <mat-select formControlName="id_editeur">
+          <mat-option [value]="null">Aucun</mat-option>
+          @for (e of editeurs(); track e.id_editeur) {
+            <mat-option [value]="e.id_editeur">{{ e.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="bib-form-grid__full">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" formControlName="description"></textarea>
+      </mat-form-field>
+
+      <mat-slide-toggle formControlName="en_vente" class="bib-form-grid__full vente">
+        Proposer ce livre à la vente
+      </mat-slide-toggle>
+
+      @if (enVente()) {
+        <mat-form-field appearance="outline">
+          <mat-label>Prix de vente</mat-label>
+          <input matInput type="number" min="0" step="0.5" formControlName="prix_vente" />
+          <span matSuffix class="suffixe">{{ devise }}</span>
+          <mat-error>{{ messageErreurChamp(form.controls.prix_vente) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Stock disponible à la vente</mat-label>
+          <input matInput type="number" min="0" formControlName="stock_vente" />
+          <mat-error>{{ messageErreurChamp(form.controls.stock_vente) }}</mat-error>
+        </mat-form-field>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Annuler</button>
+    <button mat-flat-button type="submit" [disabled]="enregistrement()">
+      {{ enregistrement() ? 'Enregistrement…' : data.livre ? 'Enregistrer' : 'Ajouter' }}
+    </button>
+  </mat-dialog-actions>
+</form>

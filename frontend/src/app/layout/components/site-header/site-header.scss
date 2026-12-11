@@ -1,0 +1,49 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--bib-header-height);
+  border-bottom: 1px solid var(--bib-color-border);
+  background: color-mix(in srgb, var(--bib-color-bg) 85%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-4);
+  height: 100%;
+}
+
+.header__nav {
+  display: none;
+  gap: var(--bib-space-1);
+  margin-left: var(--bib-space-4);
+}
+
+// On passe par le token Material : une simple règle `color` serait écrasée.
+.header__link {
+  --mat-button-text-label-text-color: var(--bib-color-text-muted);
+
+  &.is-active {
+    --mat-button-text-label-text-color: var(--bib-color-text);
+    background: var(--bib-color-neutral-soft);
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-2);
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .header__burger {
+    display: none;
+  }
+
+  .header__nav {
+    display: flex;
+  }
+}

@@ -1,0 +1,163 @@
+<header class="bib-page-header">
+  <h1>Mon panier</h1>
+  <p>Les achats sont réglés au retrait ; les réservations sont gratuites.</p>
+</header>
+
+@if (resultat(); as res) {
+  <!-- Écran de confirmation après validation -->
+  <section class="succes bib-panel" role="status">
+    <span class="succes__icone"><mat-icon aria-hidden="true">task_alt</mat-icon></span>
+    <h2>Merci, votre panier est validé !</h2>
+    @if (res.commande; as c) {
+      <p>
+        Commande <strong>n° {{ c.id_commande }}</strong> enregistrée pour
+        <strong>{{ c.montant_total | prix }}</strong>. Vous serez prévenu de son avancement.
+      </p>
+    }
+    @if (res.reservations.length) {
+      <p>
+        {{ pluriel(res.reservations.length, 'réservation') }} créée{{
+          res.reservations.length > 1 ? 's' : ''
+        }}
+        : nous vous préviendrons dès qu’un exemplaire sera mis de côté.
+      </p>
+    }
+    <div class="succes__actions">
+      @if (res.commande; as c) {
+        <a mat-flat-button [routerLink]="['/espace/commandes', c.id_commande]"
+          >Suivre ma commande</a
+        >
+      }
+      @if (res.reservations.length) {
+        <a mat-stroked-button routerLink="/espace/reservations">Mes réservations</a>
+      }
+      <a mat-button routerLink="/catalogue" (click)="nouveauPanier()">Continuer mes recherches</a>
+    </div>
+  </section>
+} @else if (chargement.error()) {
+  <app-empty-state variante="erreur" icone="cloud_off" titre="Votre panier n’a pas pu être chargé">
+    <button mat-stroked-button type="button" (click)="chargement.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!panier()) {
+  <app-list-skeleton [nombre]="2" />
+} @else if (lignes().length === 0) {
+  <app-empty-state
+    icone="shopping_bag"
+    titre="Votre panier est vide"
+    message="Ajoutez des livres depuis le catalogue pour les acheter ou les réserver."
+  >
+    <a mat-flat-button routerLink="/catalogue">Explorer le catalogue</a>
+  </app-empty-state>
+} @else {
+  <div class="panier">
+    <h2 class="visually-hidden">Articles du panier</h2>
+    <ul class="bib-list" aria-label="Articles du panier">
+      @for (l of lignes(); track l.id_livre) {
+        <li class="ligne" [class.is-busy]="ligneEnCours() === l.id_livre">
+          <app-book-cover
+            class="ligne__cover"
+            taille="sm"
+            [titre]="l.livre.titre"
+            [idCategorie]="l.livre.id_categorie"
+          />
+
+          <div class="ligne__infos">
+            <h3 class="ligne__titre">
+              <a [routerLink]="['/catalogue', l.id_livre]">{{ l.livre.titre }}</a>
+            </h3>
+            <p class="ligne__auteurs">{{ l.livre.auteurs | auteurs }}</p>
+
+            <mat-button-toggle-group
+              class="ligne__type"
+              [value]="l.type_action"
+              [disabled]="ligneEnCours() === l.id_livre"
+              (change)="changerType(l, $event.value)"
+              [attr.aria-label]="'Type d’action pour ' + l.livre.titre"
+              hideSingleSelectionIndicator
+            >
+              <mat-button-toggle value="achat" [disabled]="l.livre.prix_vente === null">
+                <mat-icon>shopping_bag</mat-icon> Achat
+              </mat-button-toggle>
+              <mat-button-toggle value="reservation"
+                ><mat-icon>bookmark</mat-icon> Réservation</mat-button-toggle
+              >
+            </mat-button-toggle-group>
+          </div>
+
+          <div class="ligne__droite">
+            @if (l.type_action === 'achat') {
+              <div class="quantite" role="group" [attr.aria-label]="'Quantité de ' + l.livre.titre">
+                <button
+                  mat-icon-button
+                  type="button"
+                  aria-label="Diminuer la quantité"
+                  [disabled]="l.quantite <= 1 || ligneEnCours() === l.id_livre"
+                  (click)="changerQuantite(l, -1)"
+                >
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span class="quantite__valeur" aria-live="polite">{{ l.quantite }}</span>
+                <button
+                  mat-icon-button
+                  type="button"
+                  aria-label="Augmenter la quantité"
+                  [matTooltip]="l.quantite >= l.livre.stock_vente ? 'Stock maximum atteint' : ''"
+                  [disabled]="l.quantite >= l.livre.stock_vente || ligneEnCours() === l.id_livre"
+                  (click)="changerQuantite(l, 1)"
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+              <span class="ligne__prix">{{ l.sous_total | prix }}</span>
+              <span class="ligne__unitaire">{{ l.livre.prix_vente | prix }} l’unité</span>
+            } @else {
+              <span class="ligne__gratuit">À retirer à la bibliothèque</span>
+            }
+            <button
+              mat-icon-button
+              type="button"
+              class="ligne__retirer"
+              [attr.aria-label]="'Retirer ' + l.livre.titre + ' du panier'"
+              matTooltip="Retirer"
+              [disabled]="ligneEnCours() === l.id_livre"
+              (click)="retirer(l)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <aside class="recap bib-panel" aria-labelledby="titre-recap">
+      <h2 id="titre-recap" class="recap__titre">Récapitulatif</h2>
+      <dl>
+        <div class="recap__ligne">
+          <dt>Achats</dt>
+          <dd>{{ pluriel(nbArticlesAchat(), 'article') }}</dd>
+        </div>
+        <div class="recap__ligne">
+          <dt>Réservations</dt>
+          <dd>{{ nbReservations() }}</dd>
+        </div>
+        <div class="recap__ligne recap__total">
+          <dt>Total à régler</dt>
+          <dd>{{ panier()?.total ?? 0 | prix }}</dd>
+        </div>
+      </dl>
+      <button
+        mat-flat-button
+        type="button"
+        class="recap__valider"
+        [disabled]="validation()"
+        (click)="valider()"
+      >
+        {{ validation() ? 'Validation…' : 'Valider le panier' }}
+      </button>
+      <p class="recap__note">
+        <mat-icon aria-hidden="true">info</mat-icon>
+        Le paiement s’effectue au comptoir lors du retrait de votre commande.
+      </p>
+    </aside>
+  </div>
+}

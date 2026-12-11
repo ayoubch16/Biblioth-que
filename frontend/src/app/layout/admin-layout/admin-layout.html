@@ -1,0 +1,74 @@
+<mat-sidenav-container class="admin" autosize>
+  <mat-sidenav
+    class="admin__sidenav"
+    [class.is-rail]="rail()"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="!isMobile() || mobileOpen()"
+    (closedStart)="mobileOpen.set(false)"
+  >
+    <!-- Logo dans la navigation : tout le contenu de la barre latérale est dans un landmark -->
+    <nav aria-label="Navigation administration">
+      <div class="admin__brand">
+        <app-brand-logo link="/admin" [compact]="rail()" />
+        @if (!rail()) {
+          <span class="admin__badge">Admin</span>
+        }
+      </div>
+
+      @for (group of nav; track group.titre) {
+        @if (!rail()) {
+          <p class="admin__group">{{ group.titre }}</p>
+        } @else {
+          <hr class="admin__sep" />
+        }
+        @for (item of group.items; track item.route) {
+          <a
+            class="admin__link"
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            ariaCurrentWhenActive="page"
+            [matTooltip]="item.label"
+            [matTooltipDisabled]="!rail()"
+            matTooltipPosition="right"
+            [attr.aria-label]="rail() ? item.label : null"
+            (click)="onNavigate()"
+          >
+            <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
+            @if (!rail()) {
+              <span>{{ item.label }}</span>
+            }
+          </a>
+        }
+      }
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="admin__content">
+    <header class="admin__toolbar">
+      <button
+        mat-icon-button
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-label]="
+          isMobile() ? 'Ouvrir le menu' : rail() ? 'Déplier le menu' : 'Replier le menu'
+        "
+      >
+        <mat-icon>{{
+          isMobile() ? 'menu' : rail() ? 'left_panel_open' : 'left_panel_close'
+        }}</mat-icon>
+      </button>
+      <a class="admin__public-link" routerLink="/">
+        <mat-icon aria-hidden="true">open_in_new</mat-icon>
+        <span>Voir le site</span>
+      </a>
+      <span class="admin__spacer"></span>
+      <app-theme-toggle />
+      <app-user-menu />
+    </header>
+
+    <main id="contenu" class="admin__main" tabindex="-1">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

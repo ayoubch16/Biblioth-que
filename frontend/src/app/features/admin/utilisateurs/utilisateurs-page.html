@@ -1,0 +1,153 @@
+<header class="bib-page-header entete">
+  <div>
+    <h1>Utilisateurs</h1>
+    <p>
+      Comptes des adhérents et des administrateurs. Un compte n’est jamais supprimé : il est
+      désactivé.
+    </p>
+  </div>
+  <button mat-flat-button type="button" (click)="ouvrir()">
+    <mat-icon>person_add</mat-icon>
+    Créer un compte
+  </button>
+</header>
+
+<div class="bib-toolbar">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher (nom, e-mail)</mat-label>
+    <input matInput type="search" [formControl]="recherche" />
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Rôle</mat-label>
+    <mat-select [value]="role()" (selectionChange)="filtrerRole($event.value)">
+      <mat-option [value]="null">Tous</mat-option>
+      <mat-option value="adherent">Adhérents</mat-option>
+      <mat-option value="admin">Administrateurs</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-button-toggle-group
+    [value]="actif()"
+    (change)="filtrerActif($event.value)"
+    aria-label="Filtrer par statut"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="tous">Tous</mat-button-toggle>
+    <mat-button-toggle value="actifs">Actifs</mat-button-toggle>
+    <mat-button-toggle value="inactifs">Désactivés</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+@if (resultats.error()) {
+  <app-empty-state
+    variante="erreur"
+    icone="cloud_off"
+    titre="Les comptes n’ont pas pu être chargés"
+  >
+    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!resultats.hasValue()) {
+  <app-list-skeleton [nombre]="5" />
+} @else {
+  @let page = resultats.value();
+  <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
+    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Utilisateurs">
+      <ng-container matColumnDef="personne">
+        <th mat-header-cell *matHeaderCellDef>Utilisateur</th>
+        <td mat-cell *matCellDef="let u; table: page.items">
+          <div class="personne" [class.is-inactif]="!u.actif">
+            <app-avatar [personne]="u" [taille]="36" />
+            <div>
+              <span class="personne__nom">{{ u.prenom }} {{ u.nom }}</span>
+              <span class="personne__email">{{ u.email }}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>Rôle</th>
+        <td mat-cell *matCellDef="let u; table: page.items" data-label="Rôle">
+          @if (u.role === 'admin') {
+            <app-status-badge ton="primary" icone="admin_panel_settings">Admin</app-status-badge>
+          } @else {
+            <app-status-badge ton="info" icone="person">Adhérent</app-status-badge>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="telephone">
+        <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+        <td mat-cell *matCellDef="let u; table: page.items" data-label="Téléphone" class="bib-num">
+          {{ u.telephone ?? '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="inscription">
+        <th mat-header-cell *matHeaderCellDef>Inscrit le</th>
+        <td mat-cell *matCellDef="let u; table: page.items" data-label="Inscrit le" class="bib-num">
+          {{ u.date_inscription | date: 'd MMM y' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let u; table: page.items" data-label="Statut">
+          @if (u.actif) {
+            <app-status-badge ton="success" icone="check_circle">Actif</app-status-badge>
+          } @else {
+            <app-status-badge ton="neutral" icone="block">Désactivé</app-status-badge>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <td mat-cell *matCellDef="let u; table: page.items" class="bib-actions">
+          <button
+            mat-icon-button
+            type="button"
+            matTooltip="Modifier"
+            [attr.aria-label]="'Modifier ' + u.prenom + ' ' + u.nom"
+            (click)="ouvrir(u)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-button
+            type="button"
+            [class.danger]="u.actif"
+            [disabled]="
+              ligneEnCours() === u.id_utilisateur || u.id_utilisateur === moi()?.id_utilisateur
+            "
+            [matTooltip]="
+              u.id_utilisateur === moi()?.id_utilisateur
+                ? 'Vous ne pouvez pas désactiver votre propre compte'
+                : ''
+            "
+            (click)="basculer(u)"
+          >
+            <mat-icon>{{ u.actif ? 'person_off' : 'person_check' }}</mat-icon>
+            {{ u.actif ? 'Désactiver' : 'Réactiver' }}
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+      <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="colonnes.length">
+          <app-empty-state icone="group_off" titre="Aucun compte ne correspond" />
+        </td>
+      </tr>
+    </table>
+    <mat-paginator
+      [length]="page.total"
+      [pageIndex]="page.page - 1"
+      [pageSize]="page.size"
+      [hidePageSize]="true"
+      (page)="changerPage($event)"
+      aria-label="Pagination des utilisateurs"
+    />
+  </div>
+}

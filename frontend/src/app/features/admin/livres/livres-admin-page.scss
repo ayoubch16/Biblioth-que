@@ -1,0 +1,61 @@
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bib-space-4);
+}
+
+.is-reloading {
+  opacity: 0.6;
+  transition: opacity var(--bib-duration) var(--bib-ease);
+}
+
+.livre {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+  padding-block: var(--bib-space-2);
+}
+
+.livre__cover {
+  width: 36px;
+  flex: none;
+}
+
+.livre__titre {
+  display: block;
+  color: var(--bib-color-text);
+  font-weight: var(--bib-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--bib-color-primary);
+  }
+}
+
+.livre__auteurs {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.mono {
+  font-family: var(--bib-font-mono);
+  font-size: var(--bib-text-xs);
+}
+
+.stock {
+  margin-left: var(--bib-space-1);
+  font-size: var(--bib-text-xs);
+  color: var(--bib-color-text-muted);
+
+  &.is-rupture {
+    color: var(--bib-color-danger);
+    font-weight: var(--bib-weight-semibold);
+  }
+}
+
+.danger {
+  --mat-menu-item-label-text-color: var(--bib-color-danger);
+  --mat-menu-item-icon-color: var(--bib-color-danger);
+}

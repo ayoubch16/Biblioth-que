@@ -1,0 +1,94 @@
+<section class="comptoir" aria-labelledby="titre-retour">
+  <header class="comptoir__entete">
+    <span class="comptoir__icone" aria-hidden="true"><mat-icon>assignment_return</mat-icon></span>
+    <div>
+      <h2 id="titre-retour">Enregistrer un retour</h2>
+      <p>L’amende de retard éventuelle est calculée automatiquement.</p>
+    </div>
+  </header>
+
+  <form (submit)="$event.preventDefault(); chercher()" novalidate>
+    <mat-form-field appearance="outline" class="champ-retour">
+      <mat-label>Code-barres de l’exemplaire rendu</mat-label>
+      <mat-icon matPrefix>barcode_scanner</mat-icon>
+      <input
+        #champCode
+        matInput
+        class="code"
+        placeholder="BIB-004-01"
+        autocomplete="off"
+        spellcheck="false"
+        [formControl]="code"
+        [errorStateMatcher]="apresEnvoi"
+      />
+      <mat-error>Saisissez un code-barres</mat-error>
+    </mat-form-field>
+    @if (!emprunt()) {
+      <div class="comptoir__actions">
+        <button mat-stroked-button type="submit" [disabled]="recherche()">
+          <mat-icon>search</mat-icon>
+          {{ recherche() ? 'Recherche…' : 'Rechercher le prêt' }}
+        </button>
+      </div>
+    }
+  </form>
+
+  <div aria-live="polite">
+    @if (introuvable(); as c) {
+      <p class="message" data-ton="danger">
+        <mat-icon aria-hidden="true">error</mat-icon>
+        Aucun prêt en cours pour l’exemplaire {{ c }}.
+      </p>
+    }
+
+    @if (emprunt(); as e) {
+      @let echeance = echeanceEmprunt(e);
+      <div class="apercu apercu--detail">
+        <div class="bib-cell">
+          <span class="bib-cell__main">{{ e.livre.titre }}</span>
+          <span class="bib-cell__sub">
+            Emprunté par {{ e.utilisateur.prenom }} {{ e.utilisateur.nom }}
+          </span>
+        </div>
+        <dl class="apercu__dl">
+          <dt>Emprunté le</dt>
+          <dd>{{ e.date_emprunt | date: 'd MMM y' }}</dd>
+          <dt>Retour prévu</dt>
+          <dd>{{ e.date_retour_prevue | date: 'd MMM y' }}</dd>
+        </dl>
+        <div>
+          <app-status-badge [info]="echeance" />
+        </div>
+        @if (e.en_retard) {
+          <p class="message" data-ton="warning">
+            <mat-icon aria-hidden="true">payments</mat-icon>
+            Une amende de {{ amendeEstimee(e) | prix }} sera créée à la confirmation.
+          </p>
+        }
+      </div>
+      <div class="comptoir__actions">
+        <button mat-button type="button" (click)="annuler()">Annuler</button>
+        <button
+          #boutonConfirmer
+          mat-flat-button
+          type="button"
+          [disabled]="enCours()"
+          (click)="confirmer()"
+        >
+          <mat-icon>check</mat-icon>
+          {{ enCours() ? 'Enregistrement…' : 'Confirmer le retour' }}
+        </button>
+      </div>
+    }
+
+    @if (resultat(); as r) {
+      <div class="bib-alert" [attr.data-ton]="r.amende ? 'warning' : 'success'">
+        <mat-icon aria-hidden="true">{{ r.amende ? 'payments' : 'task_alt' }}</mat-icon>
+        <p>{{ messageRetour(r) }}</p>
+        @if (r.amende) {
+          <a mat-button routerLink="/admin/amendes">Voir</a>
+        }
+      </div>
+    }
+  </div>
+</section>

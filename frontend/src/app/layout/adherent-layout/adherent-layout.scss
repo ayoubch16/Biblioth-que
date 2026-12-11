@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+mat-tab-nav-panel {
+  flex: 1;
+}
+
+.space-bar {
+  border-bottom: 1px solid var(--bib-color-border);
+  background: var(--bib-color-surface);
+}
+
+.space-bar__title {
+  margin: 0;
+  padding-top: var(--bib-space-4);
+}
+
+.space-bar__icon {
+  margin-right: var(--bib-space-2);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.layout-main {
+  padding-block: var(--bib-space-8);
+  outline: none;
+}

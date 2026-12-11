@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: grid;
+  gap: var(--bib-space-3);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+
+    .card__cover {
+      transform: translateY(-4px) rotate(-0.6deg);
+      box-shadow:
+        inset 4px 0 0 rgb(0 0 0 / 18%),
+        var(--bib-shadow-lg);
+    }
+
+    .card__titre {
+      color: var(--bib-color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--bib-radius-md);
+  }
+}
+
+.card__cover {
+  transition:
+    transform var(--bib-duration) var(--bib-ease),
+    box-shadow var(--bib-duration) var(--bib-ease);
+}
+
+.card__body {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.card__categorie {
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bib-color-text-subtle);
+}
+
+.card__titre {
+  margin: 0;
+  font-size: var(--bib-text-md);
+  line-height: var(--bib-leading-snug);
+  transition: color var(--bib-duration-fast) var(--bib-ease);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__auteurs {
+  margin: 0;
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.card__description {
+  margin: var(--bib-space-1) 0 0;
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bib-space-2);
+  margin-top: var(--bib-space-2);
+}
+
+.card__prix {
+  font-weight: var(--bib-weight-semibold);
+  font-size: var(--bib-text-sm);
+}
+
+// --- Vue « ligne » (liste) -----------------------------------------------------
+.card[data-vue='ligne'] {
+  grid-template-columns: 72px 1fr;
+  gap: var(--bib-space-4);
+  padding: var(--bib-space-4);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+  transition: box-shadow var(--bib-duration) var(--bib-ease);
+
+  &:hover {
+    box-shadow: var(--bib-shadow-md);
+
+    .card__cover {
+      transform: none;
+    }
+  }
+
+  .card__titre {
+    font-size: var(--bib-text-lg);
+  }
+
+  .card__meta {
+    justify-content: flex-start;
+    gap: var(--bib-space-4);
+  }
+}

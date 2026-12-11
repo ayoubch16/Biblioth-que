@@ -1,0 +1,193 @@
+<header class="bib-page-header entete">
+  <div>
+    <p class="bib-eyebrow">Administration</p>
+    <h1>Tableau de bord</h1>
+    <p>Vue d’ensemble du catalogue, de la circulation et de la boutique.</p>
+  </div>
+  <div class="entete__actions">
+    <a mat-flat-button routerLink="/admin/prets">
+      <mat-icon>swap_horiz</mat-icon>
+      Enregistrer un prêt
+    </a>
+    @if (demoReset) {
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="reinitialisation()"
+        (click)="reinitialiserDemo()"
+      >
+        <mat-icon>restart_alt</mat-icon>
+        Réinitialiser la démo
+      </button>
+    }
+  </div>
+</header>
+
+@if (stats.error()) {
+  <app-empty-state
+    variante="erreur"
+    icone="cloud_off"
+    titre="Les statistiques n’ont pas pu être chargées"
+  >
+    <button mat-stroked-button type="button" (click)="stats.reload()">Réessayer</button>
+  </app-empty-state>
+} @else {
+  @let s = stats.hasValue() ? stats.value() : null;
+
+  <!-- Chiffres clés -->
+  <section class="kpis" aria-label="Chiffres clés">
+    <app-stat-card
+      libelle="Livres au catalogue"
+      icone="menu_book"
+      ton="primary"
+      lien="/admin/livres"
+      [valeur]="s?.nb_livres ?? '—'"
+      [detail]="s ? s.nb_exemplaires + ' exemplaires' : ''"
+      [chargement]="!s"
+    />
+    <app-stat-card
+      libelle="Adhérents actifs"
+      icone="group"
+      ton="info"
+      lien="/admin/utilisateurs"
+      [valeur]="s?.nb_adherents_actifs ?? '—'"
+      [chargement]="!s"
+    />
+    <app-stat-card
+      libelle="Emprunts en cours"
+      icone="library_books"
+      ton="info"
+      lien="/admin/prets"
+      [valeur]="s?.emprunts_en_cours ?? '—'"
+      [chargement]="!s"
+    />
+    <app-stat-card
+      libelle="Emprunts en retard"
+      icone="warning"
+      lien="/admin/prets"
+      [parametres]="{ vue: 'retard' }"
+      [ton]="(s?.emprunts_en_retard ?? 0) > 0 ? 'danger' : 'success'"
+      [valeur]="s?.emprunts_en_retard ?? '—'"
+      [detail]="(s?.emprunts_en_retard ?? 0) > 0 ? 'Relances à envoyer' : 'Aucun retard'"
+      [chargement]="!s"
+    />
+    <app-stat-card
+      libelle="Amendes impayées"
+      icone="payments"
+      lien="/admin/amendes"
+      [ton]="(s?.amendes_impayees?.montant ?? 0) > 0 ? 'warning' : 'success'"
+      [valeur]="s ? (s.amendes_impayees.montant | prix) : '—'"
+      [detail]="s ? (s.amendes_impayees.nombre | pluriel: 'amende') : ''"
+      [chargement]="!s"
+    />
+    <app-stat-card
+      libelle="Ventes du mois"
+      icone="point_of_sale"
+      ton="success"
+      lien="/admin/commandes"
+      [valeur]="s ? (s.ventes_du_mois.montant | prix) : '—'"
+      [detail]="s ? (s.ventes_du_mois.nb_commandes | pluriel: 'commande') : ''"
+      [chargement]="!s"
+    />
+  </section>
+
+  <!-- Graphiques (sous la ligne de flottaison : chargés à l'approche) -->
+  @defer (on viewport) {
+    <div class="graphiques" [class.is-reloading]="stats.isLoading() && s">
+      <app-chart-card
+        class="graphiques__large"
+        titre="Emprunts par mois"
+        sousTitre="Nombre de prêts enregistrés sur les 12 derniers mois"
+      >
+        <div graphique>
+          @if (s) {
+            <app-column-chart
+              libelle="Emprunts par mois"
+              unite="emprunts"
+              [points]="empruntsParMois()"
+            />
+          } @else {
+            <app-skeleton hauteur="230px" />
+          }
+        </div>
+        <table tableau>
+          <thead>
+            <tr>
+              <th scope="col">Mois</th>
+              <th scope="col" class="num">Emprunts</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of empruntsParMois(); track p.libelleLong) {
+              <tr>
+                <td>{{ p.libelleLong }}</td>
+                <td class="num">{{ p.valeur }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </app-chart-card>
+
+      <app-chart-card
+        titre="État du fonds"
+        [sousTitre]="s ? 'Répartition des ' + s.nb_exemplaires + ' exemplaires' : ''"
+      >
+        <div graphique>
+          @if (s) {
+            <app-segmented-bar unite="exemplaires" [segments]="segmentsExemplaires()" />
+          } @else {
+            <app-skeleton hauteur="60px" />
+          }
+        </div>
+        <table tableau>
+          <thead>
+            <tr>
+              <th scope="col">Statut</th>
+              <th scope="col" class="num">Exemplaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (seg of segmentsExemplaires(); track seg.libelle) {
+              <tr>
+                <td>{{ seg.libelle }}</td>
+                <td class="num">{{ seg.valeur }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </app-chart-card>
+
+      <app-chart-card titre="Livres les plus empruntés" sousTitre="Top 5, tous temps confondus">
+        <div graphique>
+          @if (s) {
+            <app-ranked-bars
+              libelle="Livres les plus empruntés"
+              unite="emprunts"
+              [barres]="topLivres()"
+            />
+          } @else {
+            <app-skeleton hauteur="160px" />
+          }
+        </div>
+        <table tableau>
+          <thead>
+            <tr>
+              <th scope="col">Livre</th>
+              <th scope="col" class="num">Emprunts</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (b of topLivres(); track b.libelle) {
+              <tr>
+                <td>{{ b.libelle }}</td>
+                <td class="num">{{ b.valeur }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </app-chart-card>
+    </div>
+  } @placeholder {
+    <app-skeleton hauteur="320px" rayon="var(--bib-radius-lg)" />
+  }
+}

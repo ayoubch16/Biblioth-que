@@ -1,0 +1,151 @@
+.retour {
+  margin: 0 0 var(--bib-space-4) calc(var(--bib-space-3) * -1);
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bib-space-3);
+}
+
+// --- Suivi par étapes ------------------------------------------------------------
+.suivi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 var(--bib-space-8);
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.suivi__etape {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--bib-space-2);
+  text-align: center;
+
+  // Trait reliant les étapes
+  &:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 19px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--bib-color-border);
+  }
+
+  &[data-etat='faite']::before,
+  &[data-etat='courante']::before {
+    background: var(--bib-color-primary);
+  }
+}
+
+.suivi__pastille {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--bib-color-border);
+  border-radius: 50%;
+  background: var(--bib-color-bg);
+  color: var(--bib-color-text-subtle);
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+
+  [data-etat='faite'] & {
+    border-color: var(--bib-color-primary);
+    background: var(--bib-color-primary);
+    color: var(--bib-color-on-primary);
+  }
+
+  [data-etat='courante'] & {
+    border-color: var(--bib-color-primary);
+    color: var(--bib-color-primary);
+    box-shadow: 0 0 0 4px var(--bib-color-primary-soft);
+  }
+}
+
+.suivi__libelle {
+  font-size: var(--bib-text-xs);
+  color: var(--bib-color-text-muted);
+
+  [data-etat='courante'] & {
+    color: var(--bib-color-text);
+    font-weight: var(--bib-weight-semibold);
+  }
+}
+
+// --- Articles ------------------------------------------------------------------
+.titre-section {
+  font-size: var(--bib-text-xl);
+}
+
+.lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: var(--bib-space-1) var(--bib-space-4);
+  align-items: center;
+  padding-block: var(--bib-space-3);
+  border-bottom: 1px solid var(--bib-color-border);
+}
+
+.ligne__cover {
+  grid-row: span 2;
+}
+
+.ligne__titre {
+  color: inherit;
+  font-weight: var(--bib-weight-semibold);
+  text-decoration: none;
+}
+
+.ligne__auteurs {
+  margin: 0;
+  font-size: var(--bib-text-sm);
+}
+
+.ligne__qte {
+  grid-column: 2;
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.ligne__total {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  font-weight: var(--bib-weight-semibold);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: var(--bib-space-4);
+
+  strong {
+    font-family: var(--bib-font-display);
+    font-size: var(--bib-text-2xl);
+  }
+}
+
+.note {
+  margin: var(--bib-space-2) 0 0;
+  font-size: var(--bib-text-xs);
+  color: var(--bib-color-text-subtle);
+}

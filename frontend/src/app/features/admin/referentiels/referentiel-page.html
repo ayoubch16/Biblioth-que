@@ -1,0 +1,81 @@
+@let cfg = config();
+<header class="bib-page-header entete">
+  <div>
+    <h1>{{ cfg.titre }}</h1>
+    <p>{{ cfg.description }}</p>
+  </div>
+  <button mat-flat-button type="button" (click)="ouvrir()">
+    <mat-icon>add</mat-icon>
+    Ajouter {{ cfg.unNom }}
+  </button>
+</header>
+
+<div class="bib-toolbar">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher</mat-label>
+    <input
+      matInput
+      type="search"
+      [value]="recherche()"
+      (input)="recherche.set(valeurSaisie($event))"
+    />
+  </mat-form-field>
+  @if (items.hasValue()) {
+    <span class="compte" aria-live="polite">{{ lignes().length | pluriel: 'résultat' }}</span>
+  }
+</div>
+
+@if (items.error()) {
+  <app-empty-state variante="erreur" icone="cloud_off" titre="Chargement impossible">
+    <button mat-stroked-button type="button" (click)="items.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!items.hasValue()) {
+  <app-list-skeleton [nombre]="4" />
+} @else {
+  @let data = lignes();
+  <div class="bib-table-wrap">
+    <table mat-table class="bib-table" [dataSource]="data" [attr.aria-label]="cfg.titre">
+      @for (champ of cfg.champs; track champ.cle) {
+        <ng-container [matColumnDef]="champ.cle">
+          <th mat-header-cell *matHeaderCellDef>{{ champ.libelle }}</th>
+          <td mat-cell *matCellDef="let l; table: data" [attr.data-label]="champ.libelle">
+            {{ l.valeurs[champ.cle] ?? '—' }}
+          </td>
+        </ng-container>
+      }
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <td mat-cell *matCellDef="let l; table: data" class="bib-actions">
+          <button
+            mat-icon-button
+            type="button"
+            matTooltip="Modifier"
+            [attr.aria-label]="'Modifier ' + l.libelle"
+            (click)="ouvrir(l)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            matTooltip="Supprimer"
+            [attr.aria-label]="'Supprimer ' + l.libelle"
+            (click)="supprimer(l)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colonnes()"></tr>
+      <tr mat-row *matRowDef="let row; columns: colonnes()"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="colonnes().length">
+          <app-empty-state [icone]="cfg.icone" titre="Aucun résultat" />
+        </td>
+      </tr>
+    </table>
+  </div>
+}

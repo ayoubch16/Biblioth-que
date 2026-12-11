@@ -1,0 +1,187 @@
+<div class="bib-container detail">
+  <nav class="fil" aria-label="Fil d’Ariane">
+    <a routerLink="/catalogue">Catalogue</a>
+    <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    <span aria-current="page">{{ livre.hasValue() ? livre.value().titre : '…' }}</span>
+  </nav>
+
+  @if (livre.error()) {
+    @if (introuvable()) {
+      <app-empty-state
+        icone="search_off"
+        titre="Ce livre n’existe pas"
+        message="Il a peut-être été retiré du catalogue."
+      >
+        <a mat-flat-button routerLink="/catalogue">Retour au catalogue</a>
+      </app-empty-state>
+    } @else {
+      <app-empty-state variante="erreur" icone="cloud_off" titre="Impossible de charger ce livre">
+        <button mat-flat-button type="button" (click)="livre.reload()">Réessayer</button>
+      </app-empty-state>
+    }
+  } @else if (livre.hasValue()) {
+    @let l = livre.value();
+    <article class="fiche">
+      <app-book-cover
+        class="fiche__cover"
+        [titre]="l.titre"
+        [auteur]="l.auteurs | auteurs"
+        [idCategorie]="l.id_categorie"
+      />
+
+      <div class="fiche__infos">
+        @if (l.categorie; as cat) {
+          <a
+            class="bib-eyebrow"
+            routerLink="/catalogue"
+            [queryParams]="{ categorie: cat.id_categorie }"
+          >
+            {{ cat.nom }}
+          </a>
+        }
+        <h1 class="fiche__titre">{{ l.titre }}</h1>
+        <p class="fiche__auteurs">
+          par
+          @for (a of l.auteurs; track a.id_auteur; let last = $last; let i = $index) {
+            @if (i > 0) {
+              {{ last ? ' et ' : ', ' }}
+            }
+            <a routerLink="/catalogue" [queryParams]="{ auteur: a.id_auteur }"
+              >{{ a.prenom }} {{ a.nom }}</a
+            >
+          }
+        </p>
+
+        <!-- Disponibilité et prix -->
+        <div class="dispo">
+          <div class="dispo__bloc">
+            <span class="dispo__label">Emprunt</span>
+            @if (l.nb_exemplaires_disponibles === null) {
+              <!-- Vrai backend : les exemplaires ne sont visibles qu'une fois connecté -->
+              <span class="dispo__detail">Connectez-vous pour voir la disponibilité</span>
+            } @else if (l.nb_exemplaires_disponibles > 0) {
+              <app-status-badge ton="success" icone="check_circle">
+                {{ l.nb_exemplaires_disponibles }} exemplaire{{
+                  l.nb_exemplaires_disponibles > 1 ? 's' : ''
+                }}
+                disponible{{ l.nb_exemplaires_disponibles > 1 ? 's' : '' }}
+              </app-status-badge>
+            } @else {
+              <app-status-badge ton="info" icone="schedule"
+                >Tous les exemplaires sont empruntés</app-status-badge
+              >
+            }
+            <span class="dispo__detail">sur {{ l.quantite_totale }} au total</span>
+          </div>
+          <div class="dispo__bloc">
+            <span class="dispo__label">Achat</span>
+            @if (l.prix_vente === null) {
+              <span class="dispo__detail">Non proposé à la vente</span>
+            } @else {
+              <span class="dispo__prix">{{ l.prix_vente | prix }}</span>
+              @if (l.stock_vente > 0) {
+                <span class="dispo__detail">{{ l.stock_vente }} en stock</span>
+              } @else {
+                <app-status-badge ton="danger" icone="block">Rupture de stock</app-status-badge>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Actions selon le rôle -->
+        @if (auth.estAdmin()) {
+          <div class="actions">
+            <a mat-flat-button [routerLink]="['/admin/livres', l.id_livre, 'exemplaires']">
+              <mat-icon>inventory_2</mat-icon>
+              Gérer les exemplaires
+            </a>
+          </div>
+        } @else {
+          <div class="actions">
+            <button
+              mat-flat-button
+              type="button"
+              [disabled]="enCours() !== null"
+              (click)="reserver(l.id_livre)"
+            >
+              <mat-icon>bookmark_add</mat-icon>
+              {{ enCours() === 'reserver' ? 'Réservation…' : 'Réserver' }}
+            </button>
+            @if (l.prix_vente !== null) {
+              <button
+                mat-stroked-button
+                type="button"
+                [disabled]="enCours() !== null || l.stock_vente === 0"
+                (click)="ajouterAuPanier(l.id_livre)"
+              >
+                <mat-icon>add_shopping_cart</mat-icon>
+                {{ enCours() === 'panier' ? 'Ajout…' : 'Ajouter au panier' }}
+              </button>
+            }
+          </div>
+          @if (!auth.estConnecte()) {
+            <p class="actions__aide">
+              <a routerLink="/connexion" [queryParams]="{ returnUrl: '/catalogue/' + l.id_livre }"
+                >Connectez-vous</a
+              >
+              pour réserver ou acheter ce livre.
+            </p>
+          }
+        }
+
+        @if (l.description) {
+          <section class="resume" aria-labelledby="titre-resume">
+            <h2 id="titre-resume">Résumé</h2>
+            <p>{{ l.description }}</p>
+          </section>
+        }
+
+        <dl class="caracteristiques">
+          <div>
+            <dt>ISBN</dt>
+            <dd>{{ l.isbn }}</dd>
+          </div>
+          <div>
+            <dt>Publication</dt>
+            <dd>{{ l.annee_publication ?? 'Inconnue' }}</dd>
+          </div>
+          <div>
+            <dt>Éditeur</dt>
+            <dd>
+              @if (l.editeur; as e) {
+                {{ e.nom }}
+                @if (e.pays) {
+                  <span class="bib-muted">({{ e.pays }})</span>
+                }
+              } @else {
+                Non renseigné
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Catégorie</dt>
+            <dd>{{ l.categorie?.nom ?? 'Non classé' }}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+
+    @defer (on viewport) {
+      <app-recommandations class="recos" [livreId]="l.id_livre" />
+    } @placeholder {
+      <div class="recos"><app-skeleton hauteur="260px" rayon="var(--bib-radius-lg)" /></div>
+    }
+  } @else {
+    <!-- Chargement -->
+    <div class="fiche" aria-busy="true">
+      <app-skeleton class="fiche__cover" hauteur="auto" rayon="var(--bib-radius-md)" />
+      <div class="fiche__infos">
+        <app-skeleton largeur="30%" hauteur="0.9em" />
+        <app-skeleton largeur="80%" hauteur="2.4em" />
+        <app-skeleton largeur="45%" />
+        <app-skeleton hauteur="96px" rayon="var(--bib-radius-lg)" />
+        <app-skeleton largeur="60%" hauteur="44px" rayon="var(--bib-radius-pill)" />
+      </div>
+    </div>
+  }
+</div>

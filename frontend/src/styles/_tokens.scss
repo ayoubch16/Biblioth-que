@@ -1,0 +1,188 @@
+// =============================================================================
+//  DESIGN TOKENS — direction « Papier & Encre »
+//  Source unique de vérité pour les couleurs, espacements, rayons, ombres et
+//  typographie. Aucun composant ne doit utiliser de couleur en dur : toujours
+//  passer par ces variables CSS (préfixe --bib-).
+//  Le mode sombre est piloté par l'attribut [data-theme] sur <html>.
+// =============================================================================
+
+:root {
+  // --- Typographie ---------------------------------------------------------
+  --bib-font-display: 'Fraunces', 'Georgia', serif;
+  --bib-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bib-font-mono: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+
+  // Échelle typographique (ratio ~1.25)
+  --bib-text-xs: 0.75rem; // 12px
+  --bib-text-sm: 0.875rem; // 14px
+  --bib-text-md: 1rem; // 16px
+  --bib-text-lg: 1.125rem; // 18px
+  --bib-text-xl: 1.375rem; // 22px
+  --bib-text-2xl: 1.75rem; // 28px
+  --bib-text-3xl: 2.25rem; // 36px
+  --bib-text-4xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); // titres héros
+
+  --bib-weight-regular: 400;
+  --bib-weight-medium: 500;
+  --bib-weight-semibold: 600;
+  --bib-weight-bold: 700;
+
+  --bib-leading-tight: 1.15;
+  --bib-leading-snug: 1.35;
+  --bib-leading-normal: 1.6;
+
+  // --- Espacements (base 4px) ---------------------------------------------
+  --bib-space-1: 0.25rem;
+  --bib-space-2: 0.5rem;
+  --bib-space-3: 0.75rem;
+  --bib-space-4: 1rem;
+  --bib-space-5: 1.25rem;
+  --bib-space-6: 1.5rem;
+  --bib-space-8: 2rem;
+  --bib-space-10: 2.5rem;
+  --bib-space-12: 3rem;
+  --bib-space-16: 4rem;
+
+  // --- Rayons ---------------------------------------------------------------
+  --bib-radius-xs: 4px;
+  --bib-radius-sm: 6px;
+  --bib-radius-md: 10px;
+  --bib-radius-lg: 16px;
+  --bib-radius-xl: 24px;
+  --bib-radius-pill: 999px;
+
+  // --- Mise en page -------------------------------------------------------
+  --bib-header-height: 64px;
+  --bib-content-max: 1200px;
+  --bib-sidenav-width: 260px;
+  --bib-sidenav-rail-width: 72px;
+  --bib-gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  // --- Mouvement ------------------------------------------------------------
+  --bib-ease: cubic-bezier(0.2, 0, 0, 1);
+  --bib-duration-fast: 120ms;
+  --bib-duration: 200ms;
+  --bib-duration-slow: 320ms;
+
+  // --- Couleurs : mode clair (papier crème + encre) ----------------------
+  --bib-color-bg: #faf6ef; // fond de page « papier »
+  --bib-color-surface: #fffdf9; // cartes, panneaux
+  --bib-color-surface-sunken: #f3ede2; // zones en retrait, skeletons
+  --bib-color-surface-raised: #ffffff;
+  --bib-color-border: #e6ddcd;
+  --bib-color-border-strong: #cfc3ae;
+
+  --bib-color-text: #1f1b16; // encre
+  --bib-color-text-muted: #5f574b; // contraste AA sur bg (≈ 6.9:1)
+  --bib-color-text-subtle: #7a7062; // texte secondaire ≥ 4.5:1
+
+  --bib-color-primary: #a8461f; // terracotta (AA sur fond clair)
+  --bib-color-primary-hover: #8f3a17;
+  --bib-color-primary-soft: #f8e3d8;
+  --bib-color-on-primary: #ffffff;
+
+  --bib-color-success: #44633f; // vert sauge foncé
+  --bib-color-success-soft: #e3ecdf;
+  --bib-color-warning: #8a5a00; // ocre
+  --bib-color-warning-soft: #f7e9c9;
+  --bib-color-danger: #b3261e;
+  --bib-color-danger-soft: #f9dedc;
+  --bib-color-info: #2f4f6f; // bleu encre
+  --bib-color-info-soft: #dfe8f1;
+  --bib-color-neutral-soft: #ece6db;
+
+  --bib-color-focus: #a8461f;
+  --bib-color-selection: #f3cdb9;
+  --bib-color-scrim: rgb(31 27 22 / 45%);
+
+  // Couleurs des catégories (couvertures générées). Teintes « reliure ».
+  --bib-cat-1: #8c3b2a; // bordeaux
+  --bib-cat-2: #2f5d62; // bleu pétrole
+  --bib-cat-3: #7a5c1e; // bronze
+  --bib-cat-4: #3c4f7a; // indigo
+  --bib-cat-5: #5a4a6e; // prune
+  --bib-cat-6: #4d6b3c; // vert forêt
+  --bib-cat-default: #5f574b;
+  --bib-on-cover: #fdf8ef;
+
+  // --- Data-viz : palette catégorielle validée (skill dataviz, 6 contrôles) ----
+  // Ordre fixe, jamais recyclé. Validée sur la surface claire #fffdf9 :
+  // ΔE daltonisme (adjacent) ≥ 17,4 · vision normale ≥ 24,8 · contraste ≥ 3:1.
+  --viz-1: #b5502b; // terracotta
+  --viz-2: #007ca3; // pétrole
+  --viz-3: #b8860b; // ocre
+  --viz-4: #5b5fc7; // indigo
+  // Texte posé sur un aplat (blanc, sauf ocre → presque noir)
+  --viz-on-1: #ffffff;
+  --viz-on-2: #ffffff;
+  --viz-on-3: #0b0b0b;
+  --viz-on-4: #ffffff;
+  --viz-grid: #ece5d8; // quadrillage (filet 1px)
+  --viz-axis: #cfc3ae; // ligne de base
+
+  // --- Ombres (teintées encre, très douces) -------------------------------
+  --bib-shadow-sm: 0 1px 2px rgb(60 40 20 / 6%), 0 1px 1px rgb(60 40 20 / 4%);
+  --bib-shadow-md: 0 4px 12px -2px rgb(60 40 20 / 10%), 0 2px 4px rgb(60 40 20 / 5%);
+  --bib-shadow-lg: 0 18px 40px -12px rgb(60 40 20 / 22%), 0 4px 10px rgb(60 40 20 / 6%);
+
+  color-scheme: light;
+}
+
+// --- Couleurs : mode sombre (brun très foncé + texte papier) ---------------
+:root[data-theme='dark'] {
+  --bib-color-bg: #17130f;
+  --bib-color-surface: #201b16;
+  --bib-color-surface-sunken: #1b1713;
+  --bib-color-surface-raised: #29231d;
+  --bib-color-border: #3a322a;
+  --bib-color-border-strong: #52483d;
+
+  --bib-color-text: #f3ece0;
+  --bib-color-text-muted: #c4b9a8;
+  --bib-color-text-subtle: #a39784;
+
+  --bib-color-primary: #f0936b;
+  --bib-color-primary-hover: #f6ab8a;
+  --bib-color-primary-soft: #3d2519;
+  --bib-color-on-primary: #2a1206;
+
+  --bib-color-success: #9ccf92;
+  --bib-color-success-soft: #22311f;
+  --bib-color-warning: #e7bd62;
+  --bib-color-warning-soft: #352a12;
+  --bib-color-danger: #ffb4ab;
+  --bib-color-danger-soft: #3f1b17;
+  --bib-color-info: #a9c7e6;
+  --bib-color-info-soft: #1d2a38;
+  --bib-color-neutral-soft: #2e2720;
+
+  --bib-color-focus: #f0936b;
+  --bib-color-selection: #5a3322;
+  --bib-color-scrim: rgb(0 0 0 / 60%);
+
+  --bib-cat-1: #a5503d;
+  --bib-cat-2: #3d7a80;
+  --bib-cat-3: #96752f;
+  --bib-cat-4: #52689c;
+  --bib-cat-5: #76628f;
+  --bib-cat-6: #62874d;
+  --bib-cat-default: #6e6456;
+
+  // Data-viz mode sombre : validée sur #201b16 (ΔE daltonisme ≥ 15,3, normal ≥ 21,5)
+  --viz-1: #e07149;
+  --viz-2: #17a6b4;
+  --viz-3: #c28d22;
+  --viz-4: #8a8ef0;
+  --viz-on-1: #0b0b0b;
+  --viz-on-2: #0b0b0b;
+  --viz-on-3: #0b0b0b;
+  --viz-on-4: #0b0b0b;
+  --viz-grid: #2e2720;
+  --viz-axis: #52483d;
+
+  --bib-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --bib-shadow-md: 0 4px 14px -2px rgb(0 0 0 / 50%);
+  --bib-shadow-lg: 0 20px 44px -12px rgb(0 0 0 / 65%);
+
+  color-scheme: dark;
+}

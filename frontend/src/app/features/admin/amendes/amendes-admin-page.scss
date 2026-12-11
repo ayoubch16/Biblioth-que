@@ -1,0 +1,25 @@
+.resume {
+  display: grid;
+  gap: var(--bib-space-4);
+  margin-bottom: var(--bib-space-6);
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+  }
+}
+
+.personne {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+}
+
+.droite {
+  text-align: right;
+}
+
+@media (max-width: 719.98px) {
+  .droite {
+    text-align: left;
+  }
+}

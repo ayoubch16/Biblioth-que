@@ -1,0 +1,152 @@
+<div class="bib-container catalogue">
+  <header class="bib-page-header">
+    <p class="bib-eyebrow">Catalogue en ligne</p>
+    <h1>Trouver un livre</h1>
+    <p>Recherchez parmi les ouvrages de la bibliothèque et vérifiez leur disponibilité.</p>
+  </header>
+
+  <form class="bib-search" role="search" (submit)="$event.preventDefault()">
+    <mat-icon aria-hidden="true">search</mat-icon>
+    <label for="recherche-catalogue" class="visually-hidden"
+      >Rechercher un titre, un auteur ou un ISBN</label
+    >
+    <input
+      id="recherche-catalogue"
+      type="search"
+      placeholder="Titre, auteur, ISBN…"
+      autocomplete="off"
+      [formControl]="recherche"
+    />
+    @if (recherche.value) {
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Effacer la recherche"
+        (click)="recherche.setValue('')"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </form>
+
+  <div class="layout">
+    <!-- Filtres : panneau latéral (desktop) / repliable (mobile) -->
+    <aside id="filtres" class="filtres" [class.is-open]="filtresOuverts()" aria-label="Filtres">
+      <app-catalogue-filters
+        [categories]="categories()"
+        [auteurs]="auteurs()"
+        [valeurs]="filtres()"
+        [actifs]="chipsActifs().length > 0"
+        [filtreDisponibilite]="disponibiliteConnue()"
+        (changement)="changerFiltres($event)"
+        (reinitialiser)="reinitialiser()"
+      />
+    </aside>
+
+    <section class="resultats" aria-labelledby="titre-resultats">
+      <div class="toolbar">
+        <h2 id="titre-resultats" class="toolbar__total" aria-live="polite">
+          @if (resultats.hasValue()) {
+            {{ resultats.value().total }} livre{{ resultats.value().total > 1 ? 's' : '' }}
+          } @else {
+            Recherche…
+          }
+        </h2>
+
+        <button
+          mat-stroked-button
+          type="button"
+          class="toolbar__filtres-btn"
+          aria-controls="filtres"
+          [attr.aria-expanded]="filtresOuverts()"
+          (click)="filtresOuverts.set(!filtresOuverts())"
+        >
+          <mat-icon>tune</mat-icon>
+          Filtres
+          @if (chipsActifs().length) {
+            ({{ chipsActifs().length }})
+          }
+        </button>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="toolbar__tri">
+          <mat-label>Trier par</mat-label>
+          <mat-select [value]="triCourant()" (selectionChange)="changerTri($event.value)">
+            @for (t of tris; track t.valeur) {
+              <mat-option [value]="t.valeur">{{ t.libelle }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-button-toggle-group
+          [value]="vue()"
+          (change)="vue.set($event.value)"
+          aria-label="Mode d’affichage"
+          hideSingleSelectionIndicator
+        >
+          <mat-button-toggle value="carte" aria-label="Vue en cartes">
+            <mat-icon>grid_view</mat-icon>
+          </mat-button-toggle>
+          <mat-button-toggle value="ligne" aria-label="Vue en liste">
+            <mat-icon>view_list</mat-icon>
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      @if (chipsActifs().length) {
+        <mat-chip-set class="chips" aria-label="Filtres actifs">
+          @for (c of chipsActifs(); track c.cle) {
+            <mat-chip (removed)="retirer(c.cle)">
+              {{ c.libelle }}
+              <button matChipRemove [attr.aria-label]="'Retirer le filtre ' + c.libelle">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip>
+          }
+        </mat-chip-set>
+      }
+
+      @if (resultats.error()) {
+        <app-empty-state
+          variante="erreur"
+          icone="cloud_off"
+          titre="Le catalogue est momentanément indisponible"
+          message="Vérifiez votre connexion puis réessayez."
+        >
+          <button mat-flat-button type="button" (click)="resultats.reload()">Réessayer</button>
+        </app-empty-state>
+      } @else if (resultats.hasValue()) {
+        @let page = resultats.value();
+        @if (page.items.length === 0) {
+          <app-empty-state
+            titre="Aucun livre ne correspond"
+            message="Essayez d’autres mots-clés ou retirez des filtres."
+          >
+            <button mat-stroked-button type="button" (click)="reinitialiser()">
+              Réinitialiser la recherche
+            </button>
+          </app-empty-state>
+        } @else {
+          <ul class="liste" [attr.data-vue]="vue()" [class.is-reloading]="resultats.isLoading()">
+            @for (livre of page.items; track livre.id_livre) {
+              <li><app-book-card [livre]="livre" [vue]="vue()" /></li>
+            }
+          </ul>
+          <mat-paginator
+            [length]="page.total"
+            [pageIndex]="page.page - 1"
+            [pageSize]="page.size"
+            [pageSizeOptions]="taillesPage"
+            (page)="changerPage($event)"
+            aria-label="Pagination du catalogue"
+          />
+        }
+      } @else {
+        <ul class="liste" data-vue="carte" aria-busy="true">
+          @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+            <li><app-book-card-skeleton /></li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</div>

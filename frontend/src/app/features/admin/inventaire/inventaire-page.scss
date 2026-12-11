@@ -1,0 +1,40 @@
+.repartition {
+  display: block;
+  margin-bottom: var(--bib-space-10);
+}
+
+.repartition__barres {
+  display: grid;
+  gap: var(--bib-space-6);
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--bib-space-10);
+  }
+}
+
+.repartition__titre {
+  margin: 0 0 var(--bib-space-3);
+  font-family: var(--bib-font-body);
+  font-size: var(--bib-text-sm);
+  font-weight: var(--bib-weight-semibold);
+  color: var(--bib-color-text-muted);
+}
+
+.num {
+  text-align: right;
+}
+
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--bib-color-border);
+}
+
+.titre-liste {
+  margin: 0 0 var(--bib-space-4);
+}
+
+.code {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}

@@ -1,0 +1,156 @@
+<header class="bib-page-header">
+  <h1>Commandes</h1>
+  <p>
+    Commandes passées sur la boutique. Une commande annulée remet ses livres en stock ; elle ne peut
+    plus l’être une fois expédiée.
+  </p>
+</header>
+
+<div class="bib-toolbar">
+  <mat-button-toggle-group
+    [value]="statut()"
+    (change)="filtrer($event.value)"
+    aria-label="Filtrer par statut"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="toutes">Toutes</mat-button-toggle>
+    <mat-button-toggle value="en_attente">En attente</mat-button-toggle>
+    <mat-button-toggle value="payee">Payées</mat-button-toggle>
+    <mat-button-toggle value="expediee">Expédiées</mat-button-toggle>
+    <mat-button-toggle value="livree">Livrées</mat-button-toggle>
+    <mat-button-toggle value="annulee">Annulées</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher (n°, client)</mat-label>
+    <input matInput type="search" [formControl]="recherche" />
+  </mat-form-field>
+</div>
+
+@if (resultats.error()) {
+  <app-empty-state
+    variante="erreur"
+    icone="cloud_off"
+    titre="Les commandes n’ont pas pu être chargées"
+  >
+    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!resultats.hasValue()) {
+  <app-list-skeleton [nombre]="5" />
+} @else {
+  @let page = resultats.value();
+  <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
+    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Commandes">
+      <ng-container matColumnDef="commande">
+        <th mat-header-cell *matHeaderCellDef>Commande</th>
+        <td mat-cell *matCellDef="let c; table: page.items">
+          <div class="bib-cell">
+            <span class="bib-cell__main bib-num">N° {{ c.id_commande }}</span>
+            <span class="bib-cell__sub">{{ c.date_commande | date: 'd MMM y, HH:mm' }}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="client">
+        <th mat-header-cell *matHeaderCellDef>Client</th>
+        <td mat-cell *matCellDef="let c; table: page.items" data-label="Client">
+          <div class="personne">
+            <app-avatar [personne]="c.utilisateur" [taille]="32" />
+            <div class="bib-cell">
+              <span class="bib-cell__main">{{ c.utilisateur.prenom }} {{ c.utilisateur.nom }}</span>
+              <span class="bib-cell__sub">{{ c.utilisateur.email }}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="articles">
+        <th mat-header-cell *matHeaderCellDef>Articles</th>
+        <td mat-cell *matCellDef="let c; table: page.items" data-label="Articles">
+          <ul class="articles">
+            @for (l of c.lignes.slice(0, LIGNES_VISIBLES); track l.id_livre) {
+              <li>
+                <span class="bib-num">{{ l.quantite }} ×</span> {{ l.livre.titre }}
+              </li>
+            }
+            @if (c.lignes.length > LIGNES_VISIBLES) {
+              <li class="bib-cell__sub">
+                et {{ c.lignes.length - LIGNES_VISIBLES }} autre{{
+                  c.lignes.length - LIGNES_VISIBLES > 1 ? 's' : ''
+                }}
+                titre{{ c.lignes.length - LIGNES_VISIBLES > 1 ? 's' : '' }} ({{ nbArticles(c) }}
+                livres au total)
+              </li>
+            }
+          </ul>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="montant">
+        <th mat-header-cell *matHeaderCellDef class="droite">Montant</th>
+        <td
+          mat-cell
+          *matCellDef="let c; table: page.items"
+          data-label="Montant"
+          class="bib-num droite"
+        >
+          <strong>{{ c.montant_total | prix }}</strong>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let c; table: page.items" data-label="Statut">
+          <app-status-badge [info]="STATUT_COMMANDE[c.statut]" />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <td mat-cell *matCellDef="let c; table: page.items" class="bib-actions">
+          @if (TRANSITIONS[c.statut].length > 0) {
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="ligneEnCours() === c.id_commande"
+              [matMenuTriggerFor]="menu"
+              [attr.aria-label]="'Changer le statut de la commande n° ' + c.id_commande"
+            >
+              Statut
+              <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+              @for (s of TRANSITIONS[c.statut]; track s) {
+                <button
+                  mat-menu-item
+                  type="button"
+                  [class.bib-menu-danger]="s === 'annulee'"
+                  (click)="changerStatut(c, s)"
+                >
+                  <mat-icon>{{ ACTION_STATUT[s].icone }}</mat-icon>
+                  <span>{{ ACTION_STATUT[s].libelle }}</span>
+                </button>
+              }
+            </mat-menu>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+      <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="colonnes.length">
+          <app-empty-state icone="receipt_long" titre="Aucune commande ne correspond" />
+        </td>
+      </tr>
+    </table>
+    <mat-paginator
+      [length]="page.total"
+      [pageIndex]="page.page - 1"
+      [pageSize]="page.size"
+      [hidePageSize]="true"
+      (page)="changerPage($event)"
+      aria-label="Pagination des commandes"
+    />
+  </div>
+}

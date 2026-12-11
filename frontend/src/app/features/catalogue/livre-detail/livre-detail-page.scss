@@ -1,0 +1,166 @@
+.detail {
+  padding-block: var(--bib-space-6) var(--bib-space-12);
+}
+
+.fil {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-1);
+  margin-bottom: var(--bib-space-8);
+  color: var(--bib-color-text-muted);
+  font-size: var(--bib-text-sm);
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.fiche {
+  display: grid;
+  gap: var(--bib-space-8);
+}
+
+.fiche__cover {
+  width: min(240px, 60vw);
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+}
+
+.fiche__infos {
+  display: grid;
+  gap: var(--bib-space-3);
+  align-content: start;
+}
+
+.fiche__titre {
+  margin: 0;
+  font-size: var(--bib-text-4xl);
+}
+
+.fiche__auteurs {
+  margin: 0;
+  font-size: var(--bib-text-lg);
+  color: var(--bib-color-text-muted);
+}
+
+// --- Disponibilité ------------------------------------------------------------
+.dispo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--bib-space-4);
+  margin-top: var(--bib-space-4);
+  padding: var(--bib-space-5);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+}
+
+.dispo__bloc {
+  display: grid;
+  gap: var(--bib-space-1);
+  justify-items: start;
+  align-content: start;
+}
+
+.dispo__label {
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bib-color-text-subtle);
+}
+
+.dispo__detail {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.dispo__prix {
+  font-family: var(--bib-font-display);
+  font-size: var(--bib-text-2xl);
+  font-weight: var(--bib-weight-semibold);
+  line-height: 1.2;
+}
+
+// --- Actions ------------------------------------------------------------------
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bib-space-3);
+  margin-top: var(--bib-space-2);
+
+  a,
+  button {
+    height: 48px;
+    padding-inline: var(--bib-space-6);
+  }
+}
+
+.actions__aide {
+  margin: 0;
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+// --- Résumé et caractéristiques ---------------------------------------------------
+.resume {
+  margin-top: var(--bib-space-6);
+
+  h2 {
+    font-size: var(--bib-text-xl);
+  }
+
+  p {
+    max-width: 65ch;
+    font-size: var(--bib-text-lg);
+    line-height: var(--bib-leading-normal);
+  }
+}
+
+.caracteristiques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--bib-space-4);
+  margin: var(--bib-space-4) 0 0;
+  padding-top: var(--bib-space-5);
+  border-top: 1px solid var(--bib-color-border);
+
+  dt {
+    font-size: var(--bib-text-xs);
+    font-weight: var(--bib-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bib-color-text-subtle);
+  }
+
+  dd {
+    margin: 2px 0 0;
+  }
+}
+
+.recos {
+  display: block;
+  margin-top: var(--bib-space-16);
+}
+
+@media (min-width: 768px) {
+  .fiche {
+    grid-template-columns: 280px 1fr;
+    gap: var(--bib-space-12);
+  }
+
+  .fiche__cover {
+    width: 100%;
+    position: sticky;
+    top: calc(var(--bib-header-height) + var(--bib-space-6));
+    align-self: start;
+  }
+}

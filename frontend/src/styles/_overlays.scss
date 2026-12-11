@@ -1,0 +1,23 @@
+// =============================================================================
+//  OVERLAYS GLOBAUX : snackbars (succès / erreur), menus
+// =============================================================================
+
+.mat-mdc-snack-bar-container {
+  &.bib-snack-success {
+    --mat-snack-bar-container-color: var(--bib-color-success);
+    --mat-snack-bar-supporting-text-color: var(--bib-color-surface-raised);
+    --mat-snack-bar-button-color: var(--bib-color-surface-raised);
+  }
+
+  &.bib-snack-error {
+    --mat-snack-bar-container-color: var(--bib-color-danger);
+    --mat-snack-bar-supporting-text-color: var(--bib-color-surface-raised);
+    --mat-snack-bar-button-color: var(--bib-color-surface-raised);
+  }
+}
+
+// Élément de menu destructif (supprimer, annuler…)
+.mat-mdc-menu-item.bib-menu-danger {
+  --mat-menu-item-label-text-color: var(--bib-color-danger);
+  --mat-menu-item-icon-color: var(--bib-color-danger);
+}

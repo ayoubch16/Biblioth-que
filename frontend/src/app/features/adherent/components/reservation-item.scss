@@ -1,0 +1,77 @@
+.resa {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: var(--bib-space-3) var(--bib-space-4);
+  padding: var(--bib-space-4);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+
+  &[data-statut='prete'] {
+    box-shadow: inset 4px 0 0 var(--bib-color-success);
+  }
+
+  &[data-statut='annulee'],
+  &[data-statut='honoree'] {
+    background: transparent;
+    opacity: 0.8;
+  }
+}
+
+.resa__cover {
+  grid-row: span 2;
+  align-self: start;
+}
+
+.resa__titre {
+  margin: 0;
+  font-size: var(--bib-text-lg);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--bib-color-primary);
+    }
+  }
+}
+
+.resa__meta,
+.resa__aide {
+  margin: 0;
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.resa__aide {
+  margin-top: var(--bib-space-1);
+  font-style: italic;
+}
+
+.resa__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bib-space-2);
+}
+
+.resa__annuler {
+  --mat-button-text-label-text-color: var(--bib-color-danger);
+}
+
+@media (min-width: 720px) {
+  .resa {
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+  }
+
+  .resa__cover {
+    grid-row: auto;
+  }
+
+  .resa__actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}

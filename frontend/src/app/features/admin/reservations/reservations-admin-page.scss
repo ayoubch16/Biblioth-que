@@ -1,0 +1,11 @@
+.personne {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+}
+
+.bib-actions {
+  button + button {
+    margin-left: var(--bib-space-2);
+  }
+}

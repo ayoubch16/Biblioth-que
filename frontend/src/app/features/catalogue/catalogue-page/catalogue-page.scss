@@ -1,0 +1,90 @@
+.catalogue {
+  padding-block: var(--bib-space-10) var(--bib-space-12);
+}
+
+.layout {
+  display: grid;
+  gap: var(--bib-space-8);
+  margin-top: var(--bib-space-8);
+}
+
+// --- Filtres : repliables sur mobile, colonne latérale sur desktop ----------------
+.filtres {
+  display: none;
+  padding: var(--bib-space-5);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+
+  &.is-open {
+    display: block;
+  }
+}
+
+// --- Barre d'outils ------------------------------------------------------------
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bib-space-3);
+  margin-bottom: var(--bib-space-4);
+}
+
+.toolbar__total {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--bib-text-xl);
+}
+
+.toolbar__tri {
+  width: 190px;
+}
+
+.chips {
+  margin-bottom: var(--bib-space-4);
+}
+
+// --- Résultats -----------------------------------------------------------------
+.liste {
+  display: grid;
+  margin: 0 0 var(--bib-space-6);
+  padding: 0;
+  list-style: none;
+  transition: opacity var(--bib-duration) var(--bib-ease);
+
+  &[data-vue='carte'] {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--bib-space-8) var(--bib-space-5);
+  }
+
+  &[data-vue='ligne'] {
+    gap: var(--bib-space-3);
+  }
+
+  // Rechargement (nouvelle page, nouveau filtre) : on garde les anciens résultats atténués
+  &.is-reloading {
+    opacity: 0.55;
+  }
+}
+
+mat-paginator {
+  border-radius: var(--bib-radius-md);
+  background: transparent;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 250px 1fr;
+    align-items: start;
+  }
+
+  .filtres {
+    position: sticky;
+    top: calc(var(--bib-header-height) + var(--bib-space-4));
+    display: block;
+  }
+
+  .toolbar__filtres-btn {
+    display: none;
+  }
+}

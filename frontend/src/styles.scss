@@ -1,0 +1,7 @@
+// Point d'entrée des styles globaux.
+// L'ordre compte : tokens → thème Material (qui les consomme) → base.
+@use './styles/tokens';
+@use './styles/theme';
+@use './styles/base';
+@use './styles/overlays';
+@use './styles/components';

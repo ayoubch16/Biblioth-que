@@ -1,0 +1,92 @@
+// =============================================================================
+//  THÈME ANGULAR MATERIAL 3
+//  Les palettes sont générées à partir des couleurs de la direction « Papier &
+//  Encre » (_theme-colors.scss). Les rôles système (--mat-sys-*) sont ensuite
+//  rebranchés sur nos design tokens pour que Material et nos composants
+//  partagent exactement les mêmes couleurs, en clair comme en sombre.
+// =============================================================================
+@use '@angular/material' as mat;
+@use './theme-colors' as palettes;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: palettes.$primary-palette,
+        tertiary: palettes.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: var(--bib-font-body),
+        brand-family: var(--bib-font-display),
+      ),
+      density: 0,
+    )
+  );
+
+  // Rôles système Material alignés sur nos tokens
+  @include mat.theme-overrides(
+    (
+      background: var(--bib-color-bg),
+      on-background: var(--bib-color-text),
+      surface: var(--bib-color-surface),
+      on-surface: var(--bib-color-text),
+      on-surface-variant: var(--bib-color-text-muted),
+      surface-container-lowest: var(--bib-color-surface-raised),
+      surface-container-low: var(--bib-color-surface),
+      surface-container: var(--bib-color-surface),
+      surface-container-high: var(--bib-color-surface-raised),
+      surface-container-highest: var(--bib-color-surface-sunken),
+      outline: var(--bib-color-border-strong),
+      outline-variant: var(--bib-color-border),
+      primary: var(--bib-color-primary),
+      on-primary: var(--bib-color-on-primary),
+      primary-container: var(--bib-color-primary-soft),
+      error: var(--bib-color-danger),
+      corner-full: var(--bib-radius-pill),
+      corner-large: var(--bib-radius-lg),
+      corner-medium: var(--bib-radius-md),
+      corner-small: var(--bib-radius-sm),
+    )
+  );
+
+  // Ajustements par composant
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--bib-radius-pill),
+      outlined-container-shape: var(--bib-radius-pill),
+      text-container-shape: var(--bib-radius-pill),
+      protected-container-shape: var(--bib-radius-pill),
+    )
+  );
+  @include mat.card-overrides(
+    (
+      elevated-container-shape: var(--bib-radius-lg),
+      outlined-container-shape: var(--bib-radius-lg),
+      outlined-outline-color: var(--bib-color-border),
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: var(--bib-radius-xl),
+    )
+  );
+  @include mat.snack-bar-overrides(
+    (
+      container-shape: var(--bib-radius-md),
+    )
+  );
+  @include mat.button-toggle-overrides(
+    (
+      selected-state-background-color: var(--bib-color-primary-soft),
+      selected-state-text-color: var(--bib-color-primary),
+      shape: var(--bib-radius-pill),
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      container-background-color: var(--bib-color-surface),
+      content-background-color: var(--bib-color-bg),
+    )
+  );
+}

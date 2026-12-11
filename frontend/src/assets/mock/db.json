@@ -1,0 +1,1480 @@
+{
+  "_meta": {
+    "date_reference": "2026-12-09"
+  },
+  "utilisateurs": [
+    {
+      "id_utilisateur": 1,
+      "nom": "Benali",
+      "prenom": "Youssef",
+      "email": "admin@exlibris.ma",
+      "mot_de_passe": "password123",
+      "role": "admin",
+      "photo_profil": null,
+      "telephone": "+212 6 61 23 45 67",
+      "date_inscription": "2024-06-22",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 2,
+      "nom": "Martin",
+      "prenom": "Claire",
+      "email": "claire.martin@exlibris.ma",
+      "mot_de_passe": "password123",
+      "role": "admin",
+      "photo_profil": null,
+      "telephone": "+212 6 62 34 56 78",
+      "date_inscription": "2025-04-18",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 3,
+      "nom": "El Amrani",
+      "prenom": "Salma",
+      "email": "adherent@exlibris.ma",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+212 6 70 11 22 33",
+      "date_inscription": "2025-10-15",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 4,
+      "nom": "Dubois",
+      "prenom": "Thomas",
+      "email": "thomas.dubois@mail.com",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+33 6 12 34 56 78",
+      "date_inscription": "2025-11-24",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 5,
+      "nom": "Ouazzani",
+      "prenom": "Karim",
+      "email": "karim.ouazzani@mail.ma",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+212 6 55 44 33 22",
+      "date_inscription": "2026-02-12",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 6,
+      "nom": "Bennani",
+      "prenom": "Nadia",
+      "email": "nadia.bennani@mail.ma",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": null,
+      "date_inscription": "2026-03-24",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 7,
+      "nom": "Lefèvre",
+      "prenom": "Inès",
+      "email": "ines.lefevre@mail.com",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+33 7 98 76 54 32",
+      "date_inscription": "2026-05-23",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 8,
+      "nom": "Tazi",
+      "prenom": "Omar",
+      "email": "omar.tazi@mail.ma",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+212 6 01 02 03 04",
+      "date_inscription": "2026-07-12",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 9,
+      "nom": "Haddad",
+      "prenom": "Yasmine",
+      "email": "yasmine.haddad@mail.ma",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": "+212 7 10 20 30 40",
+      "date_inscription": "2026-09-10",
+      "actif": true
+    },
+    {
+      "id_utilisateur": 10,
+      "nom": "Moreau",
+      "prenom": "Lucas",
+      "email": "lucas.moreau@mail.com",
+      "mot_de_passe": "password123",
+      "role": "adherent",
+      "photo_profil": null,
+      "telephone": null,
+      "date_inscription": "2025-07-27",
+      "actif": false
+    }
+  ],
+  "categories": [
+    {
+      "id_categorie": 1,
+      "nom": "Roman"
+    },
+    {
+      "id_categorie": 2,
+      "nom": "Science"
+    },
+    {
+      "id_categorie": 3,
+      "nom": "Histoire"
+    },
+    {
+      "id_categorie": 4,
+      "nom": "Informatique"
+    },
+    {
+      "id_categorie": 5,
+      "nom": "Philosophie"
+    },
+    {
+      "id_categorie": 6,
+      "nom": "Jeunesse"
+    }
+  ],
+  "editeurs": [
+    {
+      "id_editeur": 1,
+      "nom": "Gallimard",
+      "pays": "France"
+    },
+    {
+      "id_editeur": 2,
+      "nom": "Éditions du Seuil",
+      "pays": "France"
+    },
+    {
+      "id_editeur": 3,
+      "nom": "Albin Michel",
+      "pays": "France"
+    },
+    {
+      "id_editeur": 4,
+      "nom": "Flammarion",
+      "pays": "France"
+    },
+    {
+      "id_editeur": 5,
+      "nom": "Éditions Le Fennec",
+      "pays": "Maroc"
+    },
+    {
+      "id_editeur": 6,
+      "nom": "Pearson",
+      "pays": "Royaume-Uni"
+    }
+  ],
+  "auteurs": [
+    {
+      "id_auteur": 1,
+      "nom": "Hugo",
+      "prenom": "Victor",
+      "nationalite": "Française"
+    },
+    {
+      "id_auteur": 2,
+      "nom": "Camus",
+      "prenom": "Albert",
+      "nationalite": "Française"
+    },
+    {
+      "id_auteur": 3,
+      "nom": "de Saint-Exupéry",
+      "prenom": "Antoine",
+      "nationalite": "Française"
+    },
+    {
+      "id_auteur": 4,
+      "nom": "Ben Jelloun",
+      "prenom": "Tahar",
+      "nationalite": "Marocaine"
+    },
+    {
+      "id_auteur": 5,
+      "nom": "Chraïbi",
+      "prenom": "Driss",
+      "nationalite": "Marocaine"
+    },
+    {
+      "id_auteur": 6,
+      "nom": "Slimani",
+      "prenom": "Leïla",
+      "nationalite": "Franco-marocaine"
+    },
+    {
+      "id_auteur": 7,
+      "nom": "Mernissi",
+      "prenom": "Fatima",
+      "nationalite": "Marocaine"
+    },
+    {
+      "id_auteur": 8,
+      "nom": "Harari",
+      "prenom": "Yuval Noah",
+      "nationalite": "Israélienne"
+    },
+    {
+      "id_auteur": 9,
+      "nom": "Hawking",
+      "prenom": "Stephen",
+      "nationalite": "Britannique"
+    },
+    {
+      "id_auteur": 10,
+      "nom": "Martin",
+      "prenom": "Robert C.",
+      "nationalite": "Américaine"
+    },
+    {
+      "id_auteur": 11,
+      "nom": "Hunt",
+      "prenom": "Andrew",
+      "nationalite": "Américaine"
+    },
+    {
+      "id_auteur": 12,
+      "nom": "Thomas",
+      "prenom": "David",
+      "nationalite": "Britannique"
+    }
+  ],
+  "livres": [
+    {
+      "id_livre": 1,
+      "isbn": "9782089193132",
+      "titre": "Les Misérables",
+      "description": "La rédemption de Jean Valjean, ancien forçat, dans la France du XIXe siècle.",
+      "quantite_totale": 3,
+      "annee_publication": 1862,
+      "prix_vente": 120,
+      "stock_vente": 8,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        1
+      ]
+    },
+    {
+      "id_livre": 2,
+      "isbn": "9782078386279",
+      "titre": "Notre-Dame de Paris",
+      "description": "Quasimodo, Esmeralda et Frollo dans le Paris médiéval, à l’ombre de la cathédrale.",
+      "quantite_totale": 2,
+      "annee_publication": 1831,
+      "prix_vente": 95,
+      "stock_vente": 5,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        1
+      ]
+    },
+    {
+      "id_livre": 3,
+      "isbn": "9782097579409",
+      "titre": "Le Dernier Jour d’un condamné",
+      "description": "Le journal des dernières heures d’un condamné à mort, plaidoyer contre la peine capitale.",
+      "quantite_totale": 1,
+      "annee_publication": 1829,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": null,
+      "id_categorie": 1,
+      "auteurs": [
+        1
+      ]
+    },
+    {
+      "id_livre": 4,
+      "isbn": "9782086772545",
+      "titre": "L’Étranger",
+      "description": "Meursault, homme indifférent au monde, commet un meurtre sur une plage d’Alger.",
+      "quantite_totale": 4,
+      "annee_publication": 1942,
+      "prix_vente": 70,
+      "stock_vente": 12,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        2
+      ]
+    },
+    {
+      "id_livre": 5,
+      "isbn": "9782075965682",
+      "titre": "La Peste",
+      "description": "Une épidémie frappe Oran : chronique de la solidarité face à l’absurde.",
+      "quantite_totale": 3,
+      "annee_publication": 1947,
+      "prix_vente": 85,
+      "stock_vente": 6,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        2
+      ]
+    },
+    {
+      "id_livre": 6,
+      "isbn": "9782095158811",
+      "titre": "Le Mythe de Sisyphe",
+      "description": "Essai sur l’absurde : « il faut imaginer Sisyphe heureux ».",
+      "quantite_totale": 2,
+      "annee_publication": 1942,
+      "prix_vente": 75,
+      "stock_vente": 4,
+      "id_editeur": 1,
+      "id_categorie": 5,
+      "auteurs": [
+        2
+      ]
+    },
+    {
+      "id_livre": 7,
+      "isbn": "9782084351957",
+      "titre": "L’Homme révolté",
+      "description": "Réflexion sur la révolte, de la métaphysique à l’histoire.",
+      "quantite_totale": 1,
+      "annee_publication": 1951,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": 1,
+      "id_categorie": 5,
+      "auteurs": [
+        2
+      ]
+    },
+    {
+      "id_livre": 8,
+      "isbn": "9782073545091",
+      "titre": "Le Petit Prince",
+      "description": "Un aviateur échoué dans le désert rencontre un petit prince venu d’une autre planète.",
+      "quantite_totale": 4,
+      "annee_publication": 1943,
+      "prix_vente": 60,
+      "stock_vente": 15,
+      "id_editeur": 1,
+      "id_categorie": 6,
+      "auteurs": [
+        3
+      ]
+    },
+    {
+      "id_livre": 9,
+      "isbn": "9782092738221",
+      "titre": "Vol de nuit",
+      "description": "Les pilotes de l’Aéropostale affrontent la nuit au-dessus de l’Amérique du Sud.",
+      "quantite_totale": 1,
+      "annee_publication": 1931,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        3
+      ]
+    },
+    {
+      "id_livre": 10,
+      "isbn": "9782081931367",
+      "titre": "Terre des hommes",
+      "description": "Récits et méditations d’un aviateur sur l’amitié, le devoir et le sens de la vie.",
+      "quantite_totale": 1,
+      "annee_publication": 1939,
+      "prix_vente": 65,
+      "stock_vente": 3,
+      "id_editeur": 1,
+      "id_categorie": 5,
+      "auteurs": [
+        3
+      ]
+    },
+    {
+      "id_livre": 11,
+      "isbn": "9782071124502",
+      "titre": "L’Enfant de sable",
+      "description": "Ahmed, huitième fille élevée comme un garçon dans le Maroc traditionnel.",
+      "quantite_totale": 3,
+      "annee_publication": 1985,
+      "prix_vente": 80,
+      "stock_vente": 7,
+      "id_editeur": 2,
+      "id_categorie": 1,
+      "auteurs": [
+        4
+      ]
+    },
+    {
+      "id_livre": 12,
+      "isbn": "9782090317633",
+      "titre": "La Nuit sacrée",
+      "description": "Suite de L’Enfant de sable, prix Goncourt 1987.",
+      "quantite_totale": 2,
+      "annee_publication": 1987,
+      "prix_vente": 80,
+      "stock_vente": 4,
+      "id_editeur": 2,
+      "id_categorie": 1,
+      "auteurs": [
+        4
+      ]
+    },
+    {
+      "id_livre": 13,
+      "isbn": "9782079510772",
+      "titre": "Le Racisme expliqué à ma fille",
+      "description": "Un dialogue entre un père et sa fille pour comprendre et combattre le racisme.",
+      "quantite_totale": 2,
+      "annee_publication": 1998,
+      "prix_vente": 50,
+      "stock_vente": 10,
+      "id_editeur": 2,
+      "id_categorie": 6,
+      "auteurs": [
+        4
+      ]
+    },
+    {
+      "id_livre": 14,
+      "isbn": "9782098703902",
+      "titre": "L’Islam expliqué aux enfants",
+      "description": "Une présentation claire et accessible de l’islam et de sa civilisation.",
+      "quantite_totale": 1,
+      "annee_publication": 2002,
+      "prix_vente": 50,
+      "stock_vente": 6,
+      "id_editeur": 2,
+      "id_categorie": 6,
+      "auteurs": [
+        4
+      ]
+    },
+    {
+      "id_livre": 15,
+      "isbn": "9782087897049",
+      "titre": "Le Passé simple",
+      "description": "La révolte d’un jeune Marocain contre l’autorité paternelle, roman fondateur.",
+      "quantite_totale": 2,
+      "annee_publication": 1954,
+      "prix_vente": 65,
+      "stock_vente": 5,
+      "id_editeur": 5,
+      "id_categorie": 1,
+      "auteurs": [
+        5
+      ]
+    },
+    {
+      "id_livre": 16,
+      "isbn": "9782077090184",
+      "titre": "La Civilisation, ma Mère !…",
+      "description": "L’émancipation joyeuse d’une mère marocaine découvrant le monde moderne.",
+      "quantite_totale": 1,
+      "annee_publication": 1972,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": null,
+      "id_categorie": 1,
+      "auteurs": [
+        5
+      ]
+    },
+    {
+      "id_livre": 17,
+      "isbn": "9782096283314",
+      "titre": "Chanson douce",
+      "description": "Une nounou parfaite, un drame annoncé. Prix Goncourt 2016.",
+      "quantite_totale": 3,
+      "annee_publication": 2016,
+      "prix_vente": 90,
+      "stock_vente": 9,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        6
+      ]
+    },
+    {
+      "id_livre": 18,
+      "isbn": "9782085476451",
+      "titre": "Le Pays des autres",
+      "description": "Mathilde, Alsacienne, suit son mari marocain à Meknès après la guerre.",
+      "quantite_totale": 2,
+      "annee_publication": 2020,
+      "prix_vente": 110,
+      "stock_vente": 6,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        6
+      ]
+    },
+    {
+      "id_livre": 19,
+      "isbn": "9782074669598",
+      "titre": "Dans le jardin de l’ogre",
+      "description": "Le portrait d’une femme dévorée par une addiction secrète.",
+      "quantite_totale": 1,
+      "annee_publication": 2014,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": 1,
+      "id_categorie": 1,
+      "auteurs": [
+        6
+      ]
+    },
+    {
+      "id_livre": 20,
+      "isbn": "9782093862727",
+      "titre": "Le Harem politique",
+      "description": "Le Prophète et les femmes : une relecture des sources de l’islam.",
+      "quantite_totale": 2,
+      "annee_publication": 1987,
+      "prix_vente": 85,
+      "stock_vente": 3,
+      "id_editeur": 3,
+      "id_categorie": 3,
+      "auteurs": [
+        7
+      ]
+    },
+    {
+      "id_livre": 21,
+      "isbn": "9782083055863",
+      "titre": "Rêves de femmes",
+      "description": "Une enfance dans un harem de Fès, entre tradition et désir de liberté.",
+      "quantite_totale": 2,
+      "annee_publication": 1996,
+      "prix_vente": 80,
+      "stock_vente": 4,
+      "id_editeur": 5,
+      "id_categorie": 3,
+      "auteurs": [
+        7
+      ]
+    },
+    {
+      "id_livre": 22,
+      "isbn": "9782072249006",
+      "titre": "Sapiens : une brève histoire de l’humanité",
+      "description": "De l’apparition d’Homo sapiens à la révolution scientifique.",
+      "quantite_totale": 4,
+      "annee_publication": 2015,
+      "prix_vente": 150,
+      "stock_vente": 10,
+      "id_editeur": 3,
+      "id_categorie": 3,
+      "auteurs": [
+        8
+      ]
+    },
+    {
+      "id_livre": 23,
+      "isbn": "9782091442136",
+      "titre": "Homo Deus : une brève histoire de l’avenir",
+      "description": "Quels défis attendent l’humanité au XXIe siècle ?",
+      "quantite_totale": 2,
+      "annee_publication": 2017,
+      "prix_vente": 150,
+      "stock_vente": 5,
+      "id_editeur": 3,
+      "id_categorie": 5,
+      "auteurs": [
+        8
+      ]
+    },
+    {
+      "id_livre": 24,
+      "isbn": "9782080635273",
+      "titre": "Une brève histoire du temps",
+      "description": "Du Big Bang aux trous noirs, la cosmologie expliquée à tous.",
+      "quantite_totale": 2,
+      "annee_publication": 1988,
+      "prix_vente": 95,
+      "stock_vente": 6,
+      "id_editeur": 4,
+      "id_categorie": 2,
+      "auteurs": [
+        9
+      ]
+    },
+    {
+      "id_livre": 25,
+      "isbn": "9782099828406",
+      "titre": "Y a-t-il un grand architecte dans l’Univers ?",
+      "description": "La physique moderne face à la question de l’origine de l’Univers.",
+      "quantite_totale": 1,
+      "annee_publication": 2010,
+      "prix_vente": 110,
+      "stock_vente": 0,
+      "id_editeur": 4,
+      "id_categorie": 2,
+      "auteurs": [
+        9
+      ]
+    },
+    {
+      "id_livre": 26,
+      "isbn": "9782089021541",
+      "titre": "Brèves réponses aux grandes questions",
+      "description": "Le dernier livre de Stephen Hawking : Dieu, l’IA, le futur de l’humanité.",
+      "quantite_totale": 1,
+      "annee_publication": 2018,
+      "prix_vente": 120,
+      "stock_vente": 4,
+      "id_editeur": 4,
+      "id_categorie": 2,
+      "auteurs": [
+        9
+      ]
+    },
+    {
+      "id_livre": 27,
+      "isbn": "9782078214688",
+      "titre": "Coder proprement",
+      "description": "Les principes et bonnes pratiques pour écrire un code lisible et maintenable.",
+      "quantite_totale": 3,
+      "annee_publication": 2008,
+      "prix_vente": 380,
+      "stock_vente": 5,
+      "id_editeur": 6,
+      "id_categorie": 4,
+      "auteurs": [
+        10
+      ]
+    },
+    {
+      "id_livre": 28,
+      "isbn": "9782097407818",
+      "titre": "Architecture logicielle propre",
+      "description": "Les règles universelles de l’architecture logicielle.",
+      "quantite_totale": 1,
+      "annee_publication": 2017,
+      "prix_vente": 420,
+      "stock_vente": 3,
+      "id_editeur": 6,
+      "id_categorie": 4,
+      "auteurs": [
+        10
+      ]
+    },
+    {
+      "id_livre": 29,
+      "isbn": "9782086600954",
+      "titre": "The Pragmatic Programmer",
+      "description": "De compagnon à maître : conseils intemporels pour les développeurs.",
+      "quantite_totale": 2,
+      "annee_publication": 1999,
+      "prix_vente": 450,
+      "stock_vente": 2,
+      "id_editeur": 6,
+      "id_categorie": 4,
+      "auteurs": [
+        11,
+        12
+      ]
+    },
+    {
+      "id_livre": 30,
+      "isbn": "9782075794091",
+      "titre": "Programming Ruby",
+      "description": "Le guide de référence du langage Ruby, surnommé « le Pickaxe ».",
+      "quantite_totale": 1,
+      "annee_publication": 2004,
+      "prix_vente": null,
+      "stock_vente": 0,
+      "id_editeur": null,
+      "id_categorie": 4,
+      "auteurs": [
+        12,
+        11
+      ]
+    }
+  ],
+  "exemplaires": [
+    {
+      "code_barre": "BIB-001-01",
+      "etat": "bon",
+      "statut": "emprunte",
+      "id_livre": 1
+    },
+    {
+      "code_barre": "BIB-001-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 1
+    },
+    {
+      "code_barre": "BIB-001-03",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 1
+    },
+    {
+      "code_barre": "BIB-002-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 2
+    },
+    {
+      "code_barre": "BIB-002-02",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 2
+    },
+    {
+      "code_barre": "BIB-003-01",
+      "etat": "use",
+      "statut": "emprunte",
+      "id_livre": 3
+    },
+    {
+      "code_barre": "BIB-004-01",
+      "etat": "bon",
+      "statut": "emprunte",
+      "id_livre": 4
+    },
+    {
+      "code_barre": "BIB-004-02",
+      "etat": "abime",
+      "statut": "disponible",
+      "id_livre": 4
+    },
+    {
+      "code_barre": "BIB-004-03",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 4
+    },
+    {
+      "code_barre": "BIB-004-04",
+      "etat": "bon",
+      "statut": "reserve",
+      "id_livre": 4
+    },
+    {
+      "code_barre": "BIB-005-01",
+      "etat": "abime",
+      "statut": "emprunte",
+      "id_livre": 5
+    },
+    {
+      "code_barre": "BIB-005-02",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 5
+    },
+    {
+      "code_barre": "BIB-005-03",
+      "etat": "bon",
+      "statut": "perdu",
+      "id_livre": 5
+    },
+    {
+      "code_barre": "BIB-006-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 6
+    },
+    {
+      "code_barre": "BIB-006-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 6
+    },
+    {
+      "code_barre": "BIB-007-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 7
+    },
+    {
+      "code_barre": "BIB-008-01",
+      "etat": "bon",
+      "statut": "emprunte",
+      "id_livre": 8
+    },
+    {
+      "code_barre": "BIB-008-02",
+      "etat": "use",
+      "statut": "emprunte",
+      "id_livre": 8
+    },
+    {
+      "code_barre": "BIB-008-03",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 8
+    },
+    {
+      "code_barre": "BIB-008-04",
+      "etat": "abime",
+      "statut": "reserve",
+      "id_livre": 8
+    },
+    {
+      "code_barre": "BIB-009-01",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 9
+    },
+    {
+      "code_barre": "BIB-010-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 10
+    },
+    {
+      "code_barre": "BIB-011-01",
+      "etat": "abime",
+      "statut": "emprunte",
+      "id_livre": 11
+    },
+    {
+      "code_barre": "BIB-011-02",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 11
+    },
+    {
+      "code_barre": "BIB-011-03",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 11
+    },
+    {
+      "code_barre": "BIB-012-01",
+      "etat": "neuf",
+      "statut": "emprunte",
+      "id_livre": 12
+    },
+    {
+      "code_barre": "BIB-012-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 12
+    },
+    {
+      "code_barre": "BIB-013-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 13
+    },
+    {
+      "code_barre": "BIB-013-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 13
+    },
+    {
+      "code_barre": "BIB-014-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 14
+    },
+    {
+      "code_barre": "BIB-015-01",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 15
+    },
+    {
+      "code_barre": "BIB-015-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 15
+    },
+    {
+      "code_barre": "BIB-016-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 16
+    },
+    {
+      "code_barre": "BIB-017-01",
+      "etat": "neuf",
+      "statut": "emprunte",
+      "id_livre": 17
+    },
+    {
+      "code_barre": "BIB-017-02",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 17
+    },
+    {
+      "code_barre": "BIB-017-03",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 17
+    },
+    {
+      "code_barre": "BIB-018-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 18
+    },
+    {
+      "code_barre": "BIB-018-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 18
+    },
+    {
+      "code_barre": "BIB-019-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 19
+    },
+    {
+      "code_barre": "BIB-020-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 20
+    },
+    {
+      "code_barre": "BIB-020-02",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 20
+    },
+    {
+      "code_barre": "BIB-021-01",
+      "etat": "use",
+      "statut": "disponible",
+      "id_livre": 21
+    },
+    {
+      "code_barre": "BIB-021-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 21
+    },
+    {
+      "code_barre": "BIB-022-01",
+      "etat": "neuf",
+      "statut": "emprunte",
+      "id_livre": 22
+    },
+    {
+      "code_barre": "BIB-022-02",
+      "etat": "abime",
+      "statut": "disponible",
+      "id_livre": 22
+    },
+    {
+      "code_barre": "BIB-022-03",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 22
+    },
+    {
+      "code_barre": "BIB-022-04",
+      "etat": "bon",
+      "statut": "perdu",
+      "id_livre": 22
+    },
+    {
+      "code_barre": "BIB-023-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 23
+    },
+    {
+      "code_barre": "BIB-023-02",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 23
+    },
+    {
+      "code_barre": "BIB-024-01",
+      "etat": "neuf",
+      "statut": "emprunte",
+      "id_livre": 24
+    },
+    {
+      "code_barre": "BIB-024-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 24
+    },
+    {
+      "code_barre": "BIB-025-01",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 25
+    },
+    {
+      "code_barre": "BIB-026-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 26
+    },
+    {
+      "code_barre": "BIB-027-01",
+      "etat": "use",
+      "statut": "emprunte",
+      "id_livre": 27
+    },
+    {
+      "code_barre": "BIB-027-02",
+      "etat": "bon",
+      "statut": "disponible",
+      "id_livre": 27
+    },
+    {
+      "code_barre": "BIB-027-03",
+      "etat": "abime",
+      "statut": "disponible",
+      "id_livre": 27
+    },
+    {
+      "code_barre": "BIB-028-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 28
+    },
+    {
+      "code_barre": "BIB-029-01",
+      "etat": "abime",
+      "statut": "emprunte",
+      "id_livre": 29
+    },
+    {
+      "code_barre": "BIB-029-02",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 29
+    },
+    {
+      "code_barre": "BIB-030-01",
+      "etat": "neuf",
+      "statut": "disponible",
+      "id_livre": 30
+    }
+  ],
+  "emprunts": [
+    {
+      "id_emprunt": 1,
+      "date_emprunt": "2026-12-04",
+      "date_retour_prevue": "2027-01-01",
+      "date_retour_effective": null,
+      "id_utilisateur": 3,
+      "code_barre": "BIB-001-01"
+    },
+    {
+      "id_emprunt": 2,
+      "date_emprunt": "2026-11-27",
+      "date_retour_prevue": "2026-12-25",
+      "date_retour_effective": null,
+      "id_utilisateur": 3,
+      "code_barre": "BIB-008-01"
+    },
+    {
+      "id_emprunt": 3,
+      "date_emprunt": "2026-11-19",
+      "date_retour_prevue": "2026-12-17",
+      "date_retour_effective": null,
+      "id_utilisateur": 4,
+      "code_barre": "BIB-004-01"
+    },
+    {
+      "id_emprunt": 4,
+      "date_emprunt": "2026-12-06",
+      "date_retour_prevue": "2027-01-03",
+      "date_retour_effective": null,
+      "id_utilisateur": 5,
+      "code_barre": "BIB-022-01"
+    },
+    {
+      "id_emprunt": 5,
+      "date_emprunt": "2026-11-13",
+      "date_retour_prevue": "2026-12-11",
+      "date_retour_effective": null,
+      "id_utilisateur": 6,
+      "code_barre": "BIB-017-01"
+    },
+    {
+      "id_emprunt": 6,
+      "date_emprunt": "2026-12-01",
+      "date_retour_prevue": "2026-12-29",
+      "date_retour_effective": null,
+      "id_utilisateur": 7,
+      "code_barre": "BIB-027-01"
+    },
+    {
+      "id_emprunt": 7,
+      "date_emprunt": "2026-11-24",
+      "date_retour_prevue": "2026-12-22",
+      "date_retour_effective": null,
+      "id_utilisateur": 8,
+      "code_barre": "BIB-011-01"
+    },
+    {
+      "id_emprunt": 8,
+      "date_emprunt": "2026-11-12",
+      "date_retour_prevue": "2026-12-10",
+      "date_retour_effective": null,
+      "id_utilisateur": 9,
+      "code_barre": "BIB-005-01"
+    },
+    {
+      "id_emprunt": 9,
+      "date_emprunt": "2026-11-04",
+      "date_retour_prevue": "2026-12-02",
+      "date_retour_effective": null,
+      "id_utilisateur": 3,
+      "code_barre": "BIB-012-01"
+    },
+    {
+      "id_emprunt": 10,
+      "date_emprunt": "2026-10-25",
+      "date_retour_prevue": "2026-11-22",
+      "date_retour_effective": null,
+      "id_utilisateur": 4,
+      "code_barre": "BIB-024-01"
+    },
+    {
+      "id_emprunt": 11,
+      "date_emprunt": "2026-11-08",
+      "date_retour_prevue": "2026-12-06",
+      "date_retour_effective": null,
+      "id_utilisateur": 5,
+      "code_barre": "BIB-003-01"
+    },
+    {
+      "id_emprunt": 12,
+      "date_emprunt": "2026-10-10",
+      "date_retour_prevue": "2026-11-07",
+      "date_retour_effective": null,
+      "id_utilisateur": 6,
+      "code_barre": "BIB-029-01"
+    },
+    {
+      "id_emprunt": 13,
+      "date_emprunt": "2026-10-30",
+      "date_retour_prevue": "2026-11-27",
+      "date_retour_effective": null,
+      "id_utilisateur": 8,
+      "code_barre": "BIB-008-02"
+    },
+    {
+      "id_emprunt": 14,
+      "date_emprunt": "2026-05-23",
+      "date_retour_prevue": "2026-06-20",
+      "date_retour_effective": "2026-06-07",
+      "id_utilisateur": 3,
+      "code_barre": "BIB-004-02"
+    },
+    {
+      "id_emprunt": 15,
+      "date_emprunt": "2026-07-12",
+      "date_retour_prevue": "2026-08-09",
+      "date_retour_effective": "2026-08-21",
+      "id_utilisateur": 3,
+      "code_barre": "BIB-013-01"
+    },
+    {
+      "id_emprunt": 16,
+      "date_emprunt": "2026-09-10",
+      "date_retour_prevue": "2026-10-08",
+      "date_retour_effective": "2026-09-30",
+      "id_utilisateur": 3,
+      "code_barre": "BIB-017-02"
+    },
+    {
+      "id_emprunt": 17,
+      "date_emprunt": "2026-06-22",
+      "date_retour_prevue": "2026-07-20",
+      "date_retour_effective": "2026-07-12",
+      "id_utilisateur": 4,
+      "code_barre": "BIB-022-02"
+    },
+    {
+      "id_emprunt": 18,
+      "date_emprunt": "2026-08-11",
+      "date_retour_prevue": "2026-09-08",
+      "date_retour_effective": "2026-09-20",
+      "id_utilisateur": 4,
+      "code_barre": "BIB-008-03"
+    },
+    {
+      "id_emprunt": 19,
+      "date_emprunt": "2026-08-31",
+      "date_retour_prevue": "2026-09-28",
+      "date_retour_effective": "2026-09-25",
+      "id_utilisateur": 5,
+      "code_barre": "BIB-004-03"
+    },
+    {
+      "id_emprunt": 20,
+      "date_emprunt": "2026-09-25",
+      "date_retour_prevue": "2026-10-23",
+      "date_retour_effective": "2026-10-10",
+      "id_utilisateur": 6,
+      "code_barre": "BIB-027-02"
+    },
+    {
+      "id_emprunt": 21,
+      "date_emprunt": "2026-10-10",
+      "date_retour_prevue": "2026-11-07",
+      "date_retour_effective": "2026-11-14",
+      "id_utilisateur": 7,
+      "code_barre": "BIB-022-03"
+    },
+    {
+      "id_emprunt": 22,
+      "date_emprunt": "2026-10-15",
+      "date_retour_prevue": "2026-11-12",
+      "date_retour_effective": "2026-11-09",
+      "id_utilisateur": 8,
+      "code_barre": "BIB-005-02"
+    },
+    {
+      "id_emprunt": 23,
+      "date_emprunt": "2026-10-25",
+      "date_retour_prevue": "2026-11-22",
+      "date_retour_effective": "2026-11-19",
+      "id_utilisateur": 9,
+      "code_barre": "BIB-001-02"
+    },
+    {
+      "id_emprunt": 24,
+      "date_emprunt": "2026-04-23",
+      "date_retour_prevue": "2026-05-21",
+      "date_retour_effective": "2026-06-02",
+      "id_utilisateur": 10,
+      "code_barre": "BIB-011-02"
+    },
+    {
+      "id_emprunt": 25,
+      "date_emprunt": "2026-11-09",
+      "date_retour_prevue": "2026-12-07",
+      "date_retour_effective": "2026-11-29",
+      "id_utilisateur": 7,
+      "code_barre": "BIB-020-01"
+    }
+  ],
+  "amendes": [
+    {
+      "id_amende": 1,
+      "montant": 60,
+      "payee": true,
+      "id_emprunt": 15
+    },
+    {
+      "id_amende": 2,
+      "montant": 60,
+      "payee": false,
+      "id_emprunt": 18
+    },
+    {
+      "id_amende": 3,
+      "montant": 35,
+      "payee": false,
+      "id_emprunt": 21
+    },
+    {
+      "id_amende": 4,
+      "montant": 60,
+      "payee": true,
+      "id_emprunt": 24
+    }
+  ],
+  "reservations": [
+    {
+      "id_utilisateur": 5,
+      "id_livre": 8,
+      "date_reservation": "2026-12-05",
+      "statut": "prete"
+    },
+    {
+      "id_utilisateur": 9,
+      "id_livre": 4,
+      "date_reservation": "2026-12-06",
+      "statut": "prete"
+    },
+    {
+      "id_utilisateur": 3,
+      "id_livre": 3,
+      "date_reservation": "2026-11-29",
+      "statut": "en_attente"
+    },
+    {
+      "id_utilisateur": 7,
+      "id_livre": 29,
+      "date_reservation": "2026-12-03",
+      "statut": "en_attente"
+    },
+    {
+      "id_utilisateur": 6,
+      "id_livre": 9,
+      "date_reservation": "2026-12-07",
+      "statut": "en_attente"
+    },
+    {
+      "id_utilisateur": 4,
+      "id_livre": 17,
+      "date_reservation": "2026-11-09",
+      "statut": "honoree"
+    },
+    {
+      "id_utilisateur": 8,
+      "id_livre": 22,
+      "date_reservation": "2026-10-20",
+      "statut": "annulee"
+    }
+  ],
+  "paniers": [
+    {
+      "id_panier": 1,
+      "statut": "actif",
+      "date_creation": "2026-12-08",
+      "id_utilisateur": 3
+    },
+    {
+      "id_panier": 2,
+      "statut": "valide",
+      "date_creation": "2026-11-18",
+      "id_utilisateur": 4
+    },
+    {
+      "id_panier": 3,
+      "statut": "abandonne",
+      "date_creation": "2026-10-10",
+      "id_utilisateur": 5
+    }
+  ],
+  "lignes_panier": [
+    {
+      "id_panier": 1,
+      "id_livre": 18,
+      "type_action": "achat",
+      "quantite": 1
+    },
+    {
+      "id_panier": 1,
+      "id_livre": 26,
+      "type_action": "achat",
+      "quantite": 2
+    },
+    {
+      "id_panier": 1,
+      "id_livre": 23,
+      "type_action": "reservation",
+      "quantite": 1
+    },
+    {
+      "id_panier": 2,
+      "id_livre": 22,
+      "type_action": "achat",
+      "quantite": 1
+    },
+    {
+      "id_panier": 3,
+      "id_livre": 6,
+      "type_action": "achat",
+      "quantite": 1
+    }
+  ],
+  "commandes": [
+    {
+      "id_commande": 1,
+      "date_commande": "2026-10-30T10:15:00",
+      "statut": "livree",
+      "montant_total": 205,
+      "id_utilisateur": 3
+    },
+    {
+      "id_commande": 2,
+      "date_commande": "2026-11-19T16:42:00",
+      "statut": "expediee",
+      "montant_total": 150,
+      "id_utilisateur": 4
+    },
+    {
+      "id_commande": 3,
+      "date_commande": "2026-12-01T09:05:00",
+      "statut": "payee",
+      "montant_total": 830,
+      "id_utilisateur": 5
+    },
+    {
+      "id_commande": 4,
+      "date_commande": "2026-12-07T18:30:00",
+      "statut": "en_attente",
+      "montant_total": 70,
+      "id_utilisateur": 6
+    },
+    {
+      "id_commande": 5,
+      "date_commande": "2026-11-24T12:00:00",
+      "statut": "annulee",
+      "montant_total": 160,
+      "id_utilisateur": 7
+    }
+  ],
+  "lignes_commande": [
+    {
+      "id_commande": 1,
+      "id_livre": 17,
+      "quantite": 1,
+      "prix_unitaire": 85
+    },
+    {
+      "id_commande": 1,
+      "id_livre": 8,
+      "quantite": 2,
+      "prix_unitaire": 60
+    },
+    {
+      "id_commande": 2,
+      "id_livre": 22,
+      "quantite": 1,
+      "prix_unitaire": 150
+    },
+    {
+      "id_commande": 3,
+      "id_livre": 27,
+      "quantite": 1,
+      "prix_unitaire": 380
+    },
+    {
+      "id_commande": 3,
+      "id_livre": 29,
+      "quantite": 1,
+      "prix_unitaire": 450
+    },
+    {
+      "id_commande": 4,
+      "id_livre": 4,
+      "quantite": 1,
+      "prix_unitaire": 70
+    },
+    {
+      "id_commande": 5,
+      "id_livre": 11,
+      "quantite": 2,
+      "prix_unitaire": 80
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+// =============================================================================
+//  MOTIFS RÉUTILISABLES (utilisés par plusieurs pages)
+// =============================================================================
+
+// --- En-tête de page ------------------------------------------------------------
+.bib-page-header {
+  display: grid;
+  gap: var(--bib-space-1);
+  margin-bottom: var(--bib-space-8);
+
+  h1 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    color: var(--bib-color-text-muted);
+  }
+}
+
+// Variante : titre à gauche, actions à droite (pages d'administration)
+.bib-page-header--actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bib-space-4);
+
+  > div:first-child {
+    display: grid;
+    gap: var(--bib-space-1);
+  }
+}
+
+// --- Titre de section avec lien « Voir tout » -------------------------------------
+.bib-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bib-space-2);
+  margin-bottom: var(--bib-space-4);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+// --- Barre de recherche mise en avant ---------------------------------------------
+.bib-search {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-2);
+  padding: var(--bib-space-2) var(--bib-space-2) var(--bib-space-2) var(--bib-space-4);
+  border: 1px solid var(--bib-color-border-strong);
+  border-radius: var(--bib-radius-pill);
+  background: var(--bib-color-surface-raised);
+  box-shadow: var(--bib-shadow-md);
+  transition: box-shadow var(--bib-duration) var(--bib-ease);
+
+  &:focus-within {
+    box-shadow:
+      0 0 0 3px var(--bib-color-primary-soft),
+      var(--bib-shadow-md);
+  }
+
+  > mat-icon {
+    flex: none;
+    color: var(--bib-color-text-subtle);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--bib-color-text);
+    font: inherit;
+    font-size: var(--bib-text-lg);
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: var(--bib-color-text-subtle);
+    }
+  }
+}
+
+// --- Panneau (carte de contenu) ----------------------------------------------------
+.bib-panel {
+  padding: var(--bib-space-6);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+}
+
+// --- Bandeau d'alerte (retards, réservations prêtes, info paiement…) ----------------
+.bib-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+  margin-bottom: var(--bib-space-3);
+  padding: var(--bib-space-3) var(--bib-space-4);
+  border-radius: var(--bib-radius-md);
+  background: var(--bib-color-info-soft);
+  color: var(--bib-color-info);
+
+  > p {
+    flex: 1;
+    margin: 0;
+  }
+
+  &[data-ton='danger'] {
+    background: var(--bib-color-danger-soft);
+    color: var(--bib-color-danger);
+  }
+
+  &[data-ton='success'] {
+    background: var(--bib-color-success-soft);
+    color: var(--bib-color-success);
+  }
+
+  &[data-ton='warning'] {
+    background: var(--bib-color-warning-soft);
+    color: var(--bib-color-warning);
+  }
+}
+
+// --- Liste verticale sans puces ---------------------------------------------------
+.bib-list {
+  display: grid;
+  gap: var(--bib-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// --- Barre d'outils au-dessus d'une liste (recherche, filtres, action) -------------
+.bib-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bib-space-3);
+  margin-bottom: var(--bib-space-4);
+
+  .bib-toolbar__recherche {
+    flex: 1 1 260px;
+  }
+
+  .mat-mdc-form-field {
+    --mat-form-field-container-height: 44px;
+    --mat-form-field-container-vertical-padding: 10px;
+  }
+}
+
+// --- Tableau de données (mat-table) : cartes sur mobile ------------------------------
+// Chaque <td> porte data-label="…" : affiché comme intitulé quand la ligne devient une carte.
+.bib-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+}
+
+.bib-table-wrap.is-reloading {
+  opacity: 0.6;
+  transition: opacity var(--bib-duration) var(--bib-ease);
+}
+
+// Cellule sur deux lignes : libellé principal + précision (e-mail, code-barres…)
+.bib-cell {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--bib-space-2);
+}
+
+.bib-cell__main {
+  font-weight: var(--bib-weight-semibold);
+}
+
+.bib-cell__sub {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+// Bouton texte d'action destructive (annuler, désactiver…)
+.bib-btn-danger {
+  --mat-button-text-label-text-color: var(--bib-color-danger);
+}
+
+.bib-table {
+  width: 100%;
+  background: transparent !important;
+
+  .mat-mdc-header-cell {
+    color: var(--bib-color-text-muted);
+    font-size: var(--bib-text-xs);
+    font-weight: var(--bib-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mat-mdc-row:hover {
+    background: var(--bib-color-surface-sunken);
+  }
+
+  .bib-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap; // dates, montants, codes : jamais coupés
+  }
+
+  .bib-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  @media (max-width: 719.98px) {
+    thead {
+      display: none;
+    }
+
+    tr.mat-mdc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--bib-space-2) var(--bib-space-4);
+      height: auto;
+      padding: var(--bib-space-4);
+      border-bottom: 1px solid var(--bib-color-border);
+    }
+
+    td.mat-mdc-cell {
+      display: block;
+      padding: 0;
+      border: 0;
+      min-height: 0;
+
+      &[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--bib-text-xs);
+        color: var(--bib-color-text-subtle);
+      }
+
+      // La première colonne (identité) et les actions occupent toute la largeur
+      &:first-child,
+      &.bib-actions {
+        grid-column: 1 / -1;
+      }
+
+      &.bib-actions {
+        width: auto;
+        text-align: left;
+      }
+    }
+  }
+}
+
+// Formulaires en dialog : grille 2 colonnes sur grand écran
+.bib-form-grid {
+  display: grid;
+  // Espace vertical : le texte d'aide d'un champ ne touche pas le libellé du suivant
+  gap: var(--bib-space-2) var(--bib-space-4);
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bib-form-grid__full {
+    grid-column: 1 / -1;
+  }
+}

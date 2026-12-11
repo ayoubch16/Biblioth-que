@@ -1,0 +1,107 @@
+.profil {
+  display: grid;
+  gap: var(--bib-space-6);
+  align-items: start;
+}
+
+.identite {
+  display: grid;
+  justify-items: center;
+  gap: var(--bib-space-1);
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.identite__nom {
+  margin-top: var(--bib-space-3) !important;
+  font-family: var(--bib-font-display);
+  font-size: var(--bib-text-xl);
+  font-weight: var(--bib-weight-semibold);
+}
+
+.identite__email,
+.identite__depuis,
+.identite__aide {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.identite__aide {
+  font-size: var(--bib-text-xs);
+  color: var(--bib-color-text-subtle);
+}
+
+.identite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bib-space-2);
+  margin-block: var(--bib-space-4) var(--bib-space-2);
+}
+
+.identite__erreur {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-danger);
+}
+
+.colonne {
+  display: grid;
+  gap: var(--bib-space-6);
+}
+
+.titre-section {
+  font-size: var(--bib-text-xl);
+}
+
+.aide {
+  margin-top: calc(var(--bib-space-2) * -1);
+  font-size: var(--bib-text-sm);
+}
+
+.grille {
+  display: grid;
+  gap: var(--bib-space-1) var(--bib-space-4);
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grille__pleine {
+  grid-column: 1 / -1;
+}
+
+// Mot de passe temporaire à remplacer (compte créé par un administrateur)
+.alerte {
+  display: flex;
+  gap: var(--bib-space-3);
+  align-items: flex-start;
+  margin-bottom: var(--bib-space-4);
+  color: var(--bib-color-warning);
+  background: var(--bib-color-warning-soft);
+  border-color: transparent;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    height: 48px;
+    padding-inline: var(--bib-space-8);
+  }
+}
+
+@media (min-width: 960px) {
+  .profil {
+    grid-template-columns: 300px 1fr;
+  }
+
+  .identite {
+    position: sticky;
+    top: calc(var(--bib-header-height) + var(--bib-space-4));
+  }
+}

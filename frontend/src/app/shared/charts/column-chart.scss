@@ -1,0 +1,140 @@
+// Histogramme : spécifications du skill dataviz (marques fines, chrome discret).
+
+.chart {
+  --gouttiere: 28px; // place des graduations à gauche
+  container-type: inline-size;
+}
+
+.plot {
+  position: relative;
+  height: var(--hauteur);
+  margin-left: var(--gouttiere);
+}
+
+// --- Quadrillage : filet 1 px plein, une nuance au-dessus de la surface ---------
+.grille {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--viz-grid);
+
+  &.base {
+    border-top-color: var(--viz-axis);
+  }
+}
+
+.grille__val {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -0.65em;
+  font-size: var(--bib-text-xs);
+  color: var(--bib-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+// --- Colonnes -------------------------------------------------------------------
+.colonnes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+// La cible de survol couvre toute la tranche (plus grande que la marque)
+.cible {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+
+  &:focus-visible {
+    outline: 2px solid var(--bib-color-focus);
+    outline-offset: -2px;
+    border-radius: var(--bib-radius-sm);
+  }
+}
+
+.barre {
+  width: min(24px, 60%);
+  border-radius: 4px 4px 0 0; // arrondi côté donnée, carré sur la ligne de base
+  background: var(--viz-1);
+  transition: filter var(--bib-duration-fast) var(--bib-ease);
+
+  &.is-actif {
+    filter: brightness(1.15);
+  }
+}
+
+// Étiquette directe : uniquement la dernière valeur
+.etiquette {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  color: var(--bib-color-text);
+}
+
+// --- Info-bulle : la valeur d'abord, le libellé ensuite -----------------------------
+.infobulle {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  margin-bottom: 10px;
+  padding: var(--bib-space-2) var(--bib-space-3);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-sm);
+  background: var(--bib-color-surface-raised);
+  box-shadow: var(--bib-shadow-md);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  strong {
+    font-size: var(--bib-text-md);
+    color: var(--bib-color-text);
+  }
+
+  span {
+    font-size: var(--bib-text-xs);
+    color: var(--bib-color-text-muted);
+  }
+}
+
+// --- Axe des X ------------------------------------------------------------------
+.axe-x {
+  display: flex;
+  margin: var(--bib-space-2) 0 0 var(--gouttiere);
+
+  span {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: var(--bib-text-xs);
+    color: var(--bib-color-text-muted);
+    white-space: nowrap;
+  }
+}
+
+// Largeur étroite : un mois sur deux (le dernier reste affiché) pour que les
+// libellés ne se chevauchent jamais (skill dataviz : pas d'étiquette rognée).
+@container (max-width: 520px) {
+  .axe-x span:nth-child(odd):not(:last-child) {
+    visibility: hidden;
+  }
+}

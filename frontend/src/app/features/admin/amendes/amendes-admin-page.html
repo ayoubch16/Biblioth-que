@@ -1,0 +1,171 @@
+<header class="bib-page-header">
+  <h1>Amendes</h1>
+  <p>Une amende est créée au retour d’un livre rendu en retard, puis encaissée au comptoir.</p>
+</header>
+
+<div class="resume">
+  @let total = impayees.hasValue() ? impayees.value() : null;
+  <app-stat-card
+    libelle="Reste à encaisser"
+    icone="payments"
+    [ton]="(total?.montant ?? 0) > 0 ? 'warning' : 'success'"
+    [valeur]="total ? (total.montant | prix) : '—'"
+    [detail]="
+      total
+        ? total.nombre +
+          ' amende' +
+          (total.nombre > 1 ? 's' : '') +
+          ' impayée' +
+          (total.nombre > 1 ? 's' : '')
+        : ''
+    "
+    [chargement]="!total && !impayees.error()"
+  />
+  <app-stat-card
+    libelle="Tarif de retard"
+    icone="schedule"
+    ton="info"
+    [valeur]="tarif"
+    detail="Calculé automatiquement au retour"
+  />
+</div>
+
+<div class="bib-toolbar">
+  <mat-button-toggle-group
+    [value]="payee()"
+    (change)="filtrer($event.value)"
+    aria-label="Filtrer par statut de paiement"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="impayees">Impayées</mat-button-toggle>
+    <mat-button-toggle value="payees">Payées</mat-button-toggle>
+    <mat-button-toggle value="toutes">Toutes</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher (adhérent, titre, code-barres)</mat-label>
+    <input matInput type="search" [formControl]="recherche" />
+  </mat-form-field>
+</div>
+
+@if (resultats.error()) {
+  <app-empty-state
+    variante="erreur"
+    icone="cloud_off"
+    titre="Les amendes n’ont pas pu être chargées"
+  >
+    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!resultats.hasValue()) {
+  <app-list-skeleton [nombre]="4" />
+} @else {
+  @let page = resultats.value();
+  <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
+    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Amendes">
+      <ng-container matColumnDef="adherent">
+        <th mat-header-cell *matHeaderCellDef>Adhérent</th>
+        <td mat-cell *matCellDef="let a; table: page.items">
+          <div class="personne">
+            <app-avatar [personne]="a.utilisateur" [taille]="32" />
+            <div class="bib-cell">
+              <span class="bib-cell__main">{{ a.utilisateur.prenom }} {{ a.utilisateur.nom }}</span>
+              <span class="bib-cell__sub">{{ a.utilisateur.email }}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="livre">
+        <th mat-header-cell *matHeaderCellDef>Emprunt</th>
+        <td mat-cell *matCellDef="let a; table: page.items" data-label="Emprunt">
+          <div class="bib-cell">
+            <span class="bib-cell__main">{{ a.emprunt.livre.titre }}</span>
+            <span class="bib-cell__sub bib-num">{{ a.emprunt.code_barre }}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="retard">
+        <th mat-header-cell *matHeaderCellDef>Retard</th>
+        <td mat-cell *matCellDef="let a; table: page.items" data-label="Retard">
+          <div class="bib-cell">
+            <span class="bib-num">{{ joursRetard(a) }}</span>
+            <span class="bib-cell__sub bib-num">
+              Prévu le {{ a.emprunt.date_retour_prevue | date: 'd MMM' }}
+              @if (a.emprunt.date_retour_effective) {
+                · rendu le {{ a.emprunt.date_retour_effective | date: 'd MMM' }}
+              }
+            </span>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="montant">
+        <th mat-header-cell *matHeaderCellDef class="droite">Montant</th>
+        <td
+          mat-cell
+          *matCellDef="let a; table: page.items"
+          data-label="Montant"
+          class="bib-num droite"
+        >
+          <strong>{{ a.montant | prix }}</strong>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let a; table: page.items" data-label="Statut">
+          @if (a.payee) {
+            <app-status-badge ton="success" icone="task_alt">Payée</app-status-badge>
+          } @else {
+            <app-status-badge ton="warning" icone="pending">À payer</app-status-badge>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <td mat-cell *matCellDef="let a; table: page.items" class="bib-actions">
+          @if (!a.payee) {
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="ligneEnCours() === a.id_amende"
+              [attr.aria-label]="
+                'Encaisser l’amende de ' + a.utilisateur.prenom + ' ' + a.utilisateur.nom
+              "
+              (click)="encaisser(a)"
+            >
+              <mat-icon>point_of_sale</mat-icon>
+              Encaisser
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+      <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="colonnes.length">
+          @if (payee() === 'impayees' && !recherche.value) {
+            <app-empty-state
+              icone="task_alt"
+              titre="Aucune amende à encaisser"
+              message="Toutes les amendes ont été réglées."
+            />
+          } @else {
+            <app-empty-state icone="search_off" titre="Aucune amende ne correspond" />
+          }
+        </td>
+      </tr>
+    </table>
+    <mat-paginator
+      [length]="page.total"
+      [pageIndex]="page.page - 1"
+      [pageSize]="page.size"
+      [hidePageSize]="true"
+      (page)="changerPage($event)"
+      aria-label="Pagination des amendes"
+    />
+  </div>
+}

@@ -1,0 +1,18 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--bib-space-4);
+  margin-top: var(--bib-space-6);
+}
+
+.section {
+  margin-top: var(--bib-space-12);
+}
+
+.liste {
+  display: grid;
+  gap: var(--bib-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,158 @@
+// Styles communs aux deux panneaux de comptoir (prêt et retour).
+:host {
+  display: block;
+}
+
+.comptoir {
+  display: grid;
+  gap: var(--bib-space-3);
+  height: 100%;
+  padding: var(--bib-space-5) var(--bib-space-6) var(--bib-space-6);
+  border: 1px solid var(--bib-color-border);
+  border-radius: var(--bib-radius-lg);
+  background: var(--bib-color-surface);
+  align-content: start;
+}
+
+.comptoir__entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bib-space-3);
+  margin-bottom: var(--bib-space-2);
+
+  h2 {
+    margin: 0;
+    font-family: var(--bib-font-body);
+    font-size: var(--bib-text-md);
+    font-weight: var(--bib-weight-semibold);
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: var(--bib-text-sm);
+    color: var(--bib-color-text-muted);
+  }
+}
+
+.comptoir__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--bib-radius-md);
+  background: var(--bib-color-primary-soft);
+  color: var(--bib-color-primary);
+}
+
+.comptoir__ligne {
+  display: grid;
+  gap: var(--bib-space-2) var(--bib-space-4);
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.comptoir__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--bib-space-2);
+}
+
+// Code-barres : chiffres à chasse fixe, lisibles d'un coup d'œil
+.code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// Aperçu de l'exemplaire / de l'emprunt trouvé
+.apercu {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+  margin: 0;
+  padding: var(--bib-space-3) var(--bib-space-4);
+  border-radius: var(--bib-radius-md);
+  background: var(--bib-color-surface-sunken);
+
+  > .bib-cell {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  > mat-icon {
+    flex: none;
+    color: var(--bib-color-text-muted);
+  }
+}
+
+.apercu--detail {
+  display: grid;
+  gap: var(--bib-space-3);
+}
+
+.apercu__dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--bib-space-1) var(--bib-space-4);
+  margin: 0;
+  font-size: var(--bib-text-sm);
+
+  dt {
+    color: var(--bib-color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-2);
+  margin: 0;
+  font-size: var(--bib-text-sm);
+
+  mat-icon {
+    flex: none;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &[data-ton='danger'] {
+    color: var(--bib-color-danger);
+  }
+
+  &[data-ton='warning'] {
+    color: var(--bib-color-warning);
+  }
+}
+
+.situation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bib-space-2);
+  min-height: 24px;
+  margin-top: calc(-1 * var(--bib-space-2));
+}
+
+.option-adherent {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+
+  .bib-cell {
+    padding: 0;
+  }
+}
+
+.champ-retour {
+  width: 100%;
+}

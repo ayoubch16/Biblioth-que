@@ -1,0 +1,67 @@
+<app-auth-shell
+  surtitre="Espace membre"
+  titre="Bon retour parmi nous"
+  sousTitre="Connectez-vous pour gérer vos prêts, réservations et commandes."
+>
+  @if (erreur(); as message) {
+    <p class="form-alert" role="alert">
+      <mat-icon aria-hidden="true">error</mat-icon>
+      <span>{{ message }}</span>
+    </p>
+  }
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Adresse e-mail</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      <mat-error>{{ messageErreurChamp(form.controls.email) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mot de passe</mat-label>
+      <input
+        matInput
+        [type]="motDePasseVisible() ? 'text' : 'password'"
+        formControlName="mot_de_passe"
+        autocomplete="current-password"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="motDePasseVisible.set(!motDePasseVisible())"
+        [attr.aria-label]="
+          motDePasseVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+        "
+        [attr.aria-pressed]="motDePasseVisible()"
+      >
+        <mat-icon>{{ motDePasseVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-error>{{ messageErreurChamp(form.controls.mot_de_passe) }}</mat-error>
+    </mat-form-field>
+
+    <button mat-flat-button class="auth-form__submit" type="submit" [disabled]="envoi()">
+      @if (envoi()) {
+        <mat-progress-spinner mode="indeterminate" diameter="20" aria-label="Connexion en cours" />
+      } @else {
+        Se connecter
+      }
+    </button>
+  </form>
+
+  <p class="auth-switch">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+
+  @if (comptesDemo.length) {
+    <div class="demo">
+      <p class="demo__titre">Comptes de démonstration</p>
+      <div class="demo__comptes">
+        @for (c of comptesDemo; track c.email) {
+          <button mat-stroked-button type="button" (click)="remplirDemo(c.email)">
+            <mat-icon>{{ c.icone }}</mat-icon>
+            {{ c.libelle }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</app-auth-shell>

@@ -1,0 +1,54 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
+import { CartButton } from '../components/cart-button/cart-button';
+import { SiteFooter } from '../components/site-footer/site-footer';
+import { SiteHeader } from '../components/site-header/site-header';
+import { UserMenu } from '../components/user-menu/user-menu';
+
+/** Layout de la partie publique : en-tête, contenu, pied de page. */
+@Component({
+  selector: 'app-public-layout',
+  imports: [RouterOutlet, RouterLink, SiteHeader, SiteFooter, MatButton, UserMenu, CartButton],
+  template: `
+    <app-site-header>
+      @if (auth.estConnecte()) {
+        <a mat-button [routerLink]="auth.accueil()" class="hide-xs">
+          {{ auth.estAdmin() ? 'Administration' : 'Mon espace' }}
+        </a>
+        @if (auth.estAdherent()) {
+          <app-cart-button />
+        }
+        <app-user-menu />
+      } @else {
+        <a mat-button routerLink="/connexion" class="hide-xs">Connexion</a>
+        <a mat-flat-button routerLink="/inscription">S’inscrire</a>
+      }
+    </app-site-header>
+    <main id="contenu" class="layout-main" tabindex="-1">
+      <router-outlet />
+    </main>
+    <app-site-footer />
+  `,
+  styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    .layout-main {
+      flex: 1;
+      outline: none;
+    }
+    @media (max-width: 479.98px) {
+      .hide-xs {
+        display: none;
+      }
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PublicLayout {
+  protected readonly auth = inject(AuthService);
+}

@@ -1,0 +1,67 @@
+// Styles partagés par les formulaires de connexion et d'inscription.
+
+.auth-form {
+  display: grid;
+  gap: var(--bib-space-1);
+  margin-top: var(--bib-space-6);
+}
+
+.auth-form__row {
+  display: grid;
+  gap: 0 var(--bib-space-3);
+
+  @media (min-width: 480px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.auth-form__submit {
+  height: 48px;
+  margin-top: var(--bib-space-2);
+  font-size: var(--bib-text-md);
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bib-space-2);
+  margin: var(--bib-space-4) 0 0;
+  padding: var(--bib-space-3) var(--bib-space-4);
+  border-radius: var(--bib-radius-md);
+  background: var(--bib-color-danger-soft);
+  color: var(--bib-color-danger);
+  font-size: var(--bib-text-sm);
+  font-weight: var(--bib-weight-medium);
+}
+
+.auth-switch {
+  margin: var(--bib-space-6) 0 0;
+  text-align: center;
+  color: var(--bib-color-text-muted);
+  font-size: var(--bib-text-sm);
+}
+
+.demo {
+  margin-top: var(--bib-space-6);
+  padding-top: var(--bib-space-5);
+  border-top: 1px dashed var(--bib-color-border-strong);
+}
+
+.demo__titre {
+  margin-bottom: var(--bib-space-3);
+  color: var(--bib-color-text-subtle);
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.demo__comptes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bib-space-2);
+}
+
+mat-progress-spinner {
+  margin-inline: auto;
+}

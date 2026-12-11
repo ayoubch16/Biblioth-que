@@ -1,0 +1,89 @@
+<section class="hero">
+  <div class="bib-container hero__inner">
+    <p class="bib-eyebrow">Bibliothèque universitaire</p>
+    <h1 class="hero__title">Des milliers de pages <em>à portée de main.</em></h1>
+    <p class="hero__lead">
+      Cherchez un livre, empruntez-le, réservez-le ou achetez-le, le tout au même endroit.
+    </p>
+
+    <form class="bib-search hero__search" role="search" (submit)="rechercher($event)">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <label for="recherche-accueil" class="visually-hidden">Rechercher dans le catalogue</label>
+      <input
+        id="recherche-accueil"
+        type="search"
+        placeholder="Titre, auteur, ISBN…"
+        autocomplete="off"
+        [formControl]="recherche"
+      />
+      <button mat-flat-button type="submit">Rechercher</button>
+    </form>
+  </div>
+</section>
+
+<!-- Nouveautés -->
+<section class="bib-container section" aria-labelledby="titre-nouveautes">
+  <div class="bib-section-head">
+    <h2 id="titre-nouveautes">Nouveautés</h2>
+    <a routerLink="/catalogue" [queryParams]="{ tri: '-annee_publication' }"
+      >Voir tout le catalogue →</a
+    >
+  </div>
+  @if (nouveautes.error()) {
+    <p class="bib-muted">Les nouveautés n’ont pas pu être chargées.</p>
+  } @else {
+    <app-book-shelf
+      libelle="Nouveautés"
+      [livres]="nouveautes.value() ?? []"
+      [chargement]="nouveautes.isLoading()"
+    />
+  }
+</section>
+
+<!-- Catégories : sous la ligne de flottaison, chargées à l'approche -->
+@defer (on viewport) {
+  <section class="bib-container section" aria-labelledby="titre-categories">
+    <div class="bib-section-head">
+      <h2 id="titre-categories">Parcourir par catégorie</h2>
+    </div>
+    <ul class="categories">
+      @for (c of categories(); track c.id_categorie) {
+        <li>
+          <a
+            class="categorie"
+            routerLink="/catalogue"
+            [queryParams]="{ categorie: c.id_categorie }"
+            [style.--cat]="c.couleur"
+          >
+            <span class="categorie__icone"
+              ><mat-icon aria-hidden="true">{{ c.icone }}</mat-icon></span
+            >
+            <span class="categorie__nom">{{ c.nom }}</span>
+            <mat-icon class="categorie__fleche" aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+        </li>
+      } @empty {
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <li><app-skeleton hauteur="72px" rayon="var(--bib-radius-lg)" /></li>
+        }
+      }
+    </ul>
+  </section>
+} @placeholder {
+  <div class="bib-container section">
+    <app-skeleton hauteur="180px" rayon="var(--bib-radius-lg)" />
+  </div>
+}
+
+<!-- Services -->
+<section class="bib-container section pillars" aria-label="Services de la bibliothèque">
+  @for (p of piliers; track p.titre) {
+    <a class="pillar" [routerLink]="p.lien" [queryParams]="p.params">
+      <span class="pillar__icon"
+        ><mat-icon aria-hidden="true">{{ p.icon }}</mat-icon></span
+      >
+      <h2 class="pillar__title">{{ p.titre }}</h2>
+      <p class="pillar__text">{{ p.texte }}</p>
+    </a>
+  }
+</section>

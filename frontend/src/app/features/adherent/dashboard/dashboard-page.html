@@ -1,0 +1,123 @@
+<header class="bib-page-header">
+  <p class="bib-eyebrow">{{ dateDuJour }}</p>
+  <h1>Bonjour {{ auth.utilisateur()?.prenom }}</h1>
+  <p>Voici l’essentiel de votre activité à la bibliothèque.</p>
+</header>
+
+<!-- Alertes -->
+@if (nbRetards() > 0) {
+  <div class="bib-alert" data-ton="danger" role="alert">
+    <mat-icon aria-hidden="true">warning</mat-icon>
+    <p>
+      <strong>{{ pluriel(nbRetards(), 'livre') }} en retard.</strong>
+      Rapportez-{{ nbRetards() > 1 ? 'les' : 'le' }} au plus vite : chaque jour de retard est
+      facturé.
+    </p>
+    <a mat-button routerLink="/espace/emprunts">Voir</a>
+  </div>
+}
+@if (nbPretes() > 0) {
+  <div class="bib-alert" data-ton="success" role="status">
+    <mat-icon aria-hidden="true">inventory</mat-icon>
+    <p>
+      <strong
+        >{{ pluriel(nbPretes(), 'réservation') }} prête{{ nbPretes() > 1 ? 's' : '' }} à
+        retirer</strong
+      >
+      à l’accueil de la bibliothèque.
+    </p>
+    <a mat-button routerLink="/espace/reservations">Voir</a>
+  </div>
+}
+
+<!-- Indicateurs -->
+<section class="kpis" aria-label="Indicateurs">
+  <app-stat-card
+    libelle="Emprunts en cours"
+    icone="library_books"
+    ton="info"
+    lien="/espace/emprunts"
+    [valeur]="enCoursCount()"
+    [chargement]="emprunts.isLoading()"
+  />
+  <app-stat-card
+    libelle="En retard"
+    icone="warning"
+    lien="/espace/emprunts"
+    [ton]="nbRetards() > 0 ? 'danger' : 'success'"
+    [valeur]="nbRetards()"
+    [detail]="nbRetards() > 0 ? 'À rapporter rapidement' : 'Tout est en ordre'"
+    [chargement]="emprunts.isLoading()"
+  />
+  <app-stat-card
+    libelle="Réservations actives"
+    icone="bookmark"
+    ton="warning"
+    lien="/espace/reservations"
+    [valeur]="nbResasActives()"
+    [detail]="nbPretes() > 0 ? (nbPretes() | pluriel: 'prête' : 'à retirer') : ''"
+    [chargement]="reservations.isLoading()"
+  />
+  <app-stat-card
+    libelle="Amendes à régler"
+    icone="payments"
+    lien="/espace/amendes"
+    [ton]="montantImpaye() > 0 ? 'danger' : 'success'"
+    [valeur]="montantImpaye() | prix"
+    [chargement]="amendes.isLoading()"
+  />
+</section>
+
+<!-- Échéances -->
+<section class="section" aria-labelledby="titre-echeances">
+  <div class="bib-section-head">
+    <h2 id="titre-echeances">À rendre prochainement</h2>
+    <a routerLink="/espace/emprunts">Tous mes emprunts →</a>
+  </div>
+  @if (emprunts.error()) {
+    <app-empty-state
+      variante="erreur"
+      icone="cloud_off"
+      titre="Vos emprunts n’ont pas pu être chargés"
+    >
+      <button mat-stroked-button type="button" (click)="emprunts.reload()">Réessayer</button>
+    </app-empty-state>
+  } @else if (emprunts.isLoading()) {
+    <app-list-skeleton [nombre]="2" />
+  } @else {
+    <ul class="liste">
+      @for (e of prochains(); track e.id_emprunt) {
+        <li><app-emprunt-item [emprunt]="e" /></li>
+      } @empty {
+        <li>
+          <app-empty-state
+            icone="local_library"
+            titre="Aucun emprunt en cours"
+            message="Parcourez le catalogue et réservez votre prochaine lecture."
+          >
+            <a mat-flat-button routerLink="/catalogue">Explorer le catalogue</a>
+          </app-empty-state>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<!-- Recommandations personnalisées (sous la ligne de flottaison) -->
+@defer (on viewport) {
+  <section class="section" aria-labelledby="titre-recos">
+    <div class="bib-section-head">
+      <h2 id="titre-recos">Sélectionnés pour vous</h2>
+      <span class="bib-muted">D’après vos lectures</span>
+    </div>
+    @if (!recommandations.error()) {
+      <app-book-shelf
+        libelle="Recommandations personnalisées"
+        [livres]="recommandations.value() ?? []"
+        [chargement]="recommandations.isLoading()"
+      />
+    }
+  </section>
+} @placeholder {
+  <div class="section"><app-skeleton hauteur="300px" rayon="var(--bib-radius-lg)" /></div>
+}

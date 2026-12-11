@@ -1,0 +1,33 @@
+<app-site-header>
+  <app-cart-button />
+  <app-user-menu />
+</app-site-header>
+
+<section class="space-bar" aria-label="Mon espace">
+  <div class="bib-container">
+    <p class="bib-eyebrow space-bar__title">Mon espace</p>
+    <nav mat-tab-nav-bar [tabPanel]="panel" aria-label="Rubriques de mon espace">
+      @for (item of nav; track item.route) {
+        <a
+          mat-tab-link
+          [routerLink]="item.route"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          [active]="rla.isActive"
+        >
+          <mat-icon class="space-bar__icon" aria-hidden="true">{{ item.icon }}</mat-icon>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</section>
+
+<main id="contenu" class="bib-container layout-main" tabindex="-1">
+  <mat-tab-nav-panel #panel>
+    <router-outlet />
+  </mat-tab-nav-panel>
+</main>
+
+<app-site-footer />

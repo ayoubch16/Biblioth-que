@@ -1,0 +1,46 @@
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bib-space-4);
+}
+
+.entete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bib-space-2);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--bib-space-4);
+}
+
+.graphiques {
+  display: grid;
+  gap: var(--bib-space-4);
+  margin-top: var(--bib-space-6);
+  transition: opacity var(--bib-duration) var(--bib-ease);
+
+  // Rechargement : on garde le rendu précédent atténué (pas de flash)
+  &.is-reloading {
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 1100px) {
+  // 6 indicateurs : 2 rangées de 3 (pas de rangée orpheline)
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .graphiques {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .graphiques__large {
+    grid-column: 1 / -1;
+  }
+}

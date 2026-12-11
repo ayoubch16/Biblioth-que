@@ -1,0 +1,43 @@
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bib-space-4);
+}
+
+.is-reloading {
+  opacity: 0.6;
+  transition: opacity var(--bib-duration) var(--bib-ease);
+}
+
+.personne {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+  padding-block: var(--bib-space-2);
+
+  &.is-inactif {
+    .personne__nom {
+      color: var(--bib-color-text-muted);
+    }
+
+    app-avatar {
+      filter: grayscale(1);
+    }
+  }
+}
+
+.personne__nom {
+  display: block;
+  font-weight: var(--bib-weight-semibold);
+}
+
+.personne__email {
+  font-size: var(--bib-text-sm);
+  color: var(--bib-color-text-muted);
+}
+
+.danger {
+  --mat-button-text-label-text-color: var(--bib-color-danger);
+}

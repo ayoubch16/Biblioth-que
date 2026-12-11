@@ -1,0 +1,163 @@
+<header class="bib-page-header">
+  <h1>Réservations</h1>
+  <p>
+    Mettez un exemplaire de côté quand une réservation peut être servie, puis remettez-le à
+    l’adhérent : le prêt est enregistré automatiquement.
+  </p>
+</header>
+
+<div class="bib-toolbar">
+  <mat-button-toggle-group
+    [value]="statut()"
+    (change)="filtrer($event.value)"
+    aria-label="Filtrer par statut"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="en_attente">En attente</mat-button-toggle>
+    <mat-button-toggle value="prete">Prêtes</mat-button-toggle>
+    <mat-button-toggle value="honoree">Honorées</mat-button-toggle>
+    <mat-button-toggle value="annulee">Annulées</mat-button-toggle>
+    <mat-button-toggle value="toutes">Toutes</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher (titre, adhérent)</mat-label>
+    <input matInput type="search" [formControl]="recherche" />
+  </mat-form-field>
+</div>
+
+@if (resultats.error()) {
+  <app-empty-state
+    variante="erreur"
+    icone="cloud_off"
+    titre="Les réservations n’ont pas pu être chargées"
+  >
+    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+  </app-empty-state>
+} @else if (!resultats.hasValue()) {
+  <app-list-skeleton [nombre]="5" />
+} @else {
+  @let page = resultats.value();
+  <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
+    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Réservations">
+      <ng-container matColumnDef="adherent">
+        <th mat-header-cell *matHeaderCellDef>Adhérent</th>
+        <td mat-cell *matCellDef="let r; table: page.items">
+          <div class="personne">
+            <app-avatar [personne]="r.utilisateur" [taille]="32" />
+            <div class="bib-cell">
+              <span class="bib-cell__main">{{ r.utilisateur.prenom }} {{ r.utilisateur.nom }}</span>
+              <span class="bib-cell__sub">{{ r.utilisateur.email }}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="livre">
+        <th mat-header-cell *matHeaderCellDef>Livre</th>
+        <td mat-cell *matCellDef="let r; table: page.items" data-label="Livre">
+          <span class="bib-cell__main">{{ r.livre.titre }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Réservé le</th>
+        <td mat-cell *matCellDef="let r; table: page.items" data-label="Réservé le">
+          <div class="bib-cell">
+            <span class="bib-num">{{ r.date_reservation | date: 'd MMM y' }}</span>
+            @if (r.statut === 'en_attente' || r.statut === 'prete') {
+              <span class="bib-cell__sub bib-num">{{ anciennete(r) }}</span>
+            }
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let r; table: page.items" data-label="Statut">
+          <app-status-badge [info]="STATUT_RESERVATION[r.statut]" />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <td mat-cell *matCellDef="let r; table: page.items" class="bib-actions">
+          @let occupe = ligneEnCours() === cle(r);
+          @if (peut(r, 'prete')) {
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="occupe"
+              [attr.aria-label]="
+                'Mettre de côté « ' +
+                r.livre.titre +
+                ' » pour ' +
+                r.utilisateur.prenom +
+                ' ' +
+                r.utilisateur.nom
+              "
+              (click)="mettreDeCote(r)"
+            >
+              <mat-icon>inventory</mat-icon>
+              Mettre de côté
+            </button>
+          }
+          @if (peut(r, 'honoree')) {
+            <button
+              mat-flat-button
+              type="button"
+              [disabled]="occupe"
+              [attr.aria-label]="
+                'Remettre « ' +
+                r.livre.titre +
+                ' » à ' +
+                r.utilisateur.prenom +
+                ' ' +
+                r.utilisateur.nom
+              "
+              (click)="remettre(r)"
+            >
+              <mat-icon>handshake</mat-icon>
+              Remettre
+            </button>
+          }
+          @if (peut(r, 'annulee')) {
+            <button
+              mat-button
+              type="button"
+              class="bib-btn-danger"
+              [disabled]="occupe"
+              [attr.aria-label]="
+                'Annuler la réservation de « ' +
+                r.livre.titre +
+                ' » par ' +
+                r.utilisateur.prenom +
+                ' ' +
+                r.utilisateur.nom
+              "
+              (click)="annuler(r)"
+            >
+              Annuler
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+      <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="colonnes.length">
+          <app-empty-state icone="bookmark_remove" [titre]="titreVide()" />
+        </td>
+      </tr>
+    </table>
+    <mat-paginator
+      [length]="page.total"
+      [pageIndex]="page.page - 1"
+      [pageSize]="page.size"
+      [hidePageSize]="true"
+      (page)="changerPage($event)"
+      aria-label="Pagination des réservations"
+    />
+  </div>
+}

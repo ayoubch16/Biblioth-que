@@ -1,0 +1,78 @@
+<div class="bib-container sg">
+  <header>
+    <p class="bib-eyebrow">Design system</p>
+    <h1>Papier &amp; Encre</h1>
+    <p class="bib-muted">Tokens, typographie et composants. Basculez le thème en haut à droite.</p>
+  </header>
+
+  <section>
+    <h2>Couleurs</h2>
+    <ul class="sg__swatches">
+      @for (c of couleurs; track c) {
+        <li class="sg__swatch">
+          <span class="sg__chip" [style.background]="'var(--bib-color-' + c + ')'"></span>
+          <code>--bib-color-{{ c }}</code>
+        </li>
+      }
+    </ul>
+    <h3>Catégories (couvertures)</h3>
+    <ul class="sg__covers">
+      @for (n of categories; track n) {
+        <li class="sg__cover" [style.background]="'var(--bib-cat-' + n + ')'">
+          <span>Catégorie {{ n }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Typographie</h2>
+    <p class="sg__display">Fraunces — L’art de lire</p>
+    <h1>Titre de niveau 1</h1>
+    <h2>Titre de niveau 2</h2>
+    <h3>Titre de niveau 3</h3>
+    <p>
+      Inter pour le texte courant. Une bibliothèque est un lieu où l’on rencontre des idées, des
+      voix et des époques. <a href="#contenu">Un lien</a> dans un paragraphe.
+    </p>
+  </section>
+
+  <section>
+    <h2>Boutons</h2>
+    <div class="sg__row">
+      <button mat-flat-button>Principal</button>
+      <button mat-stroked-button>Secondaire</button>
+      <button mat-button>Texte</button>
+      <button mat-flat-button disabled>Désactivé</button>
+      <button mat-icon-button aria-label="Favori"><mat-icon>favorite</mat-icon></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Statuts</h2>
+    <div class="sg__row">
+      @for (s of statuts; track s.label) {
+        <span class="sg__badge" [attr.data-ton]="s.ton">{{ s.label }}</span>
+      }
+    </div>
+    <mat-chip-set aria-label="Filtres d’exemple" class="sg__row">
+      <mat-chip>Roman</mat-chip>
+      <mat-chip>Informatique</mat-chip>
+      <mat-chip>Disponible</mat-chip>
+    </mat-chip-set>
+  </section>
+
+  <section class="sg__grid">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h3>Carte</h3>
+        <p class="bib-muted">Surface, bordure fine et rayon large.</p>
+      </mat-card-content>
+    </mat-card>
+    <mat-form-field appearance="outline">
+      <mat-label>Adresse e-mail</mat-label>
+      <input matInput type="email" placeholder="nom@exemple.ma" />
+      <mat-hint>Champ de formulaire Material</mat-hint>
+    </mat-form-field>
+  </section>
+</div>

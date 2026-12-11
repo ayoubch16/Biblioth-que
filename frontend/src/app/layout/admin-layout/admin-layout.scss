@@ -1,0 +1,121 @@
+.admin {
+  height: 100dvh;
+}
+
+// --- Sidenav ----------------------------------------------------------------
+.admin__sidenav {
+  width: var(--bib-sidenav-width);
+  padding: var(--bib-space-4) var(--bib-space-3);
+  border-right: 1px solid var(--bib-color-border);
+  transition: width var(--bib-duration) var(--bib-ease);
+
+  &.is-rail {
+    width: var(--bib-sidenav-rail-width);
+  }
+}
+
+.admin__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 var(--bib-space-2) var(--bib-space-4);
+
+  .is-rail & {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+.admin__badge {
+  padding: 2px var(--bib-space-2);
+  border-radius: var(--bib-radius-pill);
+  background: var(--bib-color-primary-soft);
+  color: var(--bib-color-primary);
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+}
+
+.admin__group {
+  margin: var(--bib-space-5) var(--bib-space-3) var(--bib-space-2);
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bib-color-text-subtle);
+}
+
+.admin__sep {
+  margin: var(--bib-space-3) var(--bib-space-2);
+  border: 0;
+  border-top: 1px solid var(--bib-color-border);
+}
+
+.admin__link {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+  padding: var(--bib-space-2) var(--bib-space-3);
+  border-radius: var(--bib-radius-md);
+  color: var(--bib-color-text-muted);
+  font-size: var(--bib-text-sm);
+  font-weight: var(--bib-weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--bib-duration-fast) var(--bib-ease),
+    color var(--bib-duration-fast) var(--bib-ease);
+
+  &:hover {
+    background: var(--bib-color-neutral-soft);
+    color: var(--bib-color-text);
+  }
+
+  &.is-active {
+    background: var(--bib-color-primary-soft);
+    color: var(--bib-color-primary);
+  }
+
+  .is-rail & {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+// --- Contenu ----------------------------------------------------------------
+.admin__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-2);
+  height: var(--bib-header-height);
+  padding-inline: var(--bib-space-3) var(--bib-gutter);
+  border-bottom: 1px solid var(--bib-color-border);
+  background: color-mix(in srgb, var(--bib-color-bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.admin__public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bib-space-1);
+  color: var(--bib-color-text-muted);
+  font-size: var(--bib-text-sm);
+  text-decoration: none;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.admin__spacer {
+  flex: 1;
+}
+
+.admin__main {
+  padding: var(--bib-space-8) var(--bib-gutter);
+  outline: none;
+}

@@ -1,0 +1,86 @@
+<a mat-button routerLink="/espace/commandes" class="retour">
+  <mat-icon>arrow_back</mat-icon>
+  Mes commandes
+</a>
+
+@if (commande.error()) {
+  @if (introuvable()) {
+    <app-empty-state icone="search_off" titre="Commande introuvable">
+      <a mat-flat-button routerLink="/espace/commandes">Retour à mes commandes</a>
+    </app-empty-state>
+  } @else {
+    <app-empty-state
+      variante="erreur"
+      icone="cloud_off"
+      titre="La commande n’a pas pu être chargée"
+    >
+      <button mat-stroked-button type="button" (click)="commande.reload()">Réessayer</button>
+    </app-empty-state>
+  }
+} @else if (commande.hasValue()) {
+  @let c = commande.value();
+  <header class="bib-page-header entete">
+    <div>
+      <h1>Commande n° {{ c.id_commande }}</h1>
+      <p>Passée le {{ c.date_commande | date: 'EEEE d MMMM y à HH:mm' }}</p>
+    </div>
+    <app-status-badge [info]="statuts[c.statut]" />
+  </header>
+
+  <!-- Suivi -->
+  @if (c.statut === 'annulee') {
+    <div class="bib-alert" role="status">
+      <mat-icon aria-hidden="true">cancel</mat-icon>
+      <p>Cette commande a été annulée. Les livres ont été remis en stock.</p>
+    </div>
+  } @else {
+    <ol class="suivi" aria-label="Suivi de la commande">
+      @for (s of suivi(); track s.etape) {
+        <li
+          class="suivi__etape"
+          [attr.data-etat]="s.etat"
+          [attr.aria-current]="s.etat === 'courante' ? 'step' : null"
+        >
+          <span class="suivi__pastille">
+            <mat-icon aria-hidden="true">{{
+              s.etat === 'faite' ? 'check' : s.info.icone
+            }}</mat-icon>
+          </span>
+          <span class="suivi__libelle">{{ s.info.libelle }}</span>
+        </li>
+      }
+    </ol>
+  }
+
+  <!-- Lignes -->
+  <section class="bib-panel" aria-labelledby="titre-articles">
+    <h2 id="titre-articles" class="titre-section">Articles</h2>
+    <ul class="lignes">
+      @for (l of c.lignes; track l.id_livre) {
+        <li class="ligne">
+          <app-book-cover
+            class="ligne__cover"
+            taille="sm"
+            [titre]="l.livre.titre"
+            [idCategorie]="l.livre.id_categorie"
+          />
+          <div>
+            <a class="ligne__titre" [routerLink]="['/catalogue', l.id_livre]">{{
+              l.livre.titre
+            }}</a>
+            <p class="bib-muted ligne__auteurs">{{ l.livre.auteurs | auteurs }}</p>
+          </div>
+          <span class="ligne__qte">{{ l.quantite }} × {{ l.prix_unitaire | prix }}</span>
+          <span class="ligne__total">{{ l.quantite * l.prix_unitaire | prix }}</span>
+        </li>
+      }
+    </ul>
+    <div class="total">
+      <span>Total</span>
+      <strong>{{ c.montant_total | prix }}</strong>
+    </div>
+    <p class="note">Les prix sont ceux en vigueur au moment de la commande.</p>
+  </section>
+} @else {
+  <app-list-skeleton [nombre]="2" />
+}

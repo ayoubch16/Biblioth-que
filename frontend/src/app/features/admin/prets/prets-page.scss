@@ -1,0 +1,37 @@
+.comptoirs {
+  display: grid;
+  gap: var(--bib-space-5);
+  margin-bottom: var(--bib-space-10);
+
+  @media (min-width: 1100px) {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.titre-liste {
+  margin: 0 0 var(--bib-space-4);
+}
+
+.personne {
+  display: flex;
+  align-items: center;
+  gap: var(--bib-space-3);
+}
+
+.compteur {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: var(--bib-space-1);
+  padding-inline: 6px;
+  border-radius: 10px;
+  background: var(--bib-color-danger);
+  color: var(--bib-color-surface);
+  font-size: var(--bib-text-xs);
+  font-weight: var(--bib-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  // Le libellé du bouton bascule a un line-height de 48 px : on le neutralise
+  line-height: 20px;
+  vertical-align: middle;
+}
