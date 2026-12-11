@@ -5,9 +5,7 @@ CLAUDE.md
 .idea/
 
 # --- Secrets ---
-.env
-.env.*
-!.env.example
+# backend/.env est versionné volontairement (projet universitaire, base locale).
 
 # --- Frontend (Angular) ---
 node_modules/
