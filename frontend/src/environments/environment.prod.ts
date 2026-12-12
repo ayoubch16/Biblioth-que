@@ -8,4 +8,10 @@ export const environment = {
   useMock: false,
   apiUrl: '/api',
   backendUrl: '/backend',
+  /**
+   * L'IA passe par le proxy de ng serve, qui garde la clé côté serveur.
+   * En production, il faut un reverse proxy équivalent sur /ia (sinon l'IA est indisponible).
+   */
+  iaUrl: '/ia',
+  iaModele: 'gemini-flash-lite-latest',
 };

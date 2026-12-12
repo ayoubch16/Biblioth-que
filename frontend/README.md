@@ -144,12 +144,16 @@ données de démonstration (`scripts/seed-backend.py`) et différences visibles 
 - Emprunts (en cours et historique, alertes de retard et amende estimée).
 - Réservations (annulation), panier (achat ou réservation), commandes avec suivi.
 - Amendes, profil (photo, téléphone, mot de passe).
+- **Assistant IA** (Gemini) : questions sur le catalogue, les emprunts, réservations
+  et amendes (voir [docs/IA.md](docs/IA.md)).
 
 ### Espace administrateur (`/admin`)
 - Tableau de bord : indicateurs, emprunts par mois, état du fonds, livres les
   plus empruntés (chaque graphique a une vue tableau accessible).
 - Catalogue : livres (plusieurs auteurs, prix et stock de vente), exemplaires
   (code-barres, état, statut), auteurs, éditeurs, catégories.
+  **Description automatique** d'un livre et suggestion de catégorie par IA
+  (Gemini, voir [docs/IA.md](docs/IA.md)).
 - **Prêts et retours** : comptoir de prêt (recherche de l'adhérent, aperçu de
   l'exemplaire), retour par code-barres avec calcul de l'amende, suivi des
   retards et relance par e-mail.
@@ -177,7 +181,8 @@ src/app/
 │   ├── interceptors/      # token Bearer, erreurs globales (snackbar, 401)
 │   ├── guards/            # accès invité / adhérent / admin
 │   ├── mock/              # faux backend (moteur, règles, handlers)
-│   └── backend/           # adaptateur vers le backend FastAPI réel (docs/BACKEND.md)
+│   ├── backend/           # adaptateur vers le backend FastAPI réel (docs/BACKEND.md)
+│   └── ia/                # IA Gemini : assistant, description automatique (docs/IA.md)
 ├── shared/                # composants, pipes, graphiques, utilitaires réutilisables
 ├── layout/                # en-têtes, menus, layouts public / adhérent / admin
 └── features/              # pages, chargées à la demande

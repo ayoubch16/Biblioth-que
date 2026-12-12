@@ -89,6 +89,17 @@ npm start
 
 → **http://localhost:4200**
 
+**Avec l'IA (facultatif)** : l'assistant des adhérents et la description
+automatique des livres utilisent Google Gemini (gratuit). Créer une clé sur
+https://aistudio.google.com puis lancer le frontend ainsi :
+
+```powershell
+$env:GEMINI_API_KEY="votre-cle"; npm start
+```
+
+Ne jamais écrire cette clé dans un fichier du dépôt. Détails :
+[frontend/docs/IA.md](frontend/docs/IA.md).
+
 ---
 
 ## 5. Données de démonstration (facultatif)
@@ -136,6 +147,7 @@ connexion propose alors des comptes de démonstration.
 | Backend : `Access denied for user 'root'` | Mot de passe MySQL absent ou faux dans `DATABASE_URL` (`backend/.env`) |
 | Backend : `Unknown database 'biblio'` | Étape 2 non faite |
 | `npm start` échoue dès le démarrage | Node.js trop ancien : installer Node 22 |
+| « Clé Gemini absente ou invalide » | Relancer `npm start` avec `GEMINI_API_KEY` (voir section 4) |
 | `Port 4200 is already in use` | Un `npm start` tourne déjà : le fermer ou utiliser `npm start -- --port 4300` |
 
 ---
@@ -144,5 +156,6 @@ connexion propose alors des comptes de démonstration.
 
 - [frontend/README.md](frontend/README.md) — fonctionnalités, architecture, scripts npm
 - [frontend/docs/BACKEND.md](frontend/docs/BACKEND.md) — comment le frontend se branche sur l'API
+- [frontend/docs/IA.md](frontend/docs/IA.md) — assistant et description automatique (Gemini)
 - [frontend/docs/API.md](frontend/docs/API.md) — contrat d'API attendu par le frontend
 - [backend/docs/](backend/docs) — documentation de l'API et collection Postman

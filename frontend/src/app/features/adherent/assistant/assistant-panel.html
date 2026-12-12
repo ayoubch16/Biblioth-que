@@ -1,0 +1,104 @@
+@if (ouvert()) {
+  <section class="panneau" role="dialog" aria-labelledby="assistant-titre">
+    <header class="panneau__entete">
+      <mat-icon class="panneau__logo" aria-hidden="true">auto_awesome</mat-icon>
+      <div class="panneau__titres">
+        <h2 id="assistant-titre" class="panneau__titre">Assistant</h2>
+        <p class="panneau__sous-titre">Catalogue, emprunts, réservations, amendes</p>
+      </div>
+      @if (!assistant.vide()) {
+        <button
+          mat-icon-button
+          type="button"
+          (click)="assistant.effacer()"
+          [disabled]="assistant.enCours()"
+          matTooltip="Nouvelle conversation"
+          aria-label="Nouvelle conversation"
+        >
+          <mat-icon>restart_alt</mat-icon>
+        </button>
+      }
+      <button mat-icon-button type="button" (click)="fermer()" aria-label="Fermer l’assistant">
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <div #fil class="fil" aria-live="polite">
+      @if (assistant.vide()) {
+        <div class="accueil">
+          <p>Bonjour ! Posez-moi une question sur la bibliothèque ou sur votre compte.</p>
+          <ul class="suggestions">
+            @for (s of suggestions; track s) {
+              <li>
+                <button type="button" class="suggestion" (click)="envoyer(s)">{{ s }}</button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      @for (m of assistant.messages(); track $index) {
+        <p class="bulle" [class.bulle--moi]="m.role === 'utilisateur'">
+          <span class="visually-hidden"
+            >{{ m.role === 'utilisateur' ? 'Vous' : 'Assistant' }} :</span
+          >
+          <span class="bulle__texte">{{ m.texte }}</span>
+        </p>
+      }
+
+      @if (assistant.enCours()) {
+        <p class="ecrit" role="status">
+          <mat-spinner diameter="16" aria-hidden="true" />
+          L’assistant réfléchit…
+        </p>
+      }
+
+      @if (assistant.erreur(); as erreur) {
+        <div class="erreur" role="alert">
+          <p>{{ erreur }}</p>
+          <button mat-button type="button" (click)="assistant.reessayer()">Réessayer</button>
+        </div>
+      }
+    </div>
+
+    <form class="saisie" (ngSubmit)="envoyer()">
+      <textarea
+        #champ
+        class="saisie__champ"
+        rows="1"
+        name="question"
+        [ngModel]="question()"
+        (ngModelChange)="question.set($event)"
+        (keydown.enter)="toucheEntree($event)"
+        [maxlength]="questionMax"
+        placeholder="Votre question…"
+        aria-label="Votre question"
+      ></textarea>
+      <button
+        mat-icon-button
+        type="submit"
+        class="saisie__envoyer"
+        [disabled]="!question().trim() || assistant.enCours()"
+        aria-label="Envoyer"
+      >
+        <mat-icon>send</mat-icon>
+      </button>
+    </form>
+    <p class="mention">
+      Réponses générées par IA (Gemini) : vérifiez les informations importantes.
+    </p>
+  </section>
+}
+
+<button
+  mat-fab
+  type="button"
+  class="lanceur"
+  (click)="basculer()"
+  [attr.aria-expanded]="ouvert()"
+  [attr.aria-label]="ouvert() ? 'Fermer l’assistant' : 'Ouvrir l’assistant'"
+  [matTooltip]="ouvert() ? '' : 'Assistant'"
+  matTooltipPosition="left"
+>
+  <mat-icon>{{ ouvert() ? 'close' : 'chat' }}</mat-icon>
+</button>

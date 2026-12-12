@@ -6,11 +6,13 @@ import { CartButton } from '../components/cart-button/cart-button';
 import { SiteFooter } from '../components/site-footer/site-footer';
 import { SiteHeader } from '../components/site-header/site-header';
 import { UserMenu } from '../components/user-menu/user-menu';
+import { AssistantPanel } from '../../features/adherent/assistant/assistant-panel';
 import { ADHERENT_NAV } from '../navigation';
 
 /**
  * Layout de l'espace adhérent : en-tête du site + barre d'onglets des
- * rubriques personnelles (défilable horizontalement sur mobile).
+ * rubriques personnelles (défilable horizontalement sur mobile),
+ * et bouton flottant de l’assistant IA.
  */
 @Component({
   selector: 'app-adherent-layout',
@@ -26,6 +28,7 @@ import { ADHERENT_NAV } from '../navigation';
     MatIcon,
     CartButton,
     UserMenu,
+    AssistantPanel,
   ],
   templateUrl: './adherent-layout.html',
   styleUrl: './adherent-layout.scss',

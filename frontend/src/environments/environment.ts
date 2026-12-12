@@ -16,4 +16,11 @@ export const environment = {
   useMock: false,
   apiUrl: '/api',
   backendUrl: '/backend',
+  /** Proxy vers l'API Gemini : proxy.conf.js y ajoute la clé GEMINI_API_KEY. */
+  iaUrl: '/ia',
+  /**
+   * Modèle Gemini : alias « lite » tenu à jour par Google, rapide (~1 s par appel).
+   * gemini-flash-latest répond mieux mais prend ~20 s par appel en offre gratuite.
+   */
+  iaModele: 'gemini-flash-lite-latest',
 };
