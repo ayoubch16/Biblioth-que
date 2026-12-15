@@ -76,6 +76,16 @@ export class BackendClient {
     return this.tokens !== null;
   }
 
+  /** Jeton d'accès courant (envoyé au proxy IA de production, qui le vérifie). */
+  get jetonAcces(): string | null {
+    return this.tokens?.access_token ?? null;
+  }
+
+  /** Renouvelle le jeton d'accès s'il a expiré (en lisant le compte connecté). */
+  async rafraichirSession(): Promise<void> {
+    await this.get('/compte/moi');
+  }
+
   ouvrirSession(tokens: TokensBackend): void {
     if (this.tokens && this.tokens.refresh_token !== tokens.refresh_token) this.revoquer();
     this.tokens = tokens;

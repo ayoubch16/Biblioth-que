@@ -22,3 +22,6 @@ __pycache__/
 # --- Système ---
 .DS_Store
 Thumbs.db
+
+# Configuration de production du proxy (contient la clé Gemini)
+bibliotheque-config.php

@@ -156,6 +156,7 @@ connexion propose alors des comptes de démonstration.
 
 - [frontend/README.md](frontend/README.md) — fonctionnalités, architecture, scripts npm
 - [frontend/docs/BACKEND.md](frontend/docs/BACKEND.md) — comment le frontend se branche sur l'API
+- [frontend/docs/DEPLOIEMENT.md](frontend/docs/DEPLOIEMENT.md) — mise en ligne du frontend sur Hostinger (branche deploy/hostinger)
 - [frontend/docs/IA.md](frontend/docs/IA.md) — assistant et description automatique (Gemini)
 - [frontend/docs/API.md](frontend/docs/API.md) — contrat d'API attendu par le frontend
 - [backend/docs/](backend/docs) — documentation de l'API et collection Postman

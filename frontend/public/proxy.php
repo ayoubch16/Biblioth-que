@@ -1,0 +1,177 @@
+<?php
+/**
+ * Proxy du frontend Ex Libris en production (Hostinger), équivalent de proxy.conf.js :
+ *
+ *   /backend/...  → backend FastAPI (le backend n'autorise pas le CORS : le navigateur
+ *                   passe donc par ce même domaine).
+ *   /ia/...       → API Google Gemini. La clé reste sur le serveur et n'est utilisée
+ *                   que pour un utilisateur connecté (jeton vérifié auprès du backend),
+ *                   avec une limite de requêtes par adresse IP.
+ *
+ * Configuration : fichier bibliotheque-config.php placé dans le dossier PARENT du site
+ * (hors de public_html, donc jamais téléchargeable). Modèle : deploy/bibliotheque-config.example.php.
+ * À défaut, variables d'environnement BACKEND_URL et GEMINI_API_KEY.
+ */
+
+declare(strict_types=1);
+
+$fichierConfig = dirname(__DIR__) . '/bibliotheque-config.php';
+$config = is_file($fichierConfig) ? require $fichierConfig : [];
+
+$BACKEND = rtrim((string) ($config['backend_url'] ?? (getenv('BACKEND_URL') ?: 'https://biblio.fastapicloud.dev')), '/');
+$CLE_GEMINI = (string) ($config['gemini_api_key'] ?? (getenv('GEMINI_API_KEY') ?: ''));
+$MODELES_IA = $config['modeles_ia'] ?? ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+$IA_PAR_MINUTE = (int) ($config['ia_requetes_par_minute'] ?? 30);
+
+const GEMINI = 'https://generativelanguage.googleapis.com';
+const CORPS_MAX = 512 * 1024;
+
+// ------------------------------------------------------------------ Routage
+$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+$uri = (string) $_SERVER['REQUEST_URI'];
+$chemin = substr($uri, strlen($base)); // ex. /backend/catalogue/livres?page=1
+
+if (strpos($chemin, '/backend/') === 0) {
+    $entetes = ['Content-Type: ' . ($_SERVER['CONTENT_TYPE'] ?? 'application/json')];
+    $auth = enteteAuthorization();
+    if ($auth !== '') {
+        $entetes[] = 'Authorization: ' . $auth;
+    }
+    relayer($_SERVER['REQUEST_METHOD'], $BACKEND . substr($chemin, strlen('/backend')), $entetes, corps());
+}
+
+if (strpos($chemin, '/ia/') === 0) {
+    $route = parse_url(substr($chemin, strlen('/ia')), PHP_URL_PATH);
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        || !preg_match('#^/v1beta/models/([\w.-]+):generateContent$#', (string) $route, $m)
+        || !in_array($m[1], $MODELES_IA, true)) {
+        repondre(404, ['error' => ['message' => 'Requête IA non autorisée.']]);
+    }
+    if ($CLE_GEMINI === '') {
+        repondre(403, ['error' => ['message' => 'API key absente sur le serveur (gemini_api_key).']]);
+    }
+    if (!sessionValide((string) ($_SERVER['HTTP_X_BIB_SESSION'] ?? ''), $BACKEND)) {
+        repondre(401, ['error' => ['message' => 'Connexion requise pour utiliser l’IA.']]);
+    }
+    if (!sousLaLimite($IA_PAR_MINUTE)) {
+        repondre(429, ['error' => ['message' => 'Trop de requêtes IA, réessayez dans une minute.']]);
+    }
+    relayer('POST', GEMINI . $route, ['Content-Type: application/json', 'x-goog-api-key: ' . $CLE_GEMINI], corps());
+}
+
+repondre(404, ['detail' => 'Not Found']);
+
+// ------------------------------------------------------------------ Fonctions
+
+function corps(): string
+{
+    $corps = (string) file_get_contents('php://input', false, null, 0, CORPS_MAX + 1);
+    if (strlen($corps) > CORPS_MAX) {
+        repondre(413, ['detail' => 'Requête trop volumineuse.']);
+    }
+    return $corps;
+}
+
+function enteteAuthorization(): string
+{
+    return (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+}
+
+/** Envoie la requête à la cible et renvoie sa réponse (statut, type, corps) au navigateur. */
+function relayer(string $methode, string $url, array $entetes, string $corps): void
+{
+    $typeReponse = 'application/json';
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_CUSTOMREQUEST => $methode,
+        CURLOPT_HTTPHEADER => $entetes,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 90,
+        CURLOPT_HEADERFUNCTION => function ($ch, string $ligne) use (&$typeReponse): int {
+            if (stripos($ligne, 'Content-Type:') === 0) {
+                $typeReponse = trim(substr($ligne, 13));
+            }
+            return strlen($ligne);
+        },
+    ]);
+    if ($methode !== 'GET' && $methode !== 'DELETE' && $corps !== '') {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $corps);
+    }
+    $reponse = curl_exec($ch);
+    $statut = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+
+    if ($reponse === false || $statut === 0) {
+        repondre(502, ['detail' => 'Service injoignable.']);
+    }
+    http_response_code($statut);
+    header('Content-Type: ' . $typeReponse);
+    header('Cache-Control: no-store');
+    echo $reponse;
+    exit;
+}
+
+function repondre(int $statut, array $json): void
+{
+    http_response_code($statut);
+    header('Content-Type: application/json');
+    header('Cache-Control: no-store');
+    echo json_encode($json, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+/** Jeton d'accès du backend valide ? Vérifié auprès du backend, puis gardé 5 minutes en cache. */
+function sessionValide(string $jeton, string $backend): bool
+{
+    if ($jeton === '' || strlen($jeton) > 4096) {
+        return false;
+    }
+    $cache = sys_get_temp_dir() . '/bib-ia-session-' . hash('sha256', $jeton);
+    if (is_file($cache) && time() - (int) filemtime($cache) < 300) {
+        return true;
+    }
+    $ch = curl_init($backend . '/compte/moi');
+    curl_setopt_array($ch, [
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $jeton],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 20,
+    ]);
+    curl_exec($ch);
+    $ok = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200;
+    curl_close($ch);
+    if ($ok) {
+        @touch($cache);
+    }
+    return $ok;
+}
+
+/** Limite simple par adresse IP (fenêtre glissante d'une minute). */
+function sousLaLimite(int $parMinute): bool
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'inconnue');
+    $fichier = sys_get_temp_dir() . '/bib-ia-limite-' . hash('sha256', $ip);
+    $f = @fopen($fichier, 'c+');
+    if ($f === false) {
+        return true; // pas de stockage temporaire : on ne bloque pas
+    }
+    flock($f, LOCK_EX);
+    $maintenant = time();
+    $horodatages = array_filter(
+        (array) json_decode((string) stream_get_contents($f), true),
+        function ($t) use ($maintenant): bool {
+            return is_int($t) && $maintenant - $t < 60;
+        }
+    );
+    $autorise = count($horodatages) < $parMinute;
+    if ($autorise) {
+        $horodatages[] = $maintenant;
+    }
+    ftruncate($f, 0);
+    rewind($f);
+    fwrite($f, json_encode(array_values($horodatages)));
+    flock($f, LOCK_UN);
+    fclose($f);
+    return $autorise;
+}

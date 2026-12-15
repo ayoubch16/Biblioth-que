@@ -51,8 +51,9 @@ Navigateur ──/ia/...──▶ proxy de ng serve ──(+ clé)──▶ API 
 - **Modèle** : `iaModele` dans `src/environments/environment.ts`
   (`gemini-flash-lite-latest`, ~1 s par appel). `gemini-flash-latest` répond un
   peu mieux mais prend ~20 s par appel en offre gratuite.
-- Ce proxy n'existe qu'avec `ng serve`. Pour un déploiement (`ng build`), il
-  faudrait un reverse proxy équivalent sur `/ia`, ou une route dans le backend.
+- En production (Hostinger), c'est `public/proxy.php` qui joue ce rôle : la
+  clé est dans `bibliotheque-config.php`, hors du site, et seuls les utilisateurs
+  connectés peuvent utiliser l'IA. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
 ### Assistant
 

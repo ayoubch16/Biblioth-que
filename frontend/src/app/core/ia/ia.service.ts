@@ -1,8 +1,9 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { TimeoutError, firstValueFrom, retry, throwError, timeout, timer } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { sansGestionErreur } from '../api/http-context';
+import { BackendClient } from '../backend/backend-client';
 import { GeminiContent, GeminiPart, GeminiReponse, GeminiRequete } from './gemini.types';
 import { IaErreur, MessageIa, OutilIa, SchemaIa } from './ia.model';
 
@@ -14,8 +15,10 @@ const DELAI_MAX = 60_000;
 const ATTENTE_NOUVEL_ESSAI = 2_000;
 
 /**
- * Accès à l'IA générative (Google Gemini) via le proxy /ia de ng serve,
- * qui ajoute la clé GEMINI_API_KEY : la clé ne passe jamais par le navigateur.
+ * Accès à l'IA générative (Google Gemini) via le proxy /ia (proxy.conf.js avec
+ * ng serve, public/proxy.php en production), qui ajoute la clé : elle ne passe
+ * jamais par le navigateur. En production, le proxy n'accepte que les
+ * utilisateurs connectés : le jeton de session est envoyé dans X-Bib-Session.
  *
  * Les requêtes n'utilisent pas la gestion d'erreurs globale (pas de snackbar
  * ni de déconnexion sur 401) : chaque erreur devient une IaErreur en français.
@@ -23,6 +26,7 @@ const ATTENTE_NOUVEL_ESSAI = 2_000;
 @Injectable({ providedIn: 'root' })
 export class IaService {
   private readonly http = inject(HttpClient);
+  private readonly backend = inject(BackendClient);
   private readonly url = `${environment.iaUrl}/v1beta/models/${environment.iaModele}:generateContent`;
 
   /**
@@ -78,8 +82,27 @@ export class IaService {
   private async generer(requete: GeminiRequete): Promise<GeminiContent> {
     let reponse: GeminiReponse;
     try {
-      reponse = await firstValueFrom(
-        this.http.post<GeminiReponse>(this.url, requete, { context: sansGestionErreur() }).pipe(
+      reponse = await this.envoyer(requete).catch(async (err: unknown) => {
+        // Jeton de session expiré : on le renouvelle puis on réessaie une fois.
+        if (!(err instanceof HttpErrorResponse && err.status === 401 && this.backend.connecte)) {
+          throw err;
+        }
+        await this.backend.rafraichirSession().catch(() => undefined);
+        return this.envoyer(requete);
+      });
+    } catch (err) {
+      throw new IaErreur(messageErreurIa(err));
+    }
+    return contenuDe(reponse);
+  }
+
+  private envoyer(requete: GeminiRequete): Promise<GeminiReponse> {
+    const jeton = this.backend.jetonAcces;
+    const headers = jeton ? new HttpHeaders({ 'X-Bib-Session': jeton }) : undefined;
+    return firstValueFrom(
+      this.http
+        .post<GeminiReponse>(this.url, requete, { context: sansGestionErreur(), headers })
+        .pipe(
           timeout(DELAI_MAX),
           retry({
             count: 1,
@@ -89,23 +112,23 @@ export class IaService {
                 : throwError(() => err),
           }),
         ),
-      );
-    } catch (err) {
-      throw new IaErreur(messageErreurIa(err));
-    }
+    );
+  }
+}
 
-    if (reponse.promptFeedback?.blockReason) {
+/** Contenu de la réponse du modèle, ou erreur si elle est vide ou bloquée. */
+function contenuDe(reponse: GeminiReponse): GeminiContent {
+  if (reponse.promptFeedback?.blockReason) {
+    throw new IaErreur('Cette demande a été bloquée par le filtre de sécurité de l’IA.');
+  }
+  const candidat = reponse.candidates?.[0];
+  if (!candidat?.content?.parts?.length) {
+    if (candidat?.finishReason === 'SAFETY') {
       throw new IaErreur('Cette demande a été bloquée par le filtre de sécurité de l’IA.');
     }
-    const candidat = reponse.candidates?.[0];
-    if (!candidat?.content?.parts?.length) {
-      if (candidat?.finishReason === 'SAFETY') {
-        throw new IaErreur('Cette demande a été bloquée par le filtre de sécurité de l’IA.');
-      }
-      throw new IaErreur('L’IA n’a pas renvoyé de réponse. Réessayez.');
-    }
-    return { role: 'model', parts: candidat.content.parts };
+    throw new IaErreur('L’IA n’a pas renvoyé de réponse. Réessayez.');
   }
+  return { role: 'model', parts: candidat.content.parts };
 }
 
 /** Texte visible d'une réponse (sans le raisonnement interne). */
@@ -146,8 +169,11 @@ export function messageErreurIa(err: unknown): string {
   if (err.status === 0 || err.status === 502 || err.status === 504) {
     return 'Le service d’IA est injoignable. Vérifiez la connexion Internet.';
   }
+  if (err.status === 401 && /Connexion requise/.test(detail)) {
+    return 'Session expirée : reconnectez-vous pour utiliser l’IA.';
+  }
   if (err.status === 401 || err.status === 403 || /API[ _]?KEY/i.test(detail)) {
-    return 'Clé Gemini absente ou invalide : relancez le frontend avec la variable GEMINI_API_KEY.';
+    return 'Clé Gemini absente ou invalide (GEMINI_API_KEY en local, bibliotheque-config.php sur le serveur).';
   }
   if (err.status === 429) {
     return 'Limite gratuite de Gemini atteinte. Réessayez dans une minute.';
