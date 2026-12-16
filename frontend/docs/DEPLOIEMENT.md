@@ -102,6 +102,19 @@ reste désactivée.
 
 Activer aussi le **SSL** (hPanel → Sécurité → SSL) pour avoir `https://`.
 
+## Données de démonstration (test)
+
+`deploy/donnees-demo.sql` remplit la base MySQL du backend avec le jeu de démo :
+30 livres, 60 exemplaires, 25 emprunts, amendes, réservations, commandes et
+11 comptes (mot de passe **password123** pour tous : `root@exlibris.ma`
+super_admin, `admin@exlibris.ma`, `adherent@exlibris.ma`…).
+
+- À exécuter **une fois**, après les migrations Alembic (les tables doivent exister).
+- ⚠ Il **vide d'abord toutes les tables** (comptes compris) : uniquement pour une
+  base de test.
+- Exemple : `mysql -u UTILISATEUR -p --default-character-set=utf8mb4 NOM_BASE < donnees-demo.sql`
+  (ou onglet « Importer » de phpMyAdmin / l'outil SQL de l'hébergeur).
+
 ## Mettre à jour le site
 
 Sur la branche `deploy/hostinger` : `npm run build`, puis renvoyer le contenu de
