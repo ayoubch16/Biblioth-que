@@ -11,7 +11,7 @@
  */
 return [
     // Adresse du backend FastAPI déployé (sans / final).
-    'backend_url' => 'https://biblio.fastapicloud.dev',
+    'backend_url' => 'https://biblio-d5d897f5.fastapicloud.dev',
 
     // Clé gratuite créée sur https://aistudio.google.com (laisser vide pour désactiver l'IA).
     'gemini_api_key' => '',

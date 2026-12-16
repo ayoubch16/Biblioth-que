@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 $config = chargerConfig();
 
-$BACKEND = rtrim((string) ($config['backend_url'] ?? (getenv('BACKEND_URL') ?: 'https://biblio.fastapicloud.dev')), '/');
+$BACKEND = rtrim((string) ($config['backend_url'] ?? (getenv('BACKEND_URL') ?: 'https://biblio-d5d897f5.fastapicloud.dev')), '/');
 $CLE_GEMINI = (string) ($config['gemini_api_key'] ?? (getenv('GEMINI_API_KEY') ?: ''));
 $MODELES_IA = $config['modeles_ia'] ?? ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 $IA_PAR_MINUTE = (int) ($config['ia_requetes_par_minute'] ?? 30);

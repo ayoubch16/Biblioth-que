@@ -5,7 +5,7 @@
  * le même chemin est dans « baseHref » (angular.json, configuration production).
  * Pour changer de dossier, modifier les trois valeurs ensemble.
  *
- * Le backend FastAPI (https://biblio.fastapicloud.dev) n'autorise pas le CORS :
+ * Le backend FastAPI (https://biblio-d5d897f5.fastapicloud.dev) n'autorise pas le CORS :
  * le navigateur appelle donc /biblio/backend et /biblio/ia sur le domaine du
  * frontend, et public/proxy.php relaie vers le backend et vers l'API Gemini
  * (clé gardée sur le serveur). L'adresse du backend se règle dans bibliotheque-config.php.
