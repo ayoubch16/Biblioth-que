@@ -8,15 +8,15 @@
  *                   que pour un utilisateur connecté (jeton vérifié auprès du backend),
  *                   avec une limite de requêtes par adresse IP.
  *
- * Configuration : fichier bibliotheque-config.php placé dans le dossier PARENT du site
- * (hors de public_html, donc jamais téléchargeable). Modèle : deploy/bibliotheque-config.example.php.
+ * Configuration : fichier bibliotheque-config.php placé dans le premier dossier HORS de
+ * public_html (ex. domains/devchoukri.com/), donc jamais téléchargeable.
+ * Modèle : deploy/bibliotheque-config.example.php.
  * À défaut, variables d'environnement BACKEND_URL et GEMINI_API_KEY.
  */
 
 declare(strict_types=1);
 
-$fichierConfig = dirname(__DIR__) . '/bibliotheque-config.php';
-$config = is_file($fichierConfig) ? require $fichierConfig : [];
+$config = chargerConfig();
 
 $BACKEND = rtrim((string) ($config['backend_url'] ?? (getenv('BACKEND_URL') ?: 'https://biblio.fastapicloud.dev')), '/');
 $CLE_GEMINI = (string) ($config['gemini_api_key'] ?? (getenv('GEMINI_API_KEY') ?: ''));
@@ -62,6 +62,27 @@ if (strpos($chemin, '/ia/') === 0) {
 repondre(404, ['detail' => 'Not Found']);
 
 // ------------------------------------------------------------------ Fonctions
+
+/**
+ * Lit bibliotheque-config.php dans le premier dossier parent situé HORS de la racine
+ * web (public_html), que le site soit à la racine du domaine ou dans un sous-dossier.
+ */
+function chargerConfig(): array
+{
+    $normaliser = function (string $chemin): string {
+        return rtrim(str_replace('\\', '/', $chemin), '/');
+    };
+    $racineWeb = $normaliser((string) (realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? '')) ?: ''));
+    $dossier = $normaliser(__DIR__);
+    do {
+        $dossier = $normaliser(dirname($dossier));
+        $dansLeSite = $racineWeb !== '' && strpos($dossier . '/', $racineWeb . '/') === 0;
+    } while ($dansLeSite && $dossier !== $normaliser(dirname($dossier)));
+
+    $fichier = $dossier . '/bibliotheque-config.php';
+    $config = is_file($fichier) ? require $fichier : [];
+    return is_array($config) ? $config : [];
+}
 
 function corps(): string
 {

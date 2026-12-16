@@ -46,6 +46,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/biblio/",
               "budgets": [
                 {
                   "type": "initial",

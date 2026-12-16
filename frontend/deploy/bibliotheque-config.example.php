@@ -2,10 +2,10 @@
 /**
  * Configuration du proxy de production (public/proxy.php).
  *
- * 1. Copier ce fichier sous le nom « bibliotheque-config.php » dans le dossier
- *    PARENT du site, à côté de public_html (jamais dans public_html) :
- *        domains/votre-domaine.com/bibliotheque-config.php
- *        domains/votre-domaine.com/public_html/index.html …
+ * 1. Copier ce fichier sous le nom « bibliotheque-config.php » à côté de
+ *    public_html (jamais dans public_html), même si le site est dans un sous-dossier :
+ *        domains/devchoukri.com/bibliotheque-config.php
+ *        domains/devchoukri.com/public_html/biblio/index.html …
  * 2. Remplacer les valeurs.
  * Ne jamais versionner le vrai fichier : il contient la clé Gemini.
  */

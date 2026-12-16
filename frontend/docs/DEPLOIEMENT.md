@@ -5,7 +5,7 @@ Branche : `deploy/hostinger`. La branche `main` garde la configuration locale.
 | Élément | Où |
 | --- | --- |
 | Backend FastAPI | déjà hébergé : `https://biblio.fastapicloud.dev` |
-| Frontend (Angular compilé) | hébergement Hostinger (Apache + PHP) |
+| Frontend (Angular compilé) | Hostinger, dans le sous-dossier **/biblio/** : `https://devchoukri.com/biblio/` |
 
 ## Principe
 
@@ -14,9 +14,9 @@ ne peut pas l'appeler directement. Sans toucher au backend, le site appelle donc
 **son propre domaine**, et un petit script PHP relaie les requêtes :
 
 ```
-Navigateur ─▶ https://votre-domaine.com/backend/... ─▶ proxy.php ─▶ https://biblio.fastapicloud.dev/...
-           ─▶ https://votre-domaine.com/ia/...      ─▶ proxy.php ─▶ API Gemini (+ clé)
-           ─▶ toute autre URL                       ─▶ index.html (application Angular)
+Navigateur ─▶ https://devchoukri.com/biblio/backend/... ─▶ proxy.php ─▶ https://biblio.fastapicloud.dev/...
+           ─▶ https://devchoukri.com/biblio/ia/...      ─▶ proxy.php ─▶ API Gemini (+ clé)
+           ─▶ toute autre URL sous /biblio/            ─▶ index.html (application Angular)
 ```
 
 - `public/.htaccess` : redirige `/backend` et `/ia` vers `proxy.php`, et toutes
@@ -28,6 +28,16 @@ Navigateur ─▶ https://votre-domaine.com/backend/... ─▶ proxy.php ─▶ 
   - limite le nombre de requêtes par minute et par adresse IP.
 - `bibliotheque-config.php` (hors de `public_html`) : adresse du backend et clé
   Gemini. Modèle : `deploy/bibliotheque-config.example.php`.
+
+Le sous-dossier `/biblio/` est réglé à deux endroits, à modifier ensemble pour en changer :
+
+| Fichier | Valeur |
+| --- | --- |
+| `angular.json` → configuration `production` | `"baseHref": "/biblio/"` |
+| `src/environments/environment.prod.ts` | `backendUrl: '/biblio/backend'`, `iaUrl: '/biblio/ia'` |
+
+Sans le bon `baseHref`, le navigateur cherche les fichiers JavaScript à la racine du
+domaine : la page reste vide (seulement la couleur de fond).
 
 Ces deux fichiers sont copiés automatiquement dans le build.
 
@@ -50,19 +60,19 @@ Le site est dans `frontend/dist/bibliotheque/browser/`. Ce dossier contient
 
 ### 2. Envoyer sur Hostinger
 
-hPanel → **Fichiers** → **Gestionnaire de fichiers** → `public_html` :
+hPanel → **Fichiers** → **Gestionnaire de fichiers** → `public_html/biblio/` :
 
-1. Vider `public_html` (supprimer le `default.php` de Hostinger).
+1. Vider `public_html/biblio/` (anciens fichiers du site).
 2. Envoyer **le contenu** de `dist/bibliotheque/browser/`, pas le dossier
-   lui-même : `index.html` doit être directement dans `public_html`.
+   lui-même : `index.html` doit être directement dans `public_html/biblio/`.
 
 Méthode simple : compresser le contenu en `.zip`, l'envoyer, puis faire
 clic droit → **Extraire**.
 
 ### 3. Configurer le proxy (une seule fois)
 
-Dans le dossier **parent** de `public_html` (en général
-`domains/votre-domaine.com/`), créer `bibliotheque-config.php` à partir de
+À côté de `public_html` (dossier `domains/devchoukri.com/`, **pas** dans
+`public_html` ni dans `biblio`), créer `bibliotheque-config.php` à partir de
 `deploy/bibliotheque-config.example.php` :
 
 ```php
@@ -85,9 +95,9 @@ reste désactivée.
 
 | Test | Résultat attendu |
 | --- | --- |
-| `https://votre-domaine.com/` | page d'accueil |
-| `https://votre-domaine.com/catalogue` puis actualiser (F5) | la page se recharge sans 404 |
-| `https://votre-domaine.com/backend/catalogue/livres?page=1&taille=1` | du JSON (livres) |
+| `https://devchoukri.com/biblio/` | page d'accueil |
+| `https://devchoukri.com/biblio/catalogue` puis actualiser (F5) | la page se recharge sans 404 |
+| `https://devchoukri.com/biblio/backend/catalogue/livres?page=1&taille=1` | du JSON (livres) |
 | Connexion, puis assistant de l'espace adhérent | une réponse de l'IA |
 
 Activer aussi le **SSL** (hPanel → Sécurité → SSL) pour avoir `https://`.
@@ -95,21 +105,18 @@ Activer aussi le **SSL** (hPanel → Sécurité → SSL) pour avoir `https://`.
 ## Mettre à jour le site
 
 Sur la branche `deploy/hostinger` : `npm run build`, puis renvoyer le contenu de
-`dist/bibliotheque/browser/` dans `public_html`. Le fichier de configuration
+`dist/bibliotheque/browser/` dans `public_html/biblio/`. Le fichier de configuration
 n'est pas à renvoyer.
 
 Pour reprendre les nouveautés de `main` : `git checkout deploy/hostinger` puis
 `git merge main`.
 
-## Site dans un sous-dossier
+## Changer de dossier
 
-Exemple : `https://votre-domaine.com/biblio/`.
-
-1. Dans `src/environments/environment.prod.ts`, mettre `backendUrl: '/biblio/backend'`
-   et `iaUrl: '/biblio/ia'`.
-2. Construire avec `npx ng build --base-href /biblio/`.
-3. Envoyer le contenu dans `public_html/biblio/`. Le fichier de configuration
-   va dans `public_html/` (dossier parent du site).
+Pour un autre sous-dossier (ou la racine du domaine : `/`, `/backend`, `/ia`),
+modifier `baseHref` dans angular.json et `backendUrl` / `iaUrl` dans
+environment.prod.ts, puis reconstruire. Le fichier de configuration reste à côté
+de `public_html` : proxy.php le cherche dans le premier dossier hors du site.
 
 ## Problèmes fréquents
 
@@ -120,4 +127,4 @@ Exemple : `https://votre-domaine.com/biblio/`.
 | `/backend/...` renvoie `{"detail":"Not Found"}` partout | Mauvaise adresse de backend : tester l'adresse directement dans le navigateur |
 | « Clé Gemini absente ou invalide » | `gemini_api_key` vide ou fausse, ou fichier de configuration au mauvais endroit |
 | « Requête IA non autorisée » | `iaModele` (environment.prod.ts) absent de `modeles_ia` |
-| Page blanche | Contenu envoyé dans un sous-dossier : `index.html` doit être dans `public_html` |
+| Page vide (seulement la couleur de fond) | `baseHref` différent du dossier réel du site, ou `index.html` pas directement dans `public_html/biblio/` |
