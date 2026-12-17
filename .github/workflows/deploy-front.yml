@@ -67,4 +67,5 @@ jobs:
 
       - name: Rappel (secrets FTP absents)
         if: env.FTP_SERVER == ''
-        run: echo "::warning::Secrets FTP absents : build effectué, rien n'a été envoyé sur Hostinger."
+        run: |
+          echo "::warning::Secrets FTP absents, build effectué mais rien n'a été envoyé sur Hostinger."
