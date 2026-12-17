@@ -4,7 +4,7 @@ Branche : `deploy/hostinger`. La branche `main` garde la configuration locale.
 
 | Élément | Où |
 | --- | --- |
-| Backend FastAPI | déjà hébergé : `https://biblio-d5d897f5.fastapicloud.dev` |
+| Backend FastAPI | déjà hébergé : `https://biblio-e5d1f12b.fastapicloud.dev` |
 | Frontend (Angular compilé) | Hostinger, dans le sous-dossier **/biblio/** : `https://devchoukri.com/biblio/` |
 
 ## Principe
@@ -14,7 +14,7 @@ ne peut pas l'appeler directement. Sans toucher au backend, le site appelle donc
 **son propre domaine**, et un petit script PHP relaie les requêtes :
 
 ```
-Navigateur ─▶ https://devchoukri.com/biblio/backend/... ─▶ proxy.php ─▶ https://biblio-d5d897f5.fastapicloud.dev/...
+Navigateur ─▶ https://devchoukri.com/biblio/backend/... ─▶ proxy.php ─▶ https://biblio-e5d1f12b.fastapicloud.dev/...
            ─▶ https://devchoukri.com/biblio/ia/...      ─▶ proxy.php ─▶ API Gemini (+ clé)
            ─▶ toute autre URL sous /biblio/            ─▶ index.html (application Angular)
 ```
@@ -78,7 +78,7 @@ clic droit → **Extraire**.
 ```php
 <?php
 return [
-    'backend_url' => 'https://biblio-d5d897f5.fastapicloud.dev',
+    'backend_url' => 'https://biblio-e5d1f12b.fastapicloud.dev',
     'gemini_api_key' => 'votre-cle-gemini',
     'modeles_ia' => ['gemini-flash-lite-latest', 'gemini-flash-latest'],
     'ia_requetes_par_minute' => 30,
@@ -88,7 +88,7 @@ return [
 Ce fichier est hors de `public_html` : il ne peut pas être téléchargé depuis le
 site. Il est ignoré par git : **ne jamais le versionner**.
 
-Sans ce fichier, le proxy utilise `https://biblio-d5d897f5.fastapicloud.dev` et l'IA
+Sans ce fichier, le proxy utilise `https://biblio-e5d1f12b.fastapicloud.dev` et l'IA
 reste désactivée.
 
 ### 4. Vérifier
