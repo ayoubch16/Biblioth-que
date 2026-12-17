@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .livre { fill: #2a211b; }
+    .ruban { fill: #a8461f; }
+    @media (prefers-color-scheme: dark) {
+      .livre { fill: #f3ede2; }
+      .ruban { fill: #f0936b; }
+    }
+  </style>
+  <rect x="4" y="3" width="24" height="26" rx="4" class="livre" />
+  <path d="M11 3h8v14l-4-3-4 3z" class="ruban" />
+</svg>
