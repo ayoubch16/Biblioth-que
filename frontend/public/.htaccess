@@ -22,3 +22,8 @@ RewriteRule ^ index.html [L]
 <Files "index.html">
   Header set Cache-Control "no-cache"
 </Files>
+
+# Fichier d'état du déploiement automatique (GitHub Actions) : jamais servi.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>

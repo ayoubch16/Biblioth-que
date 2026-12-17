@@ -1,0 +1,70 @@
+# Déploiement automatique du frontend sur Hostinger (https://devchoukri.com/biblio/).
+#
+# À chaque push sur la branche deploy/hostinger qui touche le frontend :
+#   1. installation des dépendances, tests unitaires et build de production ;
+#   2. envoi du dossier dist/bibliotheque/browser/ par FTP dans public_html/biblio/.
+#
+# Secrets à créer dans GitHub (Settings → Secrets and variables → Actions) :
+#   FTP_SERVER      hôte FTP Hostinger (hPanel → Fichiers → Comptes FTP), ex. ftp.devchoukri.com
+#   FTP_USERNAME    utilisateur FTP
+#   FTP_PASSWORD    mot de passe FTP
+#   FTP_SERVER_DIR  dossier de destination vu depuis la racine FTP, terminé par « / »,
+#                   ex. domains/devchoukri.com/public_html/biblio/
+# Tant que FTP_SERVER n'existe pas, le workflow fait le build mais n'envoie rien.
+#
+# bibliotheque-config.php (clé Gemini) est en dehors de public_html : le déploiement n'y touche pas.
+# Voir frontend/docs/DEPLOIEMENT.md.
+
+name: Déployer le frontend (Hostinger)
+
+on:
+  push:
+    branches: [deploy/hostinger]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-front.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-front
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Tests unitaires
+        run: npx ng test --watch=false
+
+      - name: Build de production (base /biblio/)
+        run: npx ng build
+
+      - name: Envoyer sur Hostinger (FTP)
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: frontend/dist/bibliotheque/browser/
+
+      - name: Rappel (secrets FTP absents)
+        if: env.FTP_SERVER == ''
+        run: echo "::warning::Secrets FTP absents : build effectué, rien n'a été envoyé sur Hostinger."

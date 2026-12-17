@@ -117,6 +117,32 @@ super_admin, `admin@exlibris.ma`, `adherent@exlibris.ma`…).
 
 ## Mettre à jour le site
 
+### Automatiquement (GitHub Actions)
+
+Chaque push sur `deploy/hostinger` qui modifie `frontend/` lance le workflow
+`.github/workflows/deploy-front.yml` : tests, build, puis envoi par FTP dans
+`public_html/biblio/`. Le suivi se fait dans l'onglet **Actions** du dépôt GitHub ;
+le workflow peut aussi être relancé à la main (« Run workflow »).
+
+À configurer une seule fois dans GitHub, *Settings → Secrets and variables → Actions* :
+
+| Secret | Valeur (hPanel → Fichiers → Comptes FTP) |
+|---|---|
+| `FTP_SERVER` | hôte FTP, ex. `ftp.devchoukri.com` |
+| `FTP_USERNAME` | utilisateur FTP |
+| `FTP_PASSWORD` | mot de passe FTP |
+| `FTP_SERVER_DIR` | dossier du site vu depuis la racine FTP, terminé par `/`, ex. `domains/devchoukri.com/public_html/biblio/` ou `public_html/biblio/` |
+
+Pour trouver `FTP_SERVER_DIR`, se connecter en FTP (FileZilla) avec ces identifiants
+et noter le chemin du dossier `biblio`. Tant que `FTP_SERVER` est absent, le workflow
+fait le build sans rien envoyer.
+
+Le premier envoi transfère tout ; les suivants n'envoient que les fichiers modifiés
+(liste tenue dans `.ftp-deploy-sync-state.json`, que le `.htaccess` refuse de servir).
+`bibliotheque-config.php` étant hors de `public_html`, il n'est jamais touché.
+
+### À la main
+
 Sur la branche `deploy/hostinger` : `npm run build`, puis renvoyer le contenu de
 `dist/bibliotheque/browser/` dans `public_html/biblio/`. Le fichier de configuration
 n'est pas à renvoyer.
