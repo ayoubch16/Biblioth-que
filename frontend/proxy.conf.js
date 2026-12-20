@@ -16,7 +16,7 @@ if (!cleGemini) {
     '\n[proxy] GEMINI_API_KEY absente : l’assistant et la description automatique seront indisponibles.\n',
   );
 }
-
+/** */
 module.exports = {
   '/backend': {
     target: 'http://localhost:8000',
