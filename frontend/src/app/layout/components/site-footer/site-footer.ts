@@ -14,7 +14,7 @@ import { APP_NAME } from '../../../core/config/app.constants';
           <a routerLink="/catalogue">Catalogue</a>
           <a routerLink="/connexion">Connexion</a>
         </nav>
-        <p class="footer__copy">© {{ year }} {{ appName }} · Projet universitaire</p>
+        <p class="footer__copy">© {{ year }} {{ appName }}</p>
       </div>
     </footer>
   `,
