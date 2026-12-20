@@ -38,6 +38,8 @@ export interface EmpruntFiltres extends PageParams {
   en_cours?: boolean;
   en_retard?: boolean;
   utilisateur?: number;
+  /** Mois de début de l'emprunt, au format « YYYY-MM » (ex. « 2026-11 »). */
+  mois?: string;
   /** Code-barres exact (retour au comptoir). */
   code_barre?: string;
   /** Recherche : titre, code-barres, nom ou e-mail de l'adhérent. */

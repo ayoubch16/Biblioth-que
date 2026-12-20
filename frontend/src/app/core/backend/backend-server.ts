@@ -14,11 +14,12 @@ import { Injector } from '@angular/core';
 import { Observable, from, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { API_PATHS } from '../api/api-endpoints';
-import { TokenResponse } from '../models';
+import { DashboardStats, TokenResponse } from '../models';
 import { executeMockRequest, mockRouter } from '../mock/mock-engine';
 import { MockResponse, created, ok } from '../mock/mock-router';
 import { asBody } from '../mock/mock-utils';
 import { BackendClient, BackendError, erreur } from './backend-client';
+import { statistiquesReelles } from './backend-statistiques';
 import { Snapshot, chargerSnapshot, versUtilisateur } from './backend-snapshot';
 import { TokensBackend, UtilisateurBackend } from './backend-types';
 import { ECRITURES, SANS_VALIDATION_MOCK, assurerPanier } from './backend-writes';
@@ -149,6 +150,13 @@ async function traiter(
       { get: () => db, set: () => undefined },
       { ...req, authorization: null, utilisateur: snap.moi },
     );
+
+  // Tableau de bord : chiffres du snapshot, graphiques lus sur les routes /statistiques.
+  if (cle === `GET ${API_PATHS.stats.dashboard}`) {
+    const calculees = executer(snap.db);
+    if (calculees.status >= 400) return calculees;
+    return ok(await statistiquesReelles(client, calculees.body as DashboardStats, snap.db));
+  }
 
   if (req.method === 'GET') return executer(snap.db);
 

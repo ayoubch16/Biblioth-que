@@ -130,6 +130,7 @@ const empruntsRoutes = [
     const enCours = qBool(query, 'en_cours');
     const enRetard = qBool(query, 'en_retard');
     const utilisateur = qInt(query, 'utilisateur');
+    const mois = qString(query, 'mois');
     const code = qString(query, 'code_barre')?.toUpperCase() ?? null;
     const q = qString(query, 'q');
     const items = db.emprunts
@@ -139,6 +140,7 @@ const empruntsRoutes = [
           (enCours === null || (e.date_retour_effective === null) === enCours) &&
           (enRetard === null || e.en_retard === enRetard) &&
           (utilisateur === null || e.id_utilisateur === utilisateur) &&
+          (mois === null || e.date_emprunt.startsWith(mois)) &&
           (code === null || e.code_barre === code) &&
           matchesSearch(
             q,

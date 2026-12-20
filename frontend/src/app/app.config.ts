@@ -58,7 +58,8 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       inject(MatIconRegistry).setDefaultFontSetClass('material-symbols-outlined');
     }),
-    // Session restaurée depuis le localStorage : vérification en arrière-plan.
+    // Session restaurée depuis le localStorage : l'application attend la réponse du serveur
+    // (ou le délai maximum) avant de s'afficher, pour ne pas utiliser un état périmé.
     provideAppInitializer(() => inject(AuthService).verifierSession()),
   ],
 };

@@ -9,7 +9,7 @@ import {
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { filter, switchMap } from 'rxjs';
 import { DEMO_RESET } from '../../../core/config/demo';
 import { StatutExemplaire, STATUTS_EXEMPLAIRE } from '../../../core/models';
@@ -65,6 +65,7 @@ const dateMois = (mois: string) => {
 export class AdminDashboardPage {
   private readonly statsService = inject(StatsService);
   private readonly confirm = inject(ConfirmService);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   /** Présent uniquement en mode mock. */
   protected readonly demoReset = inject(DEMO_RESET, { optional: true });
@@ -100,6 +101,13 @@ export class AdminDashboardPage {
         }))
       : [],
   );
+
+  /** Clic sur une colonne : liste des emprunts commencés ce mois-là. */
+  protected ouvrirMois(index: number): void {
+    const mois = this.stats.hasValue() ? this.stats.value().emprunts_par_mois[index]?.mois : undefined;
+    if (!mois) return;
+    void this.router.navigate(['/admin/prets'], { queryParams: { mois } });
+  }
 
   protected reinitialiserDemo(): void {
     const reset = this.demoReset;

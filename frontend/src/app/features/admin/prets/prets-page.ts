@@ -18,7 +18,7 @@ import { MatInput } from '@angular/material/input';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltip } from '@angular/material/tooltip';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { Emprunt, EmpruntFiltres } from '../../../core/models';
 import { EmpruntService } from '../../../core/services/emprunt.service';
@@ -35,6 +35,7 @@ import { RetourForm } from './retour-form';
 const VUES = ['en_cours', 'retard', 'historique'] as const;
 type VuePrets = (typeof VUES)[number];
 const TAILLE_PAGE = 10;
+const MOIS_LONG = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 
 const FILTRES_VUE: Record<VuePrets, EmpruntFiltres> = {
   en_cours: { en_cours: true },
@@ -72,6 +73,7 @@ const FILTRES_VUE: Record<VuePrets, EmpruntFiltres> = {
     PrixPipe,
     PretForm,
     RetourForm,
+    RouterLink,
   ],
   templateUrl: './prets-page.html',
   styleUrl: './prets-page.scss',
@@ -89,15 +91,30 @@ export class PretsPage {
     return VUES.find((x) => x === v) ?? 'en_cours';
   });
 
+  /** Paramètre d'URL ?mois=2026-11 : liste des emprunts commencés ce mois-là (clic sur le graphique). */
+  readonly mois = input<string>();
+  /** Mois valide (« YYYY-MM ») ou null. */
+  protected readonly moisChoisi = computed<string | null>(() => {
+    const m = this.mois();
+    return m && /^\d{4}-\d{2}$/.test(m) ? m : null;
+  });
+  protected readonly libelleMois = computed<string | null>(() => {
+    const m = this.moisChoisi();
+    if (!m) return null;
+    const [annee, mois] = m.split('-').map(Number);
+    return MOIS_LONG.format(new Date(annee, mois - 1, 1));
+  });
+
   protected readonly echeanceEmprunt = echeanceEmprunt;
   protected readonly amendeEstimee = amendeEstimee;
   protected readonly lienRelance = lienRelance;
 
-  protected readonly colonnes = computed(() =>
-    this.vueActive() === 'historique'
+  protected readonly colonnes = computed(() => {
+    if (this.moisChoisi()) return ['adherent', 'livre', 'emprunt', 'echeance', 'rendu', 'actions'];
+    return this.vueActive() === 'historique'
       ? ['adherent', 'livre', 'emprunt', 'rendu']
-      : ['adherent', 'livre', 'emprunt', 'echeance', 'actions'],
-  );
+      : ['adherent', 'livre', 'emprunt', 'echeance', 'actions'];
+  });
 
   protected readonly recherche = new FormControl('', { nonNullable: true });
   private readonly q = toSignal(
@@ -112,7 +129,7 @@ export class PretsPage {
 
   protected readonly resultats = rxResource({
     params: () => ({
-      ...FILTRES_VUE[this.vueActive()],
+      ...this.filtresListe(),
       q: this.q() || undefined,
       page: this.page(),
       size: TAILLE_PAGE,
@@ -127,6 +144,12 @@ export class PretsPage {
 
   constructor() {
     this.recherche.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.page.set(1));
+  }
+
+  /** Un mois choisi remplace la vue : on liste tous les emprunts de ce mois, rendus ou non. */
+  private filtresListe(): EmpruntFiltres {
+    const mois = this.moisChoisi();
+    return mois ? { mois } : FILTRES_VUE[this.vueActive()];
   }
 
   protected changerVue(vue: VuePrets): void {

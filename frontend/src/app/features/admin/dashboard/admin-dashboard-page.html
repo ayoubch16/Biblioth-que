@@ -105,6 +105,7 @@
               libelle="Emprunts par mois"
               unite="emprunts"
               [points]="empruntsParMois()"
+              (choisi)="ouvrirMois($event)"
             />
           } @else {
             <app-skeleton hauteur="230px" />

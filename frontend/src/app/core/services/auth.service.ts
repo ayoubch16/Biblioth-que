@@ -8,6 +8,9 @@ import { STORAGE_KEYS } from '../config/app.constants';
 import { LoginRequest, RegisterRequest, Role, TokenResponse, Utilisateur } from '../models';
 import { PanierService } from './panier.service';
 
+/** Attente maximale de la vérification de session au démarrage, avant d'afficher l'application. */
+const DELAI_VERIFICATION_MS = 8000;
+
 interface Session {
   token: string;
   utilisateur: Utilisateur;
@@ -43,6 +46,11 @@ export class AuthService {
   private readonly panier = inject(PanierService);
 
   private readonly session = signal<Session | null>(lireSession());
+  /**
+   * Vrai une fois que l'utilisateur a été reçu du serveur pendant ce chargement de page
+   * (connexion ou vérification de session). Le localStorage peut contenir un ancien état.
+   */
+  private readonly utilisateurVerifie = signal(false);
 
   readonly utilisateur = computed(() => this.session()?.utilisateur ?? null);
   readonly token = computed(() => this.session()?.token ?? null);
@@ -50,9 +58,12 @@ export class AuthService {
   readonly role = computed<Role | null>(() => this.utilisateur()?.role ?? null);
   readonly estAdmin = computed(() => this.role() === 'admin');
   readonly estAdherent = computed(() => this.role() === 'adherent');
-  /** Compte créé par un administrateur : le mot de passe temporaire doit être changé. */
+  /**
+   * Compte créé par un administrateur : le mot de passe temporaire doit être changé.
+   * Ne s'affiche qu'après confirmation par le serveur, jamais sur la seule base du localStorage.
+   */
   readonly doitChangerMotDePasse = computed(
-    () => this.utilisateur()?.doit_changer_mot_de_passe === true,
+    () => this.utilisateurVerifie() && this.utilisateur()?.doit_changer_mot_de_passe === true,
   );
 
   /** Les erreurs (401 identifiants, 403 compte désactivé) sont affichées par le formulaire. */
@@ -73,14 +84,24 @@ export class AuthService {
   /**
    * Vérifie la session restaurée au démarrage (token encore valide, compte
    * toujours actif) et rafraîchit les informations de l'utilisateur.
+   * La promesse est résolue dès que le serveur répond (ou après un délai maximum),
+   * pour que l'application attende ces informations avant de s'afficher.
    * Un 401 est traité par l'errorInterceptor (déconnexion).
    */
-  verifierSession(): void {
-    if (!this.estConnecte()) return;
-    this.http.get<Utilisateur>(apiUrl(API_PATHS.auth.me)).subscribe({
-      next: (u) => this.majUtilisateur(u),
-      error: () => undefined, // déjà géré globalement
+  verifierSession(): Promise<void> {
+    if (!this.estConnecte()) return Promise.resolve();
+    const verification = new Promise<void>((resolve) => {
+      this.http.get<Utilisateur>(apiUrl(API_PATHS.auth.me)).subscribe({
+        next: (u) => {
+          this.majUtilisateur(u);
+          this.utilisateurVerifie.set(true);
+          resolve();
+        },
+        error: () => resolve(), // déjà géré globalement
+      });
     });
+    const delai = new Promise<void>((resolve) => setTimeout(resolve, DELAI_VERIFICATION_MS));
+    return Promise.race([verification, delai]);
   }
 
   /** Met à jour l'utilisateur de la session (ex. après modification du profil). */
@@ -112,6 +133,7 @@ export class AuthService {
   private ouvrirSession(res: TokenResponse): Utilisateur {
     this.panier.vider(); // le panier d'un éventuel utilisateur précédent
     this.definirSession({ token: res.access_token, utilisateur: res.utilisateur });
+    this.utilisateurVerifie.set(true); // reçu à l'instant du serveur
     return res.utilisateur;
   }
 

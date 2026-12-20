@@ -11,6 +11,7 @@
 <h2 class="titre-liste">Suivi des emprunts</h2>
 
 <div class="bib-toolbar">
+  @if (!moisChoisi()) {
   <mat-button-toggle-group
     [value]="vueActive()"
     (change)="changerVue($event.value)"
@@ -26,12 +27,23 @@
     </mat-button-toggle>
     <mat-button-toggle value="historique">Historique</mat-button-toggle>
   </mat-button-toggle-group>
+  }
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
     <mat-label>Rechercher (titre, code-barres, adhérent)</mat-label>
     <input matInput type="search" [formControl]="recherche" />
   </mat-form-field>
 </div>
+
+@if (libelleMois(); as libelle) {
+  <div class="bib-alert" role="note">
+    <mat-icon aria-hidden="true">calendar_month</mat-icon>
+    <p>
+      Emprunts commencés en <strong>{{ libelle }}</strong>, rendus ou non.
+    </p>
+    <a mat-button routerLink="/admin/prets" [queryParams]="{ mois: null }">Voir tous les prêts</a>
+  </div>
+}
 
 @if (vueActive() === 'retard' && nbRetards.hasValue() && nbRetards.value() > 0) {
   <div class="bib-alert" data-ton="danger" role="note">
@@ -130,6 +142,7 @@
               <mat-icon>forward_to_inbox</mat-icon>
             </a>
           }
+          @if (!e.date_retour_effective) {
           <button
             mat-button
             type="button"
@@ -141,6 +154,7 @@
             <mat-icon>assignment_return</mat-icon>
             Retour
           </button>
+          }
         </td>
       </ng-container>
 
@@ -148,6 +162,9 @@
       <tr mat-row *matRowDef="let row; columns: colonnes()"></tr>
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="colonnes().length">
+          @if (moisChoisi()) {
+            <app-empty-state icone="calendar_month" titre="Aucun emprunt enregistré ce mois-ci" />
+          } @else {
           @switch (vueActive()) {
             @case ('retard') {
               <app-empty-state
@@ -162,6 +179,7 @@
             @default {
               <app-empty-state icone="library_books" titre="Aucun prêt en cours ne correspond" />
             }
+          }
           }
         </td>
       </tr>

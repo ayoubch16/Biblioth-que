@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 
 export interface PointColonne {
   /** Libellé court sous la colonne (ex. « déc. »). */
@@ -49,6 +49,7 @@ export function graduations(max: number, n = 4): number[] {
                 (pointerleave)="actif.set(null)"
                 (focus)="actif.set(i)"
                 (blur)="actif.set(null)"
+                (click)="choisi.emit(i)"
               >
                 @if (p.valeur > 0) {
                   <span
@@ -95,6 +96,8 @@ export class ColumnChart {
   readonly libelle = input('Histogramme');
   readonly unite = input('');
   readonly hauteur = input(200);
+  /** Émis avec l'index de la colonne cliquée. */
+  readonly choisi = output<number>();
 
   protected readonly actif = signal<number | null>(null);
   protected readonly ticks = computed(() =>
