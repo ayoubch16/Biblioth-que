@@ -345,7 +345,14 @@ export async function chargerSnapshot(client: BackendClient, connecte: boolean):
   }
 
   const db: MockDb = {
-    _meta: { date_reference: today(), exemplaires_inconnus: !lecteur },
+    _meta: {
+      date_reference: today(),
+      exemplaires_inconnus: !lecteur,
+      // Visiteur : la disponibilité vient du catalogue public du backend.
+      disponibilites_publiques: lecteur
+        ? undefined
+        : Object.fromEntries(livres.map((l) => [l.id_livre, l.nb_exemplaires_disponibles ?? null])),
+    },
     utilisateurs: [...utilisateurs.values()],
     categories: refs.categories,
     editeurs: refs.editeurs,

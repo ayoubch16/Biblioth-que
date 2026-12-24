@@ -52,18 +52,28 @@ Navigateur ──/ia/...──▶ proxy de ng serve ──(+ clé)──▶ API 
   (`gemini-flash-lite-latest`, ~1 s par appel). `gemini-flash-latest` répond un
   peu mieux mais prend ~20 s par appel en offre gratuite.
 - En production (Hostinger), c'est `public/proxy.php` qui joue ce rôle : la
-  clé est dans `bibliotheque-config.php`, hors du site, et seuls les utilisateurs
-  connectés peuvent utiliser l'IA. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+  clé est dans `bibliotheque-config.php`, hors du site. Un adhérent connecté a
+  `ia_requetes_par_minute` requêtes par minute et par adresse IP ; un visiteur
+  non connecté, plus basse : `ia_requetes_par_minute_visiteur` (5 par défaut).
+  Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
 ### Assistant
 
 - `core/ia/assistant.service.ts` : conversation (en mémoire, vidée quand
   l'utilisateur change) et instructions système en français.
-- `core/ia/assistant-outils.ts` : outils que Gemini peut appeler, **tous en
-  lecture seule** : `chercher_livres`, `details_livre`, `lister_categories`,
-  `mes_emprunts`, `mes_reservations`, `mes_amendes`. Ils passent par l'API
-  habituelle avec le jeton de l'adhérent : l'assistant ne voit que ce que
-  l'adhérent peut voir et ne peut rien modifier.
+- `core/ia/assistant-outils.ts` : outils de l'**adhérent**, **tous en lecture
+  seule** : `chercher_livres`, `details_livre`, `lister_categories` (partagés,
+  voir `outils-catalogue.ts`), puis `mes_emprunts`, `mes_reservations`,
+  `mes_amendes`. Ils passent par l'API habituelle avec le jeton de l'adhérent :
+  l'assistant ne voit que ce que l'adhérent peut voir et ne peut rien modifier.
+- `core/ia/assistant-outils-visiteur.ts` : outils du **visiteur non connecté**,
+  catalogue public seulement (`chercher_livres`, `details_livre`,
+  `lister_categories`). Aucun outil ne lit un compte. Les catégories sont
+  déduites des livres du catalogue public, car `/categories` demande un compte.
+  La disponibilité vient du backend (`nb_exemplaires_disponibles` sur le
+  catalogue public). Le rôle est choisi à chaque question, selon la connexion.
+- Le panneau du visiteur est affiché par `layout/public-layout` uniquement
+  sans connexion ; il renvoie vers `/connexion` et `/inscription`.
 - `core/ia/ia.service.ts` : appel de l'API Gemini et boucle d'appel d'outils
   (6 tours au plus), délai de 60 s, un nouvel essai si Gemini est surchargé
   (503/429), messages d'erreur en français.

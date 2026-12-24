@@ -69,6 +69,8 @@ export interface LivreBackend {
   editeur: Omit<EditeurBackend, 'id_editeur'> | null;
   categorie: Omit<CategorieBackend, 'id_categorie'> | null;
   auteurs: Omit<AuteurBackend, 'id_auteur'>[];
+  /** Exemplaires disponibles : fourni par le catalogue public (visiteurs), absent sinon. */
+  nb_exemplaires_disponibles?: number | null;
 }
 
 export interface ExemplaireBackend {

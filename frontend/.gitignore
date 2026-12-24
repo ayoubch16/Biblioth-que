@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Réglages d'environnement personnels (peuvent surcharger les .env versionnés)
+.env*.local
+
 # System files
 .DS_Store
 Thumbs.db

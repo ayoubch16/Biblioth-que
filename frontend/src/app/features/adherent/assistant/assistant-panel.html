@@ -4,7 +4,13 @@
       <mat-icon class="panneau__logo" aria-hidden="true">auto_awesome</mat-icon>
       <div class="panneau__titres">
         <h2 id="assistant-titre" class="panneau__titre">Assistant</h2>
-        <p class="panneau__sous-titre">Catalogue, emprunts, réservations, amendes</p>
+        <p class="panneau__sous-titre">
+          @if (visiteur()) {
+            Catalogue et disponibilités
+          } @else {
+            Catalogue, emprunts, réservations, amendes
+          }
+        </p>
       </div>
       @if (!assistant.vide()) {
         <button
@@ -26,9 +32,15 @@
     <div #fil class="fil" aria-live="polite">
       @if (assistant.vide()) {
         <div class="accueil">
-          <p>Bonjour ! Posez-moi une question sur la bibliothèque ou sur votre compte.</p>
+          <p>
+            @if (visiteur()) {
+              Bonjour ! Posez-moi une question sur le catalogue de la bibliothèque.
+            } @else {
+              Bonjour ! Posez-moi une question sur la bibliothèque ou sur votre compte.
+            }
+          </p>
           <ul class="suggestions">
-            @for (s of suggestions; track s) {
+            @for (s of suggestions(); track s) {
               <li>
                 <button type="button" class="suggestion" (click)="envoyer(s)">{{ s }}</button>
               </li>
@@ -42,8 +54,28 @@
           <span class="visually-hidden"
             >{{ m.role === 'utilisateur' ? 'Vous' : 'Assistant' }} :</span
           >
-          <span class="bulle__texte">{{ m.texte }}</span>
+          <span class="bulle__texte">
+            @for (seg of segments(texteAffiche($index, m.texte)); track $index) {
+              @if (seg.lien) {
+                <a [routerLink]="seg.lien">{{ seg.texte }}</a>
+              } @else if (seg.url) {
+                <a [href]="seg.url" target="_blank" rel="noopener noreferrer">{{ seg.texte }}</a>
+              } @else {
+                {{ seg.texte }}
+              }
+            }
+          </span>
         </p>
+      }
+
+      @if (!assistant.vide() && !assistant.enCours() && ecritureTerminee()) {
+        <ul class="suggestions suggestions--suite" aria-label="Autres questions">
+          @for (s of suggestions(); track s) {
+            <li>
+              <button type="button" class="suggestion" (click)="envoyer(s)">{{ s }}</button>
+            </li>
+          }
+        </ul>
       }
 
       @if (assistant.enCours()) {
@@ -84,6 +116,13 @@
         <mat-icon>send</mat-icon>
       </button>
     </form>
+    @if (visiteur()) {
+      <p class="invitation">
+        Pour réserver ou voir votre dossier :
+        <a routerLink="/connexion">se connecter</a> ou
+        <a routerLink="/inscription">créer un compte</a>.
+      </p>
+    }
     <p class="mention">
       Réponses générées par IA (Gemini) : vérifiez les informations importantes.
     </p>
@@ -100,5 +139,5 @@
   [matTooltip]="ouvert() ? '' : 'Assistant'"
   matTooltipPosition="left"
 >
-  <mat-icon>{{ ouvert() ? 'close' : 'chat' }}</mat-icon>
+  <mat-icon>{{ ouvert() ? 'close' : 'smart_toy' }}</mat-icon>
 </button>

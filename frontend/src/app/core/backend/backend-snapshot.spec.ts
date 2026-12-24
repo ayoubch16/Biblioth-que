@@ -18,6 +18,7 @@ const livre: LivreBackend = {
   editeur: { nom: 'Gallimard', pays: 'France' },
   categorie: { nom: 'Roman' },
   auteurs: [{ nom: 'Camus', prenom: 'Albert', nationalite: 'Française' }],
+  nb_exemplaires_disponibles: 1,
 };
 
 /** Faux client : répond selon le chemin, sans réseau. */
@@ -40,7 +41,7 @@ const lister = (db: Parameters<typeof executeMockRequest>[0], path: string) =>
   });
 
 describe('backend-snapshot', () => {
-  it('visiteur : référentiels reconstitués, disponibilité inconnue, prix en nombre', async () => {
+  it('visiteur : référentiels reconstitués, disponibilité du catalogue public, prix en nombre', async () => {
     const snap = await chargerSnapshot(client({ '/catalogue/livres': [livre] }), false);
     const store = { get: () => snap.db, set: () => undefined };
 
@@ -48,7 +49,7 @@ describe('backend-snapshot', () => {
     expect(page.total).toBe(1);
     const l = page.items[0];
     expect(l.prix_vente).toBe(70);
-    expect(l.nb_exemplaires_disponibles).toBeNull();
+    expect(l.nb_exemplaires_disponibles).toBe(1);
     expect(l.quantite_totale).toBe(2);
     expect(l.categorie?.nom).toBe('Roman');
     expect(l.auteurs.map((a) => `${a.prenom} ${a.nom}`)).toEqual(['Albert Camus']);

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { AssistantPanel } from '../../features/adherent/assistant/assistant-panel';
 import { AuthService } from '../../core/services/auth.service';
 import { CartButton } from '../components/cart-button/cart-button';
 import { SiteFooter } from '../components/site-footer/site-footer';
@@ -10,7 +11,16 @@ import { UserMenu } from '../components/user-menu/user-menu';
 /** Layout de la partie publique : en-tête, contenu, pied de page. */
 @Component({
   selector: 'app-public-layout',
-  imports: [RouterOutlet, RouterLink, SiteHeader, SiteFooter, MatButton, UserMenu, CartButton],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    SiteHeader,
+    SiteFooter,
+    MatButton,
+    UserMenu,
+    CartButton,
+    AssistantPanel,
+  ],
   template: `
     <app-site-header>
       @if (auth.estConnecte()) {
@@ -30,6 +40,9 @@ import { UserMenu } from '../components/user-menu/user-menu';
       <router-outlet />
     </main>
     <app-site-footer />
+    @if (!auth.estConnecte()) {
+      <app-assistant-panel />
+    }
   `,
   styles: `
     :host {

@@ -19,6 +19,10 @@ return [
     // Modèles autorisés (doit contenir iaModele de environment.prod.ts).
     'modeles_ia' => ['gemini-flash-lite-latest', 'gemini-flash-latest'],
 
-    // Requêtes IA maximales par minute et par adresse IP.
+    // Requêtes IA maximales par minute et par adresse IP, pour un adhérent connecté.
     'ia_requetes_par_minute' => 30,
+
+    // Requêtes IA maximales par minute et par adresse IP, pour un visiteur non connecté
+    // (assistant du site public). Plus basse : cette route est ouverte à tous.
+    'ia_requetes_par_minute_visiteur' => 5,
 ];

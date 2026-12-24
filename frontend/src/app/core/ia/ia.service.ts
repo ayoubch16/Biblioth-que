@@ -17,8 +17,8 @@ const ATTENTE_NOUVEL_ESSAI = 2_000;
 /**
  * Accès à l'IA générative (Google Gemini) via le proxy /ia (proxy.conf.js avec
  * ng serve, public/proxy.php en production), qui ajoute la clé : elle ne passe
- * jamais par le navigateur. En production, le proxy n'accepte que les
- * utilisateurs connectés : le jeton de session est envoyé dans X-Bib-Session.
+ * jamais par le navigateur. Le jeton de session, s'il existe, est envoyé dans
+ * X-Bib-Session ; sans jeton (visiteur), le proxy applique une limite plus basse.
  *
  * Les requêtes n'utilisent pas la gestion d'erreurs globale (pas de snackbar
  * ni de déconnexion sur 401) : chaque erreur devient une IaErreur en français.

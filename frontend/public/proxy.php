@@ -4,9 +4,10 @@
  *
  *   /backend/...  → backend FastAPI (le backend n'autorise pas le CORS : le navigateur
  *                   passe donc par ce même domaine).
- *   /ia/...       → API Google Gemini. La clé reste sur le serveur et n'est utilisée
- *                   que pour un utilisateur connecté (jeton vérifié auprès du backend),
- *                   avec une limite de requêtes par adresse IP.
+ *   /ia/...       → API Google Gemini. La clé reste sur le serveur. Un adhérent connecté
+ *                   envoie son jeton (vérifié auprès du backend) et a une limite de requêtes
+ *                   par adresse IP ; un visiteur sans jeton peut aussi utiliser l'assistant
+ *                   du site public, avec une limite plus basse (ia_requetes_par_minute_visiteur).
  *
  * Configuration : fichier bibliotheque-config.php placé dans le premier dossier HORS de
  * public_html (ex. domains/devchoukri.com/), donc jamais téléchargeable.
@@ -22,6 +23,7 @@ $BACKEND = rtrim((string) ($config['backend_url'] ?? (getenv('BACKEND_URL') ?: '
 $CLE_GEMINI = (string) ($config['gemini_api_key'] ?? (getenv('GEMINI_API_KEY') ?: ''));
 $MODELES_IA = $config['modeles_ia'] ?? ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 $IA_PAR_MINUTE = (int) ($config['ia_requetes_par_minute'] ?? 30);
+$IA_PAR_MINUTE_VISITEUR = (int) ($config['ia_requetes_par_minute_visiteur'] ?? 5);
 
 const GEMINI = 'https://generativelanguage.googleapis.com';
 const CORPS_MAX = 512 * 1024;
@@ -50,10 +52,14 @@ if (strpos($chemin, '/ia/') === 0) {
     if ($CLE_GEMINI === '') {
         repondre(403, ['error' => ['message' => 'API key absente sur le serveur (gemini_api_key).']]);
     }
-    if (!sessionValide((string) ($_SERVER['HTTP_X_BIB_SESSION'] ?? ''), $BACKEND)) {
+    $jeton = (string) ($_SERVER['HTTP_X_BIB_SESSION'] ?? '');
+    if ($jeton !== '' && !sessionValide($jeton, $BACKEND)) {
+        // Jeton présent mais refusé : le frontend le renouvelle puis réessaie.
         repondre(401, ['error' => ['message' => 'Connexion requise pour utiliser l’IA.']]);
     }
-    if (!sousLaLimite($IA_PAR_MINUTE)) {
+    // Sans jeton : visiteur non connecté, avec une limite plus basse par adresse IP.
+    $adherent = $jeton !== '';
+    if (!sousLaLimite($adherent ? $IA_PAR_MINUTE : $IA_PAR_MINUTE_VISITEUR, $adherent ? 'adherent' : 'visiteur')) {
         repondre(429, ['error' => ['message' => 'Trop de requêtes IA, réessayez dans une minute.']]);
     }
     relayer('POST', GEMINI . $route, ['Content-Type: application/json', 'x-goog-api-key: ' . $CLE_GEMINI], corps());
@@ -168,11 +174,14 @@ function sessionValide(string $jeton, string $backend): bool
     return $ok;
 }
 
-/** Limite simple par adresse IP (fenêtre glissante d'une minute). */
-function sousLaLimite(int $parMinute): bool
+/**
+ * Limite simple par adresse IP (fenêtre glissante d'une minute). Chaque portée
+ * (« adherent », « visiteur ») a son propre compteur.
+ */
+function sousLaLimite(int $parMinute, string $portee): bool
 {
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'inconnue');
-    $fichier = sys_get_temp_dir() . '/bib-ia-limite-' . hash('sha256', $ip);
+    $fichier = sys_get_temp_dir() . '/bib-ia-limite-' . hash('sha256', $portee . '|' . $ip);
     $f = @fopen($fichier, 'c+');
     if ($f === false) {
         return true; // pas de stockage temporaire : on ne bloque pas

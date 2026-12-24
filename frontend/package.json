@@ -3,12 +3,18 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "env:generate": "node scripts/generer-environnement.js",
+    "prestart": "npm run env:generate",
     "start": "ng serve",
+    "prebuild": "npm run env:generate",
     "build": "ng build",
+    "prewatch": "npm run env:generate",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run env:generate",
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.{ts,html,scss,json}\"",
+    "prebuild:stats": "npm run env:generate",
     "build:stats": "ng build --stats-json",
     "mock:generate": "node scripts/generate-mock-db.mjs"
   },

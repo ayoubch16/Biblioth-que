@@ -115,9 +115,11 @@ export interface MockDb {
     date_reference: IsoDate;
     /**
      * Vrai backend uniquement : les exemplaires ne sont pas lisibles (visiteur non connecté).
-     * quantite_totale vient alors du livre et la disponibilité est inconnue (null).
+     * quantite_totale vient alors du livre, et la disponibilité des livres vient de
+     * disponibilites_publiques (null si le backend ne la donne pas).
      */
     exemplaires_inconnus?: boolean;
+    disponibilites_publiques?: Record<number, number | null>;
   };
   utilisateurs: UtilisateurRow[];
   categories: Categorie[];

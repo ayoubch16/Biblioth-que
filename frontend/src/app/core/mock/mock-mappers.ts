@@ -110,7 +110,9 @@ export function toLivre(db: MockDb, l: LivreRow): Livre {
     auteurs: l.auteurs
       .map((id) => db.auteurs.find((a) => a.id_auteur === id))
       .filter((a) => a !== undefined),
-    nb_exemplaires_disponibles: inconnus ? null : nbExemplairesDisponibles(db, l.id_livre),
+    nb_exemplaires_disponibles: inconnus
+      ? (db._meta.disponibilites_publiques?.[l.id_livre] ?? null)
+      : nbExemplairesDisponibles(db, l.id_livre),
   };
 }
 
