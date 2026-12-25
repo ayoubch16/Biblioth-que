@@ -19,7 +19,7 @@
   >
     <mat-button-toggle value="en_cours">{{ langue.t('En cours') }}</mat-button-toggle>
     <mat-button-toggle value="retard">
-      En retard
+      {{ langue.t('En retard') }}
       @if (nbRetards.hasValue() && nbRetards.value() > 0) {
         <span class="compteur">{{ nbRetards.value() }}</span>
       }
@@ -133,7 +133,7 @@
             mat-button
             type="button"
             [attr.aria-label]="
-              'Enregistrer le retour de ' + e.livre.titre + ' (' + e.code_barre + ')'
+              langue.f('Enregistrer le retour de {titre} ({code})', { titre: e.livre.titre, code: e.code_barre })
             "
             (click)="preparerRetour(e)"
           >

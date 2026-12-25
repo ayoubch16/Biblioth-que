@@ -27,7 +27,7 @@
       <div class="comptoir__actions">
         <button mat-stroked-button type="submit" [disabled]="recherche()">
           <mat-icon>search</mat-icon>
-          {{ recherche() ? 'Recherche…' : 'Rechercher le prêt' }}
+          {{ recherche() ? langue.t('Recherche…') : langue.t('Rechercher le prêt') }}
         </button>
       </div>
     }

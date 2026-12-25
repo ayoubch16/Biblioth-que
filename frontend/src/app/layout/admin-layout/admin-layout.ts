@@ -1,6 +1,6 @@
 import { LangueService } from '../../core/i18n/langue.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -59,12 +59,26 @@ export class AdminLayout {
 
   protected readonly rail = computed(() => !this.isMobile() && this.collapsed());
 
+  /** Conteneur du sidenav : Material ne recalcule pas la marge du contenu quand seule la largeur change. */
+  private readonly conteneur = viewChild.required(MatSidenavContainer);
+
   protected toggleMenu(): void {
     if (this.isMobile()) {
       this.mobileOpen.update((open) => !open);
     } else {
       this.collapsed.update((c) => !c);
+      this.suivreTransitionLargeur();
     }
+  }
+
+  /** Recalcule la marge du contenu à chaque image pendant l’animation de la largeur (200 ms). */
+  private suivreTransitionLargeur(): void {
+    const debut = performance.now();
+    const image = () => {
+      this.conteneur().updateContentMargins();
+      if (performance.now() - debut < 260) requestAnimationFrame(image);
+    };
+    requestAnimationFrame(image);
   }
 
   /** Ferme la sidenav après un clic sur un lien (mobile). */
