@@ -97,7 +97,7 @@
       <app-chart-card
         class="graphiques__large"
         titre="Emprunts par mois"
-        sousTitre="Nombre de prêts enregistrés sur les 12 derniers mois"
+        sousTitre="Nombre de prêts enregistrés sur les 12 derniers mois · cliquez sur un mois pour le détail"
       >
         <div graphique>
           @if (s) {
@@ -105,6 +105,7 @@
               libelle="Emprunts par mois"
               unite="emprunts"
               [points]="empruntsParMois()"
+              (choisi)="ouvrirMois($event)"
             />
           } @else {
             <app-skeleton hauteur="230px" />
@@ -130,11 +131,21 @@
 
       <app-chart-card
         titre="État du fonds"
-        [sousTitre]="s ? 'Répartition des ' + s.nb_exemplaires + ' exemplaires' : ''"
+        [sousTitre]="
+          s
+            ? 'Répartition des ' +
+              s.nb_exemplaires +
+              ' exemplaires · cliquez sur une part pour le détail'
+            : ''
+        "
       >
         <div graphique>
           @if (s) {
-            <app-segmented-bar unite="exemplaires" [segments]="segmentsExemplaires()" />
+            <app-segmented-bar
+              unite="exemplaires"
+              [segments]="segmentsExemplaires()"
+              (choisi)="ouvrirEtat($event)"
+            />
           } @else {
             <app-skeleton hauteur="60px" />
           }

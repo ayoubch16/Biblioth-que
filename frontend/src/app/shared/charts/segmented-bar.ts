@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
 export interface Segment {
   libelle: string;
   valeur: number;
+  /** Clé stable du segment (ex. le statut), pour le retrouver côté parent. */
+  cle?: string;
 }
 
 /** Part minimale (en %) pour imprimer la part dans le bloc sans la rogner. */
@@ -20,10 +22,13 @@ const NB_COULEURS = 4;
   selector: 'app-segmented-bar',
   template: `
     <div class="barre" role="img" [attr.aria-label]="description()">
-      @for (s of parts(); track s.libelle) {
+      @for (s of parts(); track s.libelle; let i = $index) {
         @if (s.valeur > 0) {
-          <span
+          <button
+            type="button"
             class="bloc"
+            (click)="choisi.emit(i)"
+            [attr.aria-label]="s.libelle + ' : ' + s.valeur + ' ' + unite() + ', voir le détail'"
             [style.flex-grow]="s.valeur"
             [style.background]="s.couleur"
             [style.color]="s.encre"
@@ -32,7 +37,7 @@ const NB_COULEURS = 4;
             @if (s.part >= partMin) {
               {{ s.part }} %
             }
-          </span>
+          </button>
         }
       }
     </div>
@@ -57,11 +62,22 @@ const NB_COULEURS = 4;
       align-items: center;
       min-width: 0;
       padding-inline: 8px;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      transition: filter var(--bib-duration-fast) var(--bib-ease);
       border-radius: 4px;
       font-size: var(--bib-text-xs);
       font-weight: var(--bib-weight-semibold);
       white-space: nowrap;
       /* pas d'overflow: hidden : une étiquette qui ne tient pas n'est pas imprimée */
+    }
+    .bloc:hover {
+      filter: brightness(1.12);
+    }
+    .bloc:focus-visible {
+      outline: 2px solid var(--bib-color-focus);
+      outline-offset: 2px;
     }
     .legende {
       display: flex;
@@ -94,6 +110,8 @@ const NB_COULEURS = 4;
 export class SegmentedBar {
   readonly segments = input.required<readonly Segment[]>();
   readonly unite = input('');
+  /** Émis avec l'index du segment cliqué (dans l'ordre de `segments`). */
+  readonly choisi = output<number>();
 
   protected readonly partMin = PART_MIN_ETIQUETTE;
 

@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { filter, switchMap } from 'rxjs';
@@ -25,6 +26,8 @@ import { PrixPipe } from '../../../shared/pipes/prix.pipe';
 import { ConfirmService } from '../../../shared/services/confirm.service';
 import { STATUT_EXEMPLAIRE } from '../../../shared/utils/statuts';
 import { PlurielPipe } from '../../../shared/pipes/pluriel.pipe';
+import { EmpruntsMoisDialog, EmpruntsMoisDialogData } from './emprunts-mois-dialog';
+import { EtatFondsDialog, EtatFondsDialogData } from './etat-fonds-dialog';
 
 const MOIS_COURT = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
 const MOIS_LONG = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
@@ -65,6 +68,7 @@ const dateMois = (mois: string) => {
 export class AdminDashboardPage {
   private readonly statsService = inject(StatsService);
   private readonly confirm = inject(ConfirmService);
+  private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
   /** Présent uniquement en mode mock. */
   protected readonly demoReset = inject(DEMO_RESET, { optional: true });
@@ -78,6 +82,7 @@ export class AdminDashboardPage {
     return STATUTS_EXEMPLAIRE.map((s: StatutExemplaire) => ({
       libelle: STATUT_EXEMPLAIRE[s].libelle,
       valeur: parStatut[s],
+      cle: s,
     }));
   });
 
@@ -100,6 +105,32 @@ export class AdminDashboardPage {
         }))
       : [],
   );
+
+  /** Ouvre le détail d'un mois (colonne cliquée) : montant, variation et tableau des 12 mois. */
+  protected ouvrirMois(index: number): void {
+    const mois = this.empruntsParMois();
+    if (!mois[index]) return;
+    const data: EmpruntsMoisDialogData = { mois, index };
+    this.dialog.open(EmpruntsMoisDialog, {
+      data,
+      autoFocus: 'dialog',
+      maxWidth: '520px',
+      width: '100%',
+    });
+  }
+
+  /** Ouvre le détail d'un statut de l'état du fonds (part cliquée). */
+  protected ouvrirEtat(index: number): void {
+    const segments = this.segmentsExemplaires();
+    if (!segments[index]) return;
+    const data: EtatFondsDialogData = { segments, index };
+    this.dialog.open(EtatFondsDialog, {
+      data,
+      autoFocus: 'dialog',
+      maxWidth: '520px',
+      width: '100%',
+    });
+  }
 
   protected reinitialiserDemo(): void {
     const reset = this.demoReset;
