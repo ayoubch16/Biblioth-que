@@ -22,8 +22,10 @@ export interface PageBackend<T> {
 
 export interface UtilisateurBackend {
   id_utilisateur: number;
-  nom: string;
-  prenom: string;
+  nom_fr: string;
+  nom_ar: string | null;
+  prenom_fr: string;
+  prenom_ar: string | null;
   email: string;
   role: RoleBackend;
   pic_profile: string | null;
@@ -40,19 +42,23 @@ export interface CompteTemporaireBackend {
 
 export interface CategorieBackend {
   id_categorie: number;
-  nom: string;
+  nom_fr: string;
+  nom_ar: string | null;
 }
 
 export interface EditeurBackend {
   id_editeur: number;
-  nom: string;
+  nom_fr: string;
+  nom_ar: string | null;
   pays: string | null;
 }
 
 export interface AuteurBackend {
   id_auteur: number;
-  nom: string;
-  prenom: string | null;
+  nom_fr: string;
+  nom_ar: string | null;
+  prenom_fr: string | null;
+  prenom_ar: string | null;
   nationalite: string | null;
 }
 
@@ -60,8 +66,10 @@ export interface AuteurBackend {
 export interface LivreBackend {
   id_livre: number;
   isbn: string;
-  titre: string;
-  description: string | null;
+  titre_fr: string;
+  titre_ar: string | null;
+  description_fr: string | null;
+  description_ar: string | null;
   quantite_totale: number;
   annee_publication: number | null;
   prix_vente: string | number | null;

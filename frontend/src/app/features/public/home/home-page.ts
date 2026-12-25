@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -22,6 +23,7 @@ const NB_NOUVEAUTES = 6;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
+  protected readonly langue = inject(LangueService);
   private readonly router = inject(Router);
   private readonly livres = inject(LivreService);
 

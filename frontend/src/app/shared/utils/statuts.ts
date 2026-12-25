@@ -1,3 +1,4 @@
+import { traduire } from '../../core/i18n/langue.service';
 import {
   EtatExemplaire,
   StatutCommande,
@@ -17,38 +18,38 @@ export interface InfoStatut {
 
 /** Libellés français et couleurs de tous les statuts de l'application. */
 export const STATUT_EXEMPLAIRE: Record<StatutExemplaire, InfoStatut> = {
-  disponible: { libelle: 'Disponible', ton: 'success', icone: 'check_circle' },
-  emprunte: { libelle: 'Emprunté', ton: 'info', icone: 'schedule' },
-  reserve: { libelle: 'Réservé', ton: 'warning', icone: 'bookmark' },
-  perdu: { libelle: 'Perdu', ton: 'neutral', icone: 'help' },
+  disponible: { get libelle() { return traduire('Disponible'); }, ton: 'success', icone: 'check_circle' },
+  emprunte: { get libelle() { return traduire('Emprunté'); }, ton: 'info', icone: 'schedule' },
+  reserve: { get libelle() { return traduire('Réservé'); }, ton: 'warning', icone: 'bookmark' },
+  perdu: { get libelle() { return traduire('Perdu'); }, ton: 'neutral', icone: 'help' },
 };
 
 export const ETAT_EXEMPLAIRE: Record<EtatExemplaire, InfoStatut> = {
-  neuf: { libelle: 'Neuf', ton: 'success', icone: 'auto_awesome' },
-  bon: { libelle: 'Bon état', ton: 'info', icone: 'thumb_up' },
-  use: { libelle: 'Usé', ton: 'warning', icone: 'history' },
-  abime: { libelle: 'Abîmé', ton: 'danger', icone: 'heart_broken' },
+  neuf: { get libelle() { return traduire('Neuf'); }, ton: 'success', icone: 'auto_awesome' },
+  bon: { get libelle() { return traduire('Bon état'); }, ton: 'info', icone: 'thumb_up' },
+  use: { get libelle() { return traduire('Usé'); }, ton: 'warning', icone: 'history' },
+  abime: { get libelle() { return traduire('Abîmé'); }, ton: 'danger', icone: 'heart_broken' },
 };
 
 export const STATUT_RESERVATION: Record<StatutReservation, InfoStatut> = {
-  en_attente: { libelle: 'En attente', ton: 'warning', icone: 'hourglass_top' },
-  prete: { libelle: 'Prête à retirer', ton: 'success', icone: 'inventory' },
-  annulee: { libelle: 'Annulée', ton: 'neutral', icone: 'cancel' },
-  honoree: { libelle: 'Honorée', ton: 'info', icone: 'task_alt' },
+  en_attente: { get libelle() { return traduire('En attente'); }, ton: 'warning', icone: 'hourglass_top' },
+  prete: { get libelle() { return traduire('Prête à retirer'); }, ton: 'success', icone: 'inventory' },
+  annulee: { get libelle() { return traduire('Annulée'); }, ton: 'neutral', icone: 'cancel' },
+  honoree: { get libelle() { return traduire('Honorée'); }, ton: 'info', icone: 'task_alt' },
 };
 
 export const STATUT_COMMANDE: Record<StatutCommande, InfoStatut> = {
-  en_attente: { libelle: 'En attente', ton: 'warning', icone: 'hourglass_top' },
-  payee: { libelle: 'Payée', ton: 'primary', icone: 'paid' },
-  expediee: { libelle: 'Expédiée', ton: 'info', icone: 'local_shipping' },
-  livree: { libelle: 'Livrée', ton: 'success', icone: 'task_alt' },
-  annulee: { libelle: 'Annulée', ton: 'neutral', icone: 'cancel' },
+  en_attente: { get libelle() { return traduire('En attente'); }, ton: 'warning', icone: 'hourglass_top' },
+  payee: { get libelle() { return traduire('Payée'); }, ton: 'primary', icone: 'paid' },
+  expediee: { get libelle() { return traduire('Expédiée'); }, ton: 'info', icone: 'local_shipping' },
+  livree: { get libelle() { return traduire('Livrée'); }, ton: 'success', icone: 'task_alt' },
+  annulee: { get libelle() { return traduire('Annulée'); }, ton: 'neutral', icone: 'cancel' },
 };
 
 export const STATUT_PANIER: Record<StatutPanier, InfoStatut> = {
-  actif: { libelle: 'En cours', ton: 'primary', icone: 'shopping_bag' },
-  valide: { libelle: 'Validé', ton: 'success', icone: 'task_alt' },
-  abandonne: { libelle: 'Abandonné', ton: 'neutral', icone: 'remove_shopping_cart' },
+  actif: { get libelle() { return traduire('En cours'); }, ton: 'primary', icone: 'shopping_bag' },
+  valide: { get libelle() { return traduire('Validé'); }, ton: 'success', icone: 'task_alt' },
+  abandonne: { get libelle() { return traduire('Abandonné'); }, ton: 'neutral', icone: 'remove_shopping_cart' },
 };
 
 /**

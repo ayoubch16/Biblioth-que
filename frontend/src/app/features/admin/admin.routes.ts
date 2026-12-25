@@ -1,3 +1,4 @@
+import { traduire } from '../../core/i18n/langue.service';
 import { Routes } from '@angular/router';
 import { providePaginatorFr } from '../../shared/utils/paginator-intl';
 import { AUTEURS, CATEGORIES, EDITEURS } from './referentiels/referentiel.config';
@@ -38,13 +39,13 @@ export default [
       },
       {
         path: 'editeurs',
-        title: 'Éditeurs',
+        get title() { return traduire('Éditeurs'); },
         loadComponent: referentielPage,
         data: { config: EDITEURS },
       },
       {
         path: 'categories',
-        title: 'Catégories',
+        get title() { return traduire('Catégories'); },
         loadComponent: referentielPage,
         data: { config: CATEGORIES },
       },
@@ -62,7 +63,7 @@ export default [
       // Circulation
       {
         path: 'prets',
-        title: 'Prêts & retours',
+        get title() { return traduire('Prêts & retours'); },
         loadComponent: () => import('./prets/prets-page').then((m) => m.PretsPage),
       },
       {

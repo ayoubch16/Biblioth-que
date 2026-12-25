@@ -1,22 +1,22 @@
 <div class="bib-container detail">
-  <nav class="fil" aria-label="Fil d’Ariane">
-    <a routerLink="/catalogue">Catalogue</a>
+  <nav class="fil" [attr.aria-label]="langue.t('Fil d’Ariane')">
+    <a routerLink="/catalogue">{{ langue.t('Catalogue') }}</a>
     <mat-icon aria-hidden="true">chevron_right</mat-icon>
-    <span aria-current="page">{{ livre.hasValue() ? livre.value().titre : '…' }}</span>
+    <span aria-current="page">{{ livre.hasValue() ? langue.nom(livre.value().titre, livre.value().titre_ar) : '…' }}</span>
   </nav>
 
   @if (livre.error()) {
     @if (introuvable()) {
       <app-empty-state
         icone="search_off"
-        titre="Ce livre n’existe pas"
-        message="Il a peut-être été retiré du catalogue."
+        [titre]="langue.t('Ce livre n’existe pas')"
+        [message]="langue.t('Il a peut-être été retiré du catalogue.')"
       >
-        <a mat-flat-button routerLink="/catalogue">Retour au catalogue</a>
+        <a mat-flat-button routerLink="/catalogue">{{ langue.t('Retour au catalogue') }}</a>
       </app-empty-state>
     } @else {
-      <app-empty-state variante="erreur" icone="cloud_off" titre="Impossible de charger ce livre">
-        <button mat-flat-button type="button" (click)="livre.reload()">Réessayer</button>
+      <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('Impossible de charger ce livre')">
+        <button mat-flat-button type="button" (click)="livre.reload()">{{ langue.t('Réessayer') }}</button>
       </app-empty-state>
     }
   } @else if (livre.hasValue()) {
@@ -24,7 +24,7 @@
     <article class="fiche">
       <app-book-cover
         class="fiche__cover"
-        [titre]="l.titre"
+        [titre]="langue.nom(l.titre, l.titre_ar)"
         [auteur]="l.auteurs | auteurs"
         [idCategorie]="l.id_categorie"
       />
@@ -36,10 +36,10 @@
             routerLink="/catalogue"
             [queryParams]="{ categorie: cat.id_categorie }"
           >
-            {{ cat.nom }}
+            {{ langue.nom(cat.nom, cat.nom_ar) }}
           </a>
         }
-        <h1 class="fiche__titre">{{ l.titre }}</h1>
+        <h1 class="fiche__titre">{{ langue.nom(l.titre, l.titre_ar) }}</h1>
         <p class="fiche__auteurs">
           par
           @for (a of l.auteurs; track a.id_auteur; let last = $last; let i = $index) {
@@ -47,7 +47,7 @@
               {{ last ? ' et ' : ', ' }}
             }
             <a routerLink="/catalogue" [queryParams]="{ auteur: a.id_auteur }"
-              >{{ a.prenom }} {{ a.nom }}</a
+              >{{ langue.nom(a.prenom, a.prenom_ar) }} {{ langue.nom(a.nom, a.nom_ar) }}</a
             >
           }
         </p>
@@ -55,34 +55,36 @@
         <!-- Disponibilité et prix -->
         <div class="dispo">
           <div class="dispo__bloc">
-            <span class="dispo__label">Emprunt</span>
+            <span class="dispo__label">{{ langue.t('Emprunt') }}</span>
             @if (l.nb_exemplaires_disponibles === null) {
               <!-- Vrai backend : les exemplaires ne sont visibles qu'une fois connecté -->
-              <span class="dispo__detail">Connectez-vous pour voir la disponibilité</span>
+              <span class="dispo__detail">{{ langue.t('Connectez-vous pour voir la disponibilité') }}</span>
             } @else if (l.nb_exemplaires_disponibles > 0) {
               <app-status-badge ton="success" icone="check_circle">
-                {{ l.nb_exemplaires_disponibles }} exemplaire{{
-                  l.nb_exemplaires_disponibles > 1 ? 's' : ''
+                {{ l.nb_exemplaires_disponibles }}
+                {{
+                  l.nb_exemplaires_disponibles > 1
+                    ? langue.t('exemplaires disponibles')
+                    : langue.t('exemplaire disponible')
                 }}
-                disponible{{ l.nb_exemplaires_disponibles > 1 ? 's' : '' }}
               </app-status-badge>
             } @else {
               <app-status-badge ton="info" icone="schedule"
-                >Tous les exemplaires sont empruntés</app-status-badge
+                >{{ langue.t('Tous les exemplaires sont empruntés') }}</app-status-badge
               >
             }
             <span class="dispo__detail">sur {{ l.quantite_totale }} au total</span>
           </div>
           <div class="dispo__bloc">
-            <span class="dispo__label">Achat</span>
+            <span class="dispo__label">{{ langue.t('Achat') }}</span>
             @if (l.prix_vente === null) {
-              <span class="dispo__detail">Non proposé à la vente</span>
+              <span class="dispo__detail">{{ langue.t('Non proposé à la vente') }}</span>
             } @else {
               <span class="dispo__prix">{{ l.prix_vente | prix }}</span>
               @if (l.stock_vente > 0) {
                 <span class="dispo__detail">{{ l.stock_vente }} en stock</span>
               } @else {
-                <app-status-badge ton="danger" icone="block">Rupture de stock</app-status-badge>
+                <app-status-badge ton="danger" icone="block">{{ langue.t('Rupture de stock') }}</app-status-badge>
               }
             }
           </div>
@@ -122,34 +124,34 @@
           @if (!auth.estConnecte()) {
             <p class="actions__aide">
               <a routerLink="/connexion" [queryParams]="{ returnUrl: '/catalogue/' + l.id_livre }"
-                >Connectez-vous</a
+                >{{ langue.t('Connectez-vous') }}</a
               >
-              pour réserver ou acheter ce livre.
+              {{ langue.t('pour réserver ou acheter ce livre.') }}
             </p>
           }
         }
 
         @if (l.description) {
           <section class="resume" aria-labelledby="titre-resume">
-            <h2 id="titre-resume">Résumé</h2>
-            <p>{{ l.description }}</p>
+            <h2 id="titre-resume">{{ langue.t('Résumé') }}</h2>
+            <p>{{ langue.nom(l.description ?? '', l.description_ar) }}</p>
           </section>
         }
 
         <dl class="caracteristiques">
           <div>
-            <dt>ISBN</dt>
+            <dt>{{ langue.t('ISBN') }}</dt>
             <dd>{{ l.isbn }}</dd>
           </div>
           <div>
-            <dt>Publication</dt>
+            <dt>{{ langue.t('Publication') }}</dt>
             <dd>{{ l.annee_publication ?? 'Inconnue' }}</dd>
           </div>
           <div>
-            <dt>Éditeur</dt>
+            <dt>{{ langue.t('Éditeur') }}</dt>
             <dd>
               @if (l.editeur; as e) {
-                {{ e.nom }}
+                {{ langue.nom(e.nom, e.nom_ar) }}
                 @if (e.pays) {
                   <span class="bib-muted">({{ e.pays }})</span>
                 }
@@ -159,8 +161,8 @@
             </dd>
           </div>
           <div>
-            <dt>Catégorie</dt>
-            <dd>{{ l.categorie?.nom ?? 'Non classé' }}</dd>
+            <dt>{{ langue.t('Catégorie') }}</dt>
+            <dd>{{ l.categorie ? langue.nom(l.categorie.nom, l.categorie.nom_ar) : langue.t('Non classé') }}</dd>
           </div>
         </dl>
       </div>

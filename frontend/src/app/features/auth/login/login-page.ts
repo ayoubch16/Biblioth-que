@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -49,6 +50,7 @@ const COMPTES_DEMO = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
+  protected readonly langue = inject(LangueService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);

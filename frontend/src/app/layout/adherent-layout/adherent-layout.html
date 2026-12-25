@@ -1,12 +1,12 @@
-<app-site-header>
+<app-site-header [langueProche]="true">
   <app-cart-button />
   <app-user-menu />
 </app-site-header>
 
-<section class="space-bar" aria-label="Mon espace">
+<section class="space-bar" [attr.aria-label]="langue.t('Mon espace')">
   <div class="bib-container">
-    <p class="bib-eyebrow space-bar__title">Mon espace</p>
-    <nav mat-tab-nav-bar [tabPanel]="panel" aria-label="Rubriques de mon espace">
+    <p class="bib-eyebrow space-bar__title">{{ langue.t('Mon espace') }}</p>
+    <nav mat-tab-nav-bar [tabPanel]="panel" [attr.aria-label]="langue.t('Rubriques de mon espace')">
       @for (item of nav; track item.route) {
         <a
           mat-tab-link

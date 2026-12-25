@@ -1,22 +1,22 @@
 <section class="hero">
   <div class="bib-container hero__inner">
-    <p class="bib-eyebrow">Bibliothèque universitaire</p>
-    <h1 class="hero__title">Des milliers de pages <em>à portée de main.</em></h1>
+    <p class="bib-eyebrow">{{ langue.t('Bibliothèque universitaire') }}</p>
+    <h1 class="hero__title">{{ langue.t('Des milliers de pages') }} <em>{{ langue.t('à portée de main.') }}</em></h1>
     <p class="hero__lead">
-      Cherchez un livre, empruntez-le, réservez-le ou achetez-le, le tout au même endroit.
+      {{ langue.t('Cherchez un livre, empruntez-le, réservez-le ou achetez-le, le tout au même endroit.') }}
     </p>
 
     <form class="bib-search hero__search" role="search" (submit)="rechercher($event)">
       <mat-icon aria-hidden="true">search</mat-icon>
-      <label for="recherche-accueil" class="visually-hidden">Rechercher dans le catalogue</label>
+      <label for="recherche-accueil" class="visually-hidden">{{ langue.t('Rechercher dans le catalogue') }}</label>
       <input
         id="recherche-accueil"
         type="search"
-        placeholder="Titre, auteur, ISBN…"
+        [placeholder]="langue.t('Titre, auteur, ISBN…')"
         autocomplete="off"
         [formControl]="recherche"
       />
-      <button mat-flat-button type="submit">Rechercher</button>
+      <button mat-flat-button type="submit">{{ langue.t('Rechercher') }}</button>
     </form>
   </div>
 </section>
@@ -24,16 +24,16 @@
 <!-- Nouveautés -->
 <section class="bib-container section" aria-labelledby="titre-nouveautes">
   <div class="bib-section-head">
-    <h2 id="titre-nouveautes">Nouveautés</h2>
+    <h2 id="titre-nouveautes">{{ langue.t('Nouveautés') }}</h2>
     <a routerLink="/catalogue" [queryParams]="{ tri: '-annee_publication' }"
-      >Voir tout le catalogue →</a
+      >{{ langue.t('Voir tout le catalogue →') }}</a
     >
   </div>
   @if (nouveautes.error()) {
-    <p class="bib-muted">Les nouveautés n’ont pas pu être chargées.</p>
+    <p class="bib-muted">{{ langue.t('Les nouveautés n’ont pas pu être chargées.') }}</p>
   } @else {
     <app-book-shelf
-      libelle="Nouveautés"
+      [libelle]="langue.t('Nouveautés')"
       [livres]="nouveautes.value() ?? []"
       [chargement]="nouveautes.isLoading()"
     />
@@ -44,7 +44,7 @@
 @defer (on viewport) {
   <section class="bib-container section" aria-labelledby="titre-categories">
     <div class="bib-section-head">
-      <h2 id="titre-categories">Parcourir par catégorie</h2>
+      <h2 id="titre-categories">{{ langue.t('Parcourir par catégorie') }}</h2>
     </div>
     <ul class="categories">
       @for (c of categories(); track c.id_categorie) {
@@ -58,7 +58,7 @@
             <span class="categorie__icone"
               ><mat-icon aria-hidden="true">{{ c.icone }}</mat-icon></span
             >
-            <span class="categorie__nom">{{ c.nom }}</span>
+            <span class="categorie__nom">{{ langue.nom(c.nom, c.nom_ar || langue.t(c.nom)) }}</span>
             <mat-icon class="categorie__fleche" aria-hidden="true">arrow_forward</mat-icon>
           </a>
         </li>
@@ -76,14 +76,14 @@
 }
 
 <!-- Services -->
-<section class="bib-container section pillars" aria-label="Services de la bibliothèque">
+<section class="bib-container section pillars" [attr.aria-label]="langue.t('Services de la bibliothèque')">
   @for (p of piliers; track p.titre) {
     <a class="pillar" [routerLink]="p.lien" [queryParams]="p.params">
       <span class="pillar__icon"
         ><mat-icon aria-hidden="true">{{ p.icon }}</mat-icon></span
       >
-      <h2 class="pillar__title">{{ p.titre }}</h2>
-      <p class="pillar__text">{{ p.texte }}</p>
+      <h2 class="pillar__title">{{ langue.t(p.titre) }}</h2>
+      <p class="pillar__text">{{ langue.t(p.texte) }}</p>
     </a>
   }
 </section>

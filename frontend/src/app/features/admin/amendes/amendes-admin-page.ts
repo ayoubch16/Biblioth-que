@@ -1,3 +1,4 @@
+import { LangueService, traduire } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -58,6 +59,7 @@ const TAILLE_TOTAL = 1000;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AmendesAdminPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(AmendeService);
   private readonly confirm = inject(ConfirmService);
   private readonly notifications = inject(NotificationService);
@@ -124,7 +126,7 @@ export class AmendesAdminPage {
       .confirmer({
         titre: 'Encaisser cette amende ?',
         message: `${a.utilisateur.prenom} ${a.utilisateur.nom} règle ${formatPrix(a.montant)} pour le retard de « ${a.emprunt.livre.titre} ».`,
-        confirmer: 'Marquer comme payée',
+        get confirmer() { return traduire('Marquer comme payée'); },
       })
       .pipe(
         filter(Boolean),

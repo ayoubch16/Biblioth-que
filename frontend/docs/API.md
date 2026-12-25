@@ -1,6 +1,8 @@
 # Contrat d'API attendu par le frontend
 
 Ce document décrit **exactement** ce que le frontend Angular envoie et attend.
+
+**Champs arabes (facultatifs).** Les livres (`titre_ar`, `description_ar`), les catégories (`nom_ar`), les éditeurs (`nom_ar`), les auteurs (`nom_ar`, `prenom_ar`) et les utilisateurs (`nom_ar`, `prenom_ar`) peuvent avoir une version arabe. `titre`, `nom`, `prenom` et `description` restent la version française. Ces champs sont `null` quand aucune traduction n'est saisie.
 Le faux backend du frontend (`src/app/core/mock/`) applique déjà ce contrat :
 en cas de doute, son comportement fait référence, et les interfaces TypeScript de
 `src/app/core/models/` décrivent chaque objet champ par champ.
@@ -127,7 +129,7 @@ Dans les tableaux ci-dessous : **Public**, **Connecté** (tout rôle),
 - `tri` : `titre`, `annee_publication`, `prix_vente`, `id_livre`,
   `nb_exemplaires_disponibles` ; préfixe `-` = décroissant (`-annee_publication`).
 
-`LivreCreate` : `isbn, titre, description, annee_publication, prix_vente (null =
+`LivreCreate` : `isbn, titre, titre_ar, description, description_ar, annee_publication, prix_vente (null =
 pas en vente), stock_vente, id_editeur, id_categorie, auteurs: number[]` (ids,
 au moins un).
 

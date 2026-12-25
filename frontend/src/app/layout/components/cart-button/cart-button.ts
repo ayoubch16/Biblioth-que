@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,7 +23,7 @@ import { PanierService } from '../../../core/services/panier.service';
     <a
       mat-icon-button
       routerLink="/espace/panier"
-      matTooltip="Panier"
+      [matTooltip]="langue.t('Panier')"
       [attr.aria-label]="libelle()"
       [matBadge]="panier.nbArticles()"
       [matBadgeHidden]="panier.nbArticles() === 0"
@@ -33,6 +34,7 @@ import { PanierService } from '../../../core/services/panier.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartButton implements OnInit {
+  protected readonly langue = inject(LangueService);
   protected readonly panier = inject(PanierService);
   private readonly destroyRef = inject(DestroyRef);
 

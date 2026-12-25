@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
@@ -21,8 +22,8 @@ export interface FiltresCatalogue {
   imports: [MatFormField, MatLabel, MatSelect, MatOption, MatSlideToggle, MatButton, MatIcon],
   template: `
     <fieldset class="groupe">
-      <legend class="groupe__titre">Catégorie</legend>
-      <div class="categories" role="radiogroup" aria-label="Catégorie">
+      <legend class="groupe__titre">{{ langue.t('Catégorie') }}</legend>
+      <div class="categories" role="radiogroup" [attr.aria-label]="langue.t('Catégorie')">
         <button
           type="button"
           class="cat"
@@ -30,7 +31,7 @@ export interface FiltresCatalogue {
           [attr.aria-checked]="valeurs().categorie === null"
           (click)="changement.emit({ categorie: null })"
         >
-          <span class="cat__pastille cat__pastille--toutes"></span>Toutes
+          <span class="cat__pastille cat__pastille--toutes"></span>{{ langue.t('Toutes') }}
         </button>
         @for (c of categories(); track c.id_categorie) {
           <button
@@ -41,21 +42,21 @@ export interface FiltresCatalogue {
             (click)="changement.emit({ categorie: c.id_categorie })"
           >
             <span class="cat__pastille" [style.background]="couleur(c.id_categorie)"></span>
-            {{ c.nom }}
+            {{ langue.nom(c.nom, c.nom_ar || langue.t(c.nom)) }}
           </button>
         }
       </div>
     </fieldset>
 
     <mat-form-field appearance="outline" class="auteur" subscriptSizing="dynamic">
-      <mat-label>Auteur</mat-label>
+      <mat-label>{{ langue.t('Auteur') }}</mat-label>
       <mat-select
         [value]="valeurs().auteur"
         (selectionChange)="changement.emit({ auteur: $event.value })"
       >
-        <mat-option [value]="null">Tous les auteurs</mat-option>
+        <mat-option [value]="null">{{ langue.t('Tous les auteurs') }}</mat-option>
         @for (a of auteurs(); track a.id_auteur) {
-          <mat-option [value]="a.id_auteur">{{ a.prenom }} {{ a.nom }}</mat-option>
+          <mat-option [value]="a.id_auteur">{{ langue.nom(a.prenom, a.prenom_ar) }} {{ langue.nom(a.nom, a.nom_ar) }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
@@ -65,13 +66,13 @@ export interface FiltresCatalogue {
         <mat-slide-toggle
           [checked]="valeurs().disponible"
           (change)="changement.emit({ disponible: $event.checked })"
-          >Disponible maintenant</mat-slide-toggle
+          >{{ langue.t('Disponible maintenant') }}</mat-slide-toggle
         >
       }
       <mat-slide-toggle
         [checked]="valeurs().en_vente"
         (change)="changement.emit({ en_vente: $event.checked })"
-        >En vente</mat-slide-toggle
+        >{{ langue.t('En vente') }}</mat-slide-toggle
       >
     </div>
 
@@ -159,6 +160,7 @@ export interface FiltresCatalogue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogueFilters {
+  protected readonly langue = inject(LangueService);
   readonly categories = input<readonly Categorie[]>([]);
   readonly auteurs = input<readonly Auteur[]>([]);
   readonly valeurs = input.required<FiltresCatalogue>();

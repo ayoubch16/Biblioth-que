@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -78,6 +79,7 @@ function codeSuivant(idLivre: number, existants: readonly Exemplaire[]): string 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExemplairesPage {
+  protected readonly langue = inject(LangueService);
   private readonly livres = inject(LivreService);
   private readonly service = inject(ExemplaireService);
   private readonly notifications = inject(NotificationService);

@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -78,6 +79,7 @@ const FILTRES_VUE: Record<VuePrets, EmpruntFiltres> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PretsPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(EmpruntService);
   private readonly router = inject(Router);
   private readonly retourForm = viewChild.required(RetourForm);

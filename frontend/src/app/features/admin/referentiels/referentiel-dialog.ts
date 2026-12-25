@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -45,6 +46,7 @@ export interface ReferentielDialogData {
             <input
               matInput
               [formControlName]="c.cle"
+              [attr.dir]="c.cle.endsWith('_ar') ? 'rtl' : null"
               [attr.cdkFocusInitial]="premier ? '' : null"
             />
             <mat-error>{{ messageErreurChamp(form.get(c.cle)) }}</mat-error>
@@ -52,8 +54,8 @@ export interface ReferentielDialogData {
         }
       </mat-dialog-content>
       <mat-dialog-actions align="end">
-        <button mat-button type="button" mat-dialog-close>Annuler</button>
-        <button mat-flat-button type="submit">Enregistrer</button>
+        <button mat-button type="button" mat-dialog-close>{{ langue.t('Annuler') }}</button>
+        <button mat-flat-button type="submit">{{ langue.t('Enregistrer') }}</button>
       </mat-dialog-actions>
     </form>
   `,
@@ -67,6 +69,7 @@ export interface ReferentielDialogData {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReferentielDialog {
+  protected readonly langue = inject(LangueService);
   protected readonly data = inject<ReferentielDialogData>(MAT_DIALOG_DATA);
   private readonly ref = inject<MatDialogRef<ReferentielDialog, ValeursReferentiel>>(MatDialogRef);
 

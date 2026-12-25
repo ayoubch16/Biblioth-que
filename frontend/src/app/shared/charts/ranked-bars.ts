@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { LangueService } from '../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 export interface BarreClassee {
@@ -85,6 +86,7 @@ export interface BarreClassee {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RankedBars {
+  protected readonly langue = inject(LangueService);
   readonly barres = input.required<readonly BarreClassee[]>();
   readonly libelle = input('Classement');
   readonly unite = input('');

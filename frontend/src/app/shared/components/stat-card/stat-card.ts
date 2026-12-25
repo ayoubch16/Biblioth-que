@@ -1,5 +1,6 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { Ton } from '../../utils/statuts';
@@ -121,6 +122,7 @@ import { Skeleton } from '../skeleton/skeleton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatCard {
+  protected readonly langue = inject(LangueService);
   readonly libelle = input.required<string>();
   readonly valeur = input<string | number>('—');
   readonly icone = input('insights');

@@ -75,8 +75,10 @@ export const versRole = (role: UtilisateurBackend['role']) =>
 export function versUtilisateur(u: UtilisateurBackend): Utilisateur {
   return {
     id_utilisateur: u.id_utilisateur,
-    nom: u.nom,
-    prenom: u.prenom,
+    nom: u.nom_fr,
+    nom_ar: u.nom_ar,
+    prenom: u.prenom_fr,
+    prenom_ar: u.prenom_ar,
     email: u.email,
     role: versRole(u.role),
     photo_profil: photoLocale(u.id_utilisateur) ?? u.pic_profile,
@@ -147,10 +149,10 @@ interface Referentiels {
   auteurs: AuteurBackend[];
 }
 
-const cleCategorie = (c: { nom: string }) => norm(c.nom);
-const cleEditeur = (e: { nom: string; pays: string | null }) => `${norm(e.nom)}|${norm(e.pays)}`;
-const cleAuteur = (a: { nom: string; prenom: string | null; nationalite: string | null }) =>
-  `${norm(a.nom)}|${norm(a.prenom)}|${norm(a.nationalite)}`;
+const cleCategorie = (c: { nom_fr: string }) => norm(c.nom_fr);
+const cleEditeur = (e: { nom_fr: string; pays: string | null }) => `${norm(e.nom_fr)}|${norm(e.pays)}`;
+const cleAuteur = (a: { nom_fr: string; prenom_fr: string | null; nationalite: string | null }) =>
+  `${norm(a.nom_fr)}|${norm(a.prenom_fr)}|${norm(a.nationalite)}`;
 
 function indexer<T>(rows: T[], cle: (r: T) => string, id: (r: T) => number): Map<string, number> {
   const m = new Map<string, number>();
@@ -230,8 +232,10 @@ export async function chargerSnapshot(client: BackendClient, connecte: boolean):
   const livresRows: LivreRow[] = livres.map((l) => ({
     id_livre: l.id_livre,
     isbn: l.isbn,
-    titre: l.titre,
-    description: l.description,
+    titre: l.titre_fr,
+    titre_ar: l.titre_ar,
+    description: l.description_fr,
+    description_ar: l.description_ar,
     quantite_totale: l.quantite_totale,
     annee_publication: l.annee_publication,
     prix_vente: nombre(l.prix_vente),
@@ -354,9 +358,9 @@ export async function chargerSnapshot(client: BackendClient, connecte: boolean):
         : Object.fromEntries(livres.map((l) => [l.id_livre, l.nb_exemplaires_disponibles ?? null])),
     },
     utilisateurs: [...utilisateurs.values()],
-    categories: refs.categories,
-    editeurs: refs.editeurs,
-    auteurs: refs.auteurs.map((a) => ({ ...a, prenom: a.prenom ?? '' })),
+    categories: refs.categories.map(versCategorie),
+    editeurs: refs.editeurs.map(versEditeur),
+    auteurs: refs.auteurs.map(versAuteur),
     livres: livresRows,
     exemplaires: exemplairesRows,
     emprunts: empruntsRows,
@@ -370,3 +374,24 @@ export async function chargerSnapshot(client: BackendClient, connecte: boolean):
   const moi = moiBrut ? (utilisateurs.get(moiBrut.id_utilisateur) ?? null) : null;
   return { db, index, moi, motDePasseTemporaire: moiBrut?.doit_changer_mot_de_passe === true };
 }
+
+// Référentiels du backend (noms bilingues _fr/_ar) → contrat (nom, nom_ar…).
+export const versCategorie = (c: CategorieBackend) => ({
+  id_categorie: c.id_categorie,
+  nom: c.nom_fr,
+  nom_ar: c.nom_ar,
+});
+export const versEditeur = (e: EditeurBackend) => ({
+  id_editeur: e.id_editeur,
+  nom: e.nom_fr,
+  nom_ar: e.nom_ar,
+  pays: e.pays,
+});
+export const versAuteur = (a: AuteurBackend) => ({
+  id_auteur: a.id_auteur,
+  nom: a.nom_fr,
+  nom_ar: a.nom_ar,
+  prenom: a.prenom_fr ?? '',
+  prenom_ar: a.prenom_ar,
+  nationalite: a.nationalite,
+});

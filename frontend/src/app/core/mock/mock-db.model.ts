@@ -24,7 +24,9 @@ import {
 export interface UtilisateurRow {
   id_utilisateur: number;
   nom: string;
+  nom_ar?: string | null;
   prenom: string;
+  prenom_ar?: string | null;
   email: string;
   /** En clair UNIQUEMENT dans le mock. */
   mot_de_passe: string;
@@ -39,7 +41,9 @@ export interface LivreRow {
   id_livre: number;
   isbn: string;
   titre: string;
+  titre_ar?: string | null;
   description: string | null;
+  description_ar?: string | null;
   quantite_totale: number;
   annee_publication: number | null;
   prix_vente: number | null;

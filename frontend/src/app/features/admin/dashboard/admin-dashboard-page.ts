@@ -1,3 +1,4 @@
+import { LangueService, traduire } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,8 +30,13 @@ import { PlurielPipe } from '../../../shared/pipes/pluriel.pipe';
 import { EmpruntsMoisDialog, EmpruntsMoisDialogData } from './emprunts-mois-dialog';
 import { EtatFondsDialog, EtatFondsDialogData } from './etat-fonds-dialog';
 
-const MOIS_COURT = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
-const MOIS_LONG = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+/** Nom de mois dans la langue affichée (arabe marocain en arabe). */
+const formaterMois = (date: Date, style: 'court' | 'long', arabe: boolean): string => {
+  const locale = arabe ? 'ar-MA' : 'fr-FR';
+  return style === 'court'
+    ? new Intl.DateTimeFormat(locale, { month: 'short' }).format(date).replace('.', '')
+    : new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);
+};
 
 /** « 2026-12 » → Date du 1er du mois. */
 const dateMois = (mois: string) => {
@@ -66,6 +72,7 @@ const dateMois = (mois: string) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminDashboardPage {
+  protected readonly langue = inject(LangueService);
   private readonly statsService = inject(StatsService);
   private readonly confirm = inject(ConfirmService);
   private readonly dialog = inject(MatDialog);
@@ -86,15 +93,16 @@ export class AdminDashboardPage {
     }));
   });
 
-  protected readonly empruntsParMois = computed<PointColonne[]>(() =>
-    this.stats.hasValue()
+  protected readonly empruntsParMois = computed<PointColonne[]>(() => {
+    const arabe = this.langue.estArabe();
+    return this.stats.hasValue()
       ? this.stats.value().emprunts_par_mois.map((m) => ({
-          libelle: MOIS_COURT.format(dateMois(m.mois)).replace('.', ''),
-          libelleLong: MOIS_LONG.format(dateMois(m.mois)),
+          libelle: formaterMois(dateMois(m.mois), 'court', arabe),
+          libelleLong: formaterMois(dateMois(m.mois), 'long', arabe),
           valeur: m.nb_emprunts,
         }))
-      : [],
-  );
+      : [];
+  });
 
   protected readonly topLivres = computed<BarreClassee[]>(() =>
     this.stats.hasValue()
@@ -137,10 +145,11 @@ export class AdminDashboardPage {
     if (!reset) return;
     this.confirm
       .confirmer({
-        titre: 'Réinitialiser les données de démo ?',
-        message:
+        titre: traduire('Réinitialiser les données de démo ?'),
+        message: traduire(
           'Toutes les modifications (emprunts, commandes, comptes créés…) seront perdues et le jeu de données d’origine sera rechargé.',
-        confirmer: 'Réinitialiser',
+        ),
+        confirmer: traduire('Réinitialiser'),
         danger: true,
       })
       .pipe(

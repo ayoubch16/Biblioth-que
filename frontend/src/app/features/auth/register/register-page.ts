@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -37,6 +38,7 @@ const MOT_DE_PASSE_MIN = 8;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterPage {
+  protected readonly langue = inject(LangueService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);

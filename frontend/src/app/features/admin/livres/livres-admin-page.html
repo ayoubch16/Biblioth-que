@@ -1,7 +1,7 @@
 <header class="bib-page-header entete">
   <div>
-    <h1>Livres</h1>
-    <p>Gérez le catalogue : fiches, auteurs, prix et exemplaires.</p>
+    <h1>{{ langue.t('Livres') }}</h1>
+    <p>{{ langue.t('Gérez le catalogue : fiches, auteurs, prix et exemplaires.') }}</p>
   </div>
   <button mat-flat-button type="button" (click)="ouvrirFormulaire()">
     <mat-icon>add</mat-icon>
@@ -12,13 +12,13 @@
 <div class="bib-toolbar">
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Rechercher (titre, ISBN, auteur)</mat-label>
+    <mat-label>{{ langue.t('Rechercher (titre, ISBN, auteur)') }}</mat-label>
     <input matInput type="search" [formControl]="recherche" />
   </mat-form-field>
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>Catégorie</mat-label>
+    <mat-label>{{ langue.t('Catégorie') }}</mat-label>
     <mat-select [value]="categorie()" (selectionChange)="changerCategorie($event.value)">
-      <mat-option [value]="null">Toutes</mat-option>
+      <mat-option [value]="null">{{ langue.t('Toutes') }}</mat-option>
       @for (c of categories(); track c.id_categorie) {
         <mat-option [value]="c.id_categorie">{{ c.nom }}</mat-option>
       }
@@ -27,8 +27,8 @@
 </div>
 
 @if (resultats.error()) {
-  <app-empty-state variante="erreur" icone="cloud_off" titre="Les livres n’ont pas pu être chargés">
-    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+  <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('Les livres n’ont pas pu être chargés')">
+    <button mat-stroked-button type="button" (click)="resultats.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!resultats.hasValue()) {
   <app-list-skeleton [nombre]="5" />
@@ -43,10 +43,10 @@
       [matSortActive]="tri().active"
       [matSortDirection]="tri().direction"
       (matSortChange)="changerTri($event)"
-      aria-label="Livres du catalogue"
+      [attr.aria-label]="langue.t('Livres du catalogue')"
     >
       <ng-container matColumnDef="livre">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="titre">Livre</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="titre">{{ langue.t('Livre') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items">
           <div class="livre">
             <app-book-cover
@@ -64,21 +64,21 @@
       </ng-container>
 
       <ng-container matColumnDef="isbn">
-        <th mat-header-cell *matHeaderCellDef>ISBN</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('ISBN') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="ISBN" class="bib-num mono">
           {{ l.isbn }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="categorie">
-        <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Catégorie') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="Catégorie">
           {{ l.categorie?.nom ?? '—' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="annee">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="annee_publication">Année</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="annee_publication">{{ langue.t('Année') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="Année" class="bib-num">
           {{ l.annee_publication ?? '—' }}
         </td>
@@ -86,17 +86,17 @@
 
       <ng-container matColumnDef="exemplaires">
         <th mat-header-cell *matHeaderCellDef mat-sort-header="nb_exemplaires_disponibles">
-          Exemplaires
+          {{ langue.t('Exemplaires') }}
         </th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="Exemplaires">
           <app-status-badge [ton]="(l.nb_exemplaires_disponibles ?? 0) > 0 ? 'success' : 'neutral'">
-            {{ l.nb_exemplaires_disponibles }} / {{ l.quantite_totale }} dispo.
+            {{ l.nb_exemplaires_disponibles }} / {{ l.quantite_totale }} {{ langue.t('dispo.') }}
           </app-status-badge>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="vente">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="prix_vente">Vente</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="prix_vente">{{ langue.t('Vente') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="Vente">
           @if (l.prix_vente !== null) {
             <span class="bib-num">{{ l.prix_vente | prix }}</span>
@@ -104,17 +104,17 @@
               >· stock {{ l.stock_vente }}</span
             >
           } @else {
-            <span class="bib-muted">Non vendu</span>
+            <span class="bib-muted">{{ langue.t('Non vendu') }}</span>
           }
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
         <td mat-cell *matCellDef="let l; table: page.items" class="bib-actions">
           <a mat-button [routerLink]="[l.id_livre, 'exemplaires']">
             <mat-icon>inventory_2</mat-icon>
-            Exemplaires
+            {{ langue.t('Exemplaires') }}
           </a>
           <button
             mat-icon-button
@@ -127,11 +127,11 @@
           <mat-menu #menu="matMenu" xPosition="before">
             <button mat-menu-item type="button" (click)="ouvrirFormulaire(l)">
               <mat-icon>edit</mat-icon>
-              <span>Modifier</span>
+              <span>{{ langue.t('Modifier') }}</span>
             </button>
             <button mat-menu-item type="button" class="danger" (click)="supprimer(l)">
               <mat-icon>delete</mat-icon>
-              <span>Supprimer</span>
+              <span>{{ langue.t('Supprimer') }}</span>
             </button>
           </mat-menu>
         </td>
@@ -143,8 +143,8 @@
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="colonnes.length">
           <app-empty-state
-            titre="Aucun livre trouvé"
-            message="Modifiez la recherche ou le filtre de catégorie."
+            [titre]="langue.t('Aucun livre trouvé')"
+            [message]="langue.t('Modifiez la recherche ou le filtre de catégorie.')"
           />
         </td>
       </tr>
@@ -155,7 +155,7 @@
       [pageSize]="page.size"
       [hidePageSize]="true"
       (page)="changerPage($event)"
-      aria-label="Pagination des livres"
+      [attr.aria-label]="langue.t('Pagination des livres')"
     />
   </div>
 }

@@ -55,7 +55,9 @@ export function toUtilisateur(u: UtilisateurRow): Utilisateur {
   return {
     id_utilisateur: u.id_utilisateur,
     nom: u.nom,
+    nom_ar: u.nom_ar ?? null,
     prenom: u.prenom,
+    prenom_ar: u.prenom_ar ?? null,
     email: u.email,
     role: u.role,
     photo_profil: u.photo_profil,
@@ -95,7 +97,9 @@ export function toLivre(db: MockDb, l: LivreRow): Livre {
     id_livre: l.id_livre,
     isbn: l.isbn,
     titre: l.titre,
+    titre_ar: l.titre_ar ?? null,
     description: l.description,
+    description_ar: l.description_ar ?? null,
     // quantite_totale est tenue à jour : c'est le nombre d'exemplaires.
     quantite_totale: inconnus
       ? l.quantite_totale

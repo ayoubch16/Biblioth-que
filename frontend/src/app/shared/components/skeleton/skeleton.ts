@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
 /** Bloc de chargement animé (remplace les spinners). Masqué des lecteurs d'écran. */
 @Component({
@@ -34,6 +35,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Skeleton {
+  protected readonly langue = inject(LangueService);
   readonly largeur = input('100%');
   readonly hauteur = input('1em');
   readonly rayon = input('var(--bib-radius-sm)');

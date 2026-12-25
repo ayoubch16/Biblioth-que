@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -49,6 +50,7 @@ import { pluriel } from '../../../shared/utils/dates';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PanierPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(PanierService);
   private readonly confirm = inject(ConfirmService);
   private readonly notifications = inject(NotificationService);

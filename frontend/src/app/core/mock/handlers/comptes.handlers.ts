@@ -53,7 +53,9 @@ function creerUtilisateur(db: MockDb, b: Body, role: UtilisateurRow['role']): Ut
   const user: UtilisateurRow = {
     id_utilisateur: nextId(db.utilisateurs, (u) => u.id_utilisateur),
     nom: requiredString(b, 'nom', 'nom'),
+    nom_ar: optionalString(b, 'nom_ar', 'nom arabe'),
     prenom: requiredString(b, 'prenom', 'prénom'),
+    prenom_ar: optionalString(b, 'prenom_ar', 'prénom arabe'),
     email,
     mot_de_passe: lireMotDePasse(b),
     role,
@@ -171,7 +173,9 @@ const utilisateursRoutes = [
     verifierEmailLibre(ctx.db, email, u.id_utilisateur);
     Object.assign(u, {
       nom: requiredString(b, 'nom', 'nom'),
+      nom_ar: optionalString(b, 'nom_ar', 'nom arabe'),
       prenom: requiredString(b, 'prenom', 'prénom'),
+      prenom_ar: optionalString(b, 'prenom_ar', 'prénom arabe'),
       email,
       role: requiredEnum(b, 'role', 'rôle', ROLES),
       telephone: optionalString(b, 'telephone', 'téléphone'),
@@ -186,7 +190,9 @@ const utilisateursRoutes = [
     const b = asBody(ctx.body);
     Object.assign(u, {
       nom: requiredString(b, 'nom', 'nom'),
+      nom_ar: optionalString(b, 'nom_ar', 'nom arabe'),
       prenom: requiredString(b, 'prenom', 'prénom'),
+      prenom_ar: optionalString(b, 'prenom_ar', 'prénom arabe'),
       telephone: optionalString(b, 'telephone', 'téléphone'),
       photo_profil: optionalString(b, 'photo_profil', 'photo'),
     });

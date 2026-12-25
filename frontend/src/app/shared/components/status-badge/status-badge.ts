@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { InfoStatut, Ton } from '../../utils/statuts';
 
@@ -63,6 +64,7 @@ import { InfoStatut, Ton } from '../../utils/statuts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusBadge {
+  protected readonly langue = inject(LangueService);
   /** Statut prédéfini (libellé + ton + icône), cf. shared/utils/statuts.ts. */
   readonly info = input<InfoStatut | null>(null);
   /** Utilisés quand `info` n'est pas fourni (libellé projeté). */

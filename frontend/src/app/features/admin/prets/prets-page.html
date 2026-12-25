@@ -1,6 +1,6 @@
 <header class="bib-page-header">
-  <h1>Prêts & retours</h1>
-  <p>Comptoir de circulation : enregistrez les prêts et les retours, suivez les retards.</p>
+  <h1>{{ langue.t('Prêts & retours') }}</h1>
+  <p>{{ langue.t('Comptoir de circulation : enregistrez les prêts et les retours, suivez les retards.') }}</p>
 </header>
 
 <div class="comptoirs">
@@ -8,27 +8,27 @@
   <app-retour-form (enregistre)="actualiser()" />
 </div>
 
-<h2 class="titre-liste">Suivi des emprunts</h2>
+<h2 class="titre-liste">{{ langue.t('Suivi des emprunts') }}</h2>
 
 <div class="bib-toolbar">
   <mat-button-toggle-group
     [value]="vueActive()"
     (change)="changerVue($event.value)"
-    aria-label="Afficher les emprunts"
+    [attr.aria-label]="langue.t('Afficher les emprunts')"
     hideSingleSelectionIndicator
   >
-    <mat-button-toggle value="en_cours">En cours</mat-button-toggle>
+    <mat-button-toggle value="en_cours">{{ langue.t('En cours') }}</mat-button-toggle>
     <mat-button-toggle value="retard">
       En retard
       @if (nbRetards.hasValue() && nbRetards.value() > 0) {
         <span class="compteur">{{ nbRetards.value() }}</span>
       }
     </mat-button-toggle>
-    <mat-button-toggle value="historique">Historique</mat-button-toggle>
+    <mat-button-toggle value="historique">{{ langue.t('Historique') }}</mat-button-toggle>
   </mat-button-toggle-group>
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Rechercher (titre, code-barres, adhérent)</mat-label>
+    <mat-label>{{ langue.t('Rechercher (titre, code-barres, adhérent)') }}</mat-label>
     <input matInput type="search" [formControl]="recherche" />
   </mat-form-field>
 </div>
@@ -37,8 +37,7 @@
   <div class="bib-alert" data-ton="danger" role="note">
     <mat-icon aria-hidden="true">forward_to_inbox</mat-icon>
     <p>
-      Le bouton <strong>Relancer</strong> ouvre votre messagerie avec un message prérempli (livre,
-      retard et amende à ce jour).
+      {{ langue.t('Le bouton') }} <strong>{{ langue.t('Relancer') }}</strong> {{ langue.t('ouvre votre messagerie avec un message prérempli (livre, retard et amende à ce jour).') }}
     </p>
   </div>
 }
@@ -47,18 +46,18 @@
   <app-empty-state
     variante="erreur"
     icone="cloud_off"
-    titre="Les emprunts n’ont pas pu être chargés"
+    [titre]="langue.t('Les emprunts n’ont pas pu être chargés')"
   >
-    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+    <button mat-stroked-button type="button" (click)="resultats.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!resultats.hasValue()) {
   <app-list-skeleton [nombre]="5" />
 } @else {
   @let page = resultats.value();
   <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
-    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Emprunts">
+    <table mat-table class="bib-table" [dataSource]="page.items" [attr.aria-label]="langue.t('Emprunts')">
       <ng-container matColumnDef="adherent">
-        <th mat-header-cell *matHeaderCellDef>Adhérent</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Adhérent') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items">
           <div class="personne">
             <app-avatar [personne]="e.utilisateur" [taille]="32" />
@@ -71,7 +70,7 @@
       </ng-container>
 
       <ng-container matColumnDef="livre">
-        <th mat-header-cell *matHeaderCellDef>Livre</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Livre') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items" data-label="Livre">
           <div class="bib-cell">
             <span class="bib-cell__main">{{ e.livre.titre }}</span>
@@ -81,7 +80,7 @@
       </ng-container>
 
       <ng-container matColumnDef="emprunt">
-        <th mat-header-cell *matHeaderCellDef>Emprunté le</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Emprunté le') }}</th>
         <td
           mat-cell
           *matCellDef="let e; table: page.items"
@@ -93,20 +92,20 @@
       </ng-container>
 
       <ng-container matColumnDef="echeance">
-        <th mat-header-cell *matHeaderCellDef>Échéance</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Échéance') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items" data-label="Échéance">
           <div class="bib-cell">
             <span class="bib-num">{{ e.date_retour_prevue | date: 'd MMM y' }}</span>
             <app-status-badge [info]="echeanceEmprunt(e)" />
             @if (e.en_retard) {
-              <span class="bib-cell__sub">Amende estimée : {{ amendeEstimee(e) | prix }}</span>
+              <span class="bib-cell__sub">{{ langue.t('Amende estimée') }} : {{ amendeEstimee(e) | prix }}</span>
             }
           </div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="rendu">
-        <th mat-header-cell *matHeaderCellDef>Rendu le</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Rendu le') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items" data-label="Rendu le">
           <div class="bib-cell">
             <span class="bib-num">{{ e.date_retour_effective | date: 'd MMM y' }}</span>
@@ -116,15 +115,15 @@
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
         <td mat-cell *matCellDef="let e; table: page.items" class="bib-actions">
           @if (e.en_retard) {
             <a
               mat-icon-button
-              matTooltip="Relancer par e-mail"
+              [matTooltip]="langue.t('Relancer par e-mail')"
               [href]="lienRelance(e)"
               [attr.aria-label]="
-                'Relancer ' + e.utilisateur.prenom + ' ' + e.utilisateur.nom + ' par e-mail'
+                langue.f('Relancer {prenom} {nom} par e-mail', { prenom: e.utilisateur.prenom, nom: e.utilisateur.nom })
               "
             >
               <mat-icon>forward_to_inbox</mat-icon>
@@ -152,15 +151,15 @@
             @case ('retard') {
               <app-empty-state
                 icone="task_alt"
-                titre="Aucun retard"
-                message="Tous les prêts sont dans les temps."
+                [titre]="langue.t('Aucun retard')"
+                [message]="langue.t('Tous les prêts sont dans les temps.')"
               />
             }
             @case ('historique') {
-              <app-empty-state icone="history" titre="Aucun emprunt rendu ne correspond" />
+              <app-empty-state icone="history" [titre]="langue.t('Aucun emprunt rendu ne correspond')" />
             }
             @default {
-              <app-empty-state icone="library_books" titre="Aucun prêt en cours ne correspond" />
+              <app-empty-state icone="library_books" [titre]="langue.t('Aucun prêt en cours ne correspond')" />
             }
           }
         </td>
@@ -172,7 +171,7 @@
       [pageSize]="page.size"
       [hidePageSize]="true"
       (page)="changerPage($event)"
-      aria-label="Pagination des emprunts"
+      [attr.aria-label]="langue.t('Pagination des emprunts')"
     />
   </div>
 }

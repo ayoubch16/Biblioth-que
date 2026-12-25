@@ -6,7 +6,11 @@ interface LivreChamps {
   /** Unique. */
   isbn: string;
   titre: string;
+  /** Version arabe (facultative). */
+  titre_ar?: string | null;
   description: string | null;
+  /** Version arabe (facultative). */
+  description_ar?: string | null;
   annee_publication: number | null;
   /** null = livre non proposé à la vente. */
   prix_vente: number | null;

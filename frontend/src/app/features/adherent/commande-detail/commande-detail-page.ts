@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -45,6 +46,7 @@ const ETAPES: StatutCommande[] = ['en_attente', 'payee', 'expediee', 'livree'];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandeDetailPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(CommandeService);
   readonly id = input.required({ transform: numberAttribute });
 

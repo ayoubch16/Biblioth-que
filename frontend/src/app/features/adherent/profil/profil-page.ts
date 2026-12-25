@@ -1,3 +1,5 @@
+import { traduire } from '../../../core/i18n/langue.service';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -61,6 +63,7 @@ function actuelSiNouveau(group: AbstractControl): ValidationErrors | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfilPage {
+  protected readonly langue = inject(LangueService);
   private readonly auth = inject(AuthService);
   private readonly utilisateurs = inject(UtilisateurService);
   private readonly notifications = inject(NotificationService);
@@ -148,7 +151,7 @@ export class ProfilPage {
           this.form.reset({ prenom: u.prenom, nom: u.nom, telephone: u.telephone ?? '' });
           this.photoModifiee.set(false);
           this.notifications.succes(
-            v.mot_de_passe ? 'Profil et mot de passe mis à jour.' : 'Profil mis à jour.',
+            v.mot_de_passe ? traduire('Profil et mot de passe mis à jour.') : traduire('Profil mis à jour.'),
           );
         },
         error: () => undefined, // snackbar globale

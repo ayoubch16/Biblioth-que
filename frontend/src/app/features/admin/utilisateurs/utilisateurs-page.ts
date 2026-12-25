@@ -1,3 +1,5 @@
+import { traduire } from '../../../core/i18n/langue.service';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -66,6 +68,7 @@ const TAILLE_PAGE = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilisateursPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(UtilisateurService);
   private readonly dialog = inject(MatDialog);
   private readonly confirm = inject(ConfirmService);
@@ -160,11 +163,11 @@ export class UtilisateursPage {
     const desactiver = u.actif;
     this.confirm
       .confirmer({
-        titre: desactiver ? 'Désactiver ce compte ?' : 'Réactiver ce compte ?',
+        titre: desactiver ? traduire('Désactiver ce compte ?') : traduire('Réactiver ce compte ?'),
         message: desactiver
           ? `${u.prenom} ${u.nom} ne pourra plus se connecter ni emprunter. L’historique est conservé.`
           : `${u.prenom} ${u.nom} pourra de nouveau se connecter et emprunter.`,
-        confirmer: desactiver ? 'Désactiver' : 'Réactiver',
+        confirmer: desactiver ? traduire('Désactiver') : traduire('Réactiver'),
         danger: desactiver,
       })
       .pipe(
@@ -180,7 +183,7 @@ export class UtilisateursPage {
       .subscribe({
         next: (maj) => {
           this.ligneEnCours.set(null);
-          this.notifications.succes(maj.actif ? 'Compte réactivé.' : 'Compte désactivé.');
+          this.notifications.succes(maj.actif ? traduire('Compte réactivé.') : traduire('Compte désactivé.'));
           this.resultats.reload();
         },
         error: () => this.ligneEnCours.set(null),

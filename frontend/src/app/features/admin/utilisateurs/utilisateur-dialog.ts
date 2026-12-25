@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -49,35 +50,43 @@ const MOT_DE_PASSE_MIN = 8;
       <mat-dialog-content>
         <div class="bib-form-grid">
           <mat-form-field appearance="outline">
-            <mat-label>Prénom</mat-label>
+            <mat-label>{{ langue.t('Prénom') }}</mat-label>
             <input matInput formControlName="prenom" />
             <mat-error>{{ messageErreurChamp(form.controls.prenom) }}</mat-error>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Nom</mat-label>
+            <mat-label>{{ langue.t('Prénom (arabe)') }}</mat-label>
+            <input matInput formControlName="prenom_ar" dir="rtl" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ langue.t('Nom') }}</mat-label>
             <input matInput formControlName="nom" />
             <mat-error>{{ messageErreurChamp(form.controls.nom) }}</mat-error>
           </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ langue.t('Nom (arabe)') }}</mat-label>
+            <input matInput formControlName="nom_ar" dir="rtl" />
+          </mat-form-field>
           <mat-form-field appearance="outline" class="bib-form-grid__full">
-            <mat-label>Adresse e-mail</mat-label>
+            <mat-label>{{ langue.t('Adresse e-mail') }}</mat-label>
             <input matInput type="email" formControlName="email" />
             <mat-error>{{ messageErreurChamp(form.controls.email) }}</mat-error>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Téléphone</mat-label>
+            <mat-label>{{ langue.t('Téléphone') }}</mat-label>
             <input matInput type="tel" formControlName="telephone" />
             <mat-error>{{ messageErreurChamp(form.controls.telephone) }}</mat-error>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Rôle</mat-label>
+            <mat-label>{{ langue.t('Rôle') }}</mat-label>
             <mat-select formControlName="role">
-              <mat-option value="adherent">Adhérent</mat-option>
-              <mat-option value="admin">Administrateur</mat-option>
+              <mat-option value="adherent">{{ langue.t('Adhérent') }}</mat-option>
+              <mat-option value="admin">{{ langue.t('Administrateur') }}</mat-option>
             </mat-select>
           </mat-form-field>
           @if (!u && !motDePasseGenere) {
             <mat-form-field appearance="outline" class="bib-form-grid__full">
-              <mat-label>Mot de passe initial</mat-label>
+              <mat-label>{{ langue.t('Mot de passe initial') }}</mat-label>
               <input matInput type="text" formControlName="mot_de_passe" autocomplete="off" />
               <mat-hint>À communiquer à l’utilisateur ({{ min }} caractères minimum)</mat-hint>
               <mat-error>{{ messageErreurChamp(form.controls.mot_de_passe) }}</mat-error>
@@ -86,15 +95,14 @@ const MOT_DE_PASSE_MIN = 8;
         </div>
         @if (!u && motDePasseGenere) {
           <p class="bib-muted">
-            Un mot de passe temporaire sera généré et affiché après la création. L’utilisateur devra
-            le changer à sa première connexion.
+            {{ langue.t('Un mot de passe temporaire sera généré et affiché après la création. L’utilisateur devra le changer à sa première connexion.') }}
           </p>
         }
       </mat-dialog-content>
       <mat-dialog-actions align="end">
-        <button mat-button type="button" mat-dialog-close>Annuler</button>
+        <button mat-button type="button" mat-dialog-close>{{ langue.t('Annuler') }}</button>
         <button mat-flat-button type="submit" [disabled]="enregistrement()">
-          {{ enregistrement() ? 'Enregistrement…' : u ? 'Enregistrer' : 'Créer' }}
+          {{ enregistrement() ? langue.t('Enregistrement…') : u ? langue.t('Enregistrer') : langue.t('Créer') }}
         </button>
       </mat-dialog-actions>
     </form>
@@ -102,6 +110,7 @@ const MOT_DE_PASSE_MIN = 8;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilisateurDialog {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(UtilisateurService);
   private readonly ref = inject<MatDialogRef<UtilisateurDialog, UtilisateurCree>>(MatDialogRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -111,7 +120,9 @@ export class UtilisateurDialog {
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     prenom: [this.u?.prenom ?? '', [Validators.required, Validators.maxLength(80)]],
+    prenom_ar: [this.u?.prenom_ar ?? '', [Validators.maxLength(80)]],
     nom: [this.u?.nom ?? '', [Validators.required, Validators.maxLength(80)]],
+    nom_ar: [this.u?.nom_ar ?? '', [Validators.maxLength(80)]],
     email: [
       { value: this.u?.email ?? '', disabled: !!this.u && !environment.useMock },
       [Validators.required, Validators.email],
@@ -139,7 +150,9 @@ export class UtilisateurDialog {
     const v = this.form.getRawValue();
     const commun = {
       prenom: v.prenom.trim(),
+      prenom_ar: v.prenom_ar.trim() || null,
       nom: v.nom.trim(),
+      nom_ar: v.nom_ar.trim() || null,
       email: v.email.trim().toLowerCase(),
       telephone: v.telephone.trim() || null,
       role: v.role,

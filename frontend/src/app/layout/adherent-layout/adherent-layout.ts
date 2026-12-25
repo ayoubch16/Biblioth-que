@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LangueService } from '../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -35,5 +36,6 @@ import { ADHERENT_NAV } from '../navigation';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdherentLayout {
+  protected readonly langue = inject(LangueService);
   protected readonly nav = ADHERENT_NAV;
 }

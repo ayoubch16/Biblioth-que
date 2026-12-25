@@ -1,3 +1,5 @@
+import { traduire } from '../../../core/i18n/langue.service';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -65,8 +67,8 @@ function adherentChoisi(c: AbstractControl<Utilisateur | string>): ValidationErr
 /** Raison pour laquelle l'exemplaire ne peut pas être prêté (null s'il peut l'être). */
 function blocage(x: Exemplaire): string | null {
   if (x.statut === 'emprunte')
-    return 'Cet exemplaire est déjà emprunté : enregistrez d’abord son retour.';
-  if (x.statut === 'perdu') return 'Cet exemplaire est déclaré perdu.';
+    return traduire('Cet exemplaire est déjà emprunté : enregistrez d’abord son retour.');
+  if (x.statut === 'perdu') return traduire('Cet exemplaire est déclaré perdu.');
   return null;
 }
 
@@ -108,6 +110,7 @@ function blocage(x: Exemplaire): string | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PretForm {
+  protected readonly langue = inject(LangueService);
   private readonly utilisateurs = inject(UtilisateurService);
   private readonly emprunts = inject(EmpruntService);
   private readonly amendes = inject(AmendeService);

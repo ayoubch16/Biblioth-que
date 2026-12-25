@@ -1,5 +1,7 @@
 /** Utilitaires de dates (format ISO "AAAA-MM-JJ", heure locale). */
 
+import { traduire } from '../../core/i18n/langue.service';
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Date locale → "AAAA-MM-JJ" (sans passer par l'UTC, qui décalerait d'un jour). */
@@ -30,4 +32,6 @@ export function joursEntre(debut: string, fin: string): number {
 }
 
 /** « 1 jour », « 3 jours ». */
-export const pluriel = (n: number, mot: string) => `${n} ${mot}${Math.abs(n) > 1 ? 's' : ''}`;
+/** Nombre suivi du mot accordé, dans la langue affichée : « 3 amendes » / « 3 غرامات ». */
+export const pluriel = (n: number, mot: string) =>
+  `${n} ${traduire(Math.abs(n) > 1 ? `${mot}s` : mot)}`;

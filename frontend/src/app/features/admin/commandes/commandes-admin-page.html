@@ -1,8 +1,7 @@
 <header class="bib-page-header">
-  <h1>Commandes</h1>
+  <h1>{{ langue.t('Commandes') }}</h1>
   <p>
-    Commandes passées sur la boutique. Une commande annulée remet ses livres en stock ; elle ne peut
-    plus l’être une fois expédiée.
+    {{ langue.t('Commandes passées sur la boutique. Une commande annulée remet ses livres en stock ; elle ne peut plus l’être une fois expédiée.') }}
   </p>
 </header>
 
@@ -10,19 +9,19 @@
   <mat-button-toggle-group
     [value]="statut()"
     (change)="filtrer($event.value)"
-    aria-label="Filtrer par statut"
+    [attr.aria-label]="langue.t('Filtrer par statut')"
     hideSingleSelectionIndicator
   >
-    <mat-button-toggle value="toutes">Toutes</mat-button-toggle>
-    <mat-button-toggle value="en_attente">En attente</mat-button-toggle>
-    <mat-button-toggle value="payee">Payées</mat-button-toggle>
-    <mat-button-toggle value="expediee">Expédiées</mat-button-toggle>
-    <mat-button-toggle value="livree">Livrées</mat-button-toggle>
-    <mat-button-toggle value="annulee">Annulées</mat-button-toggle>
+    <mat-button-toggle value="toutes">{{ langue.t('Toutes') }}</mat-button-toggle>
+    <mat-button-toggle value="en_attente">{{ langue.t('En attente') }}</mat-button-toggle>
+    <mat-button-toggle value="payee">{{ langue.t('Payées') }}</mat-button-toggle>
+    <mat-button-toggle value="expediee">{{ langue.t('Expédiées') }}</mat-button-toggle>
+    <mat-button-toggle value="livree">{{ langue.t('Livrées') }}</mat-button-toggle>
+    <mat-button-toggle value="annulee">{{ langue.t('Annulées') }}</mat-button-toggle>
   </mat-button-toggle-group>
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Rechercher (n°, client)</mat-label>
+    <mat-label>{{ langue.t('Rechercher (n°, client)') }}</mat-label>
     <input matInput type="search" [formControl]="recherche" />
   </mat-form-field>
 </div>
@@ -31,18 +30,18 @@
   <app-empty-state
     variante="erreur"
     icone="cloud_off"
-    titre="Les commandes n’ont pas pu être chargées"
+    [titre]="langue.t('Les commandes n’ont pas pu être chargées')"
   >
-    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+    <button mat-stroked-button type="button" (click)="resultats.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!resultats.hasValue()) {
   <app-list-skeleton [nombre]="5" />
 } @else {
   @let page = resultats.value();
   <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
-    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Commandes">
+    <table mat-table class="bib-table" [dataSource]="page.items" [attr.aria-label]="langue.t('Commandes')">
       <ng-container matColumnDef="commande">
-        <th mat-header-cell *matHeaderCellDef>Commande</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Commande') }}</th>
         <td mat-cell *matCellDef="let c; table: page.items">
           <div class="bib-cell">
             <span class="bib-cell__main bib-num">N° {{ c.id_commande }}</span>
@@ -52,7 +51,7 @@
       </ng-container>
 
       <ng-container matColumnDef="client">
-        <th mat-header-cell *matHeaderCellDef>Client</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Client') }}</th>
         <td mat-cell *matCellDef="let c; table: page.items" data-label="Client">
           <div class="personne">
             <app-avatar [personne]="c.utilisateur" [taille]="32" />
@@ -65,7 +64,7 @@
       </ng-container>
 
       <ng-container matColumnDef="articles">
-        <th mat-header-cell *matHeaderCellDef>Articles</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Articles') }}</th>
         <td mat-cell *matCellDef="let c; table: page.items" data-label="Articles">
           <ul class="articles">
             @for (l of c.lignes.slice(0, LIGNES_VISIBLES); track l.id_livre) {
@@ -87,7 +86,7 @@
       </ng-container>
 
       <ng-container matColumnDef="montant">
-        <th mat-header-cell *matHeaderCellDef class="droite">Montant</th>
+        <th mat-header-cell *matHeaderCellDef class="droite">{{ langue.t('Montant') }}</th>
         <td
           mat-cell
           *matCellDef="let c; table: page.items"
@@ -99,14 +98,14 @@
       </ng-container>
 
       <ng-container matColumnDef="statut">
-        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
         <td mat-cell *matCellDef="let c; table: page.items" data-label="Statut">
           <app-status-badge [info]="STATUT_COMMANDE[c.statut]" />
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
         <td mat-cell *matCellDef="let c; table: page.items" class="bib-actions">
           @if (TRANSITIONS[c.statut].length > 0) {
             <button
@@ -140,7 +139,7 @@
       <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="colonnes.length">
-          <app-empty-state icone="receipt_long" titre="Aucune commande ne correspond" />
+          <app-empty-state icone="receipt_long" [titre]="langue.t('Aucune commande ne correspond')" />
         </td>
       </tr>
     </table>
@@ -150,7 +149,7 @@
       [pageSize]="page.size"
       [hidePageSize]="true"
       (page)="changerPage($event)"
-      aria-label="Pagination des commandes"
+      [attr.aria-label]="langue.t('Pagination des commandes')"
     />
   </div>
 }

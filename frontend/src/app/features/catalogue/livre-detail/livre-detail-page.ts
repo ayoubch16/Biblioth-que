@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -51,6 +52,7 @@ type Action = 'reserver' | 'panier';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LivreDetailPage {
+  protected readonly langue = inject(LangueService);
   private readonly livres = inject(LivreService);
   private readonly reservations = inject(ReservationService);
   private readonly panier = inject(PanierService);

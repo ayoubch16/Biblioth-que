@@ -6,7 +6,7 @@
       class="header__burger"
       type="button"
       [matMenuTriggerFor]="mobileMenu"
-      aria-label="Ouvrir le menu de navigation"
+      [attr.aria-label]="langue.t('Ouvrir le menu de navigation')"
     >
       <mat-icon>menu</mat-icon>
     </button>
@@ -14,7 +14,7 @@
       @for (item of nav(); track item.route) {
         <a mat-menu-item [routerLink]="item.route">
           <mat-icon>{{ item.icon }}</mat-icon>
-          <span>{{ item.label }}</span>
+          <span>{{ langue.t(item.label) }}</span>
         </a>
       }
     </mat-menu>
@@ -22,7 +22,7 @@
     <app-brand-logo />
 
     <!-- Navigation principale (desktop) -->
-    <nav class="header__nav" aria-label="Navigation principale">
+    <nav class="header__nav" [attr.aria-label]="langue.t('Navigation principale')">
       @for (item of nav(); track item.route) {
         <a
           mat-button
@@ -32,14 +32,20 @@
           [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
           ariaCurrentWhenActive="page"
         >
-          {{ item.label }}
+          {{ langue.t(item.label) }}
         </a>
       }
     </nav>
 
     <div class="header__actions">
       <app-theme-toggle />
+      @if (langueProche()) {
+        <app-langue-selecteur />
+      }
       <ng-content />
+      @if (!langueProche()) {
+        <app-langue-selecteur />
+      }
     </div>
   </div>
 </header>

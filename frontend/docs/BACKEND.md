@@ -92,6 +92,10 @@ enchaîne : mettre une réservation « prête » passe un exemplaire à `reserve
 la « remettre » crée l'emprunt et la passe à `honoree` ; ajouter un exemplaire
 met à jour `quantite_totale` du livre.
 
+## Noms bilingues (français / arabe)
+
+Les livres, catégories, éditeurs, auteurs et utilisateurs ont une version française et une version arabe. Côté backend : `titre_fr` / `titre_ar`, `nom_fr` / `nom_ar`, `prenom_fr` / `prenom_ar`, `description_fr` / `description_ar`. Le contrat du frontend garde les noms `titre`, `nom`, `prenom`, `description` pour la version française, et ajoute `titre_ar`, `nom_ar`, `prenom_ar`, `description_ar` (facultatifs). L'adaptateur fait la correspondance dans les deux sens (`backend-snapshot.ts` pour la lecture, `backend-writes.ts` pour l'écriture). Le texte de l'interface est traduit par `LangueService` : la clé est le texte français, et la langue choisie est mémorisée.
+
 ## Différences visibles pour l'utilisateur
 
 - **Visiteur non connecté** : le backend réserve les exemplaires aux comptes

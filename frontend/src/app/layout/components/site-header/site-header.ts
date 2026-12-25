@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { LangueSelecteur } from '../../../shared/components/langue-selecteur/langue-selecteur';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -25,11 +27,15 @@ import { NavItem, PUBLIC_NAV } from '../../navigation';
     MatMenu,
     MatMenuItem,
     MatMenuTrigger,
+    LangueSelecteur,
   ],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteHeader {
+  protected readonly langue = inject(LangueService);
   readonly nav = input<readonly NavItem[]>(PUBLIC_NAV);
+  /** Sélecteur de langue juste après le bouton de thème (espace adhérent) ; sinon en dernier. */
+  readonly langueProche = input(false);
 }

@@ -1,7 +1,7 @@
 <app-auth-shell
-  surtitre="Nouvelle adhésion"
-  titre="Rejoignez la bibliothèque"
-  sousTitre="Créez votre compte pour emprunter, réserver et acheter des livres."
+  [surtitre]="langue.t('Nouvelle adhésion')"
+  [titre]="langue.t('Rejoignez la bibliothèque')"
+  [sousTitre]="langue.t('Créez votre compte pour emprunter, réserver et acheter des livres.')"
 >
   @if (erreur(); as message) {
     <p class="form-alert" role="alert">
@@ -13,50 +13,50 @@
   <form class="auth-form" [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
     <div class="auth-form__row">
       <mat-form-field appearance="outline">
-        <mat-label>Prénom</mat-label>
+        <mat-label>{{ langue.t('Prénom') }}</mat-label>
         <input matInput formControlName="prenom" autocomplete="given-name" />
         <mat-error>{{ messageErreurChamp(form.controls.prenom) }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Nom</mat-label>
+        <mat-label>{{ langue.t('Nom') }}</mat-label>
         <input matInput formControlName="nom" autocomplete="family-name" />
         <mat-error>{{ messageErreurChamp(form.controls.nom) }}</mat-error>
       </mat-form-field>
     </div>
 
     <mat-form-field appearance="outline">
-      <mat-label>Adresse e-mail</mat-label>
+      <mat-label>{{ langue.t('Adresse e-mail') }}</mat-label>
       <input matInput type="email" formControlName="email" autocomplete="email" />
       <mat-error>{{ messageErreurChamp(form.controls.email) }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Téléphone (facultatif)</mat-label>
+      <mat-label>{{ langue.t('Téléphone (facultatif)') }}</mat-label>
       <input matInput type="tel" formControlName="telephone" autocomplete="tel" />
       <mat-error>{{ messageErreurChamp(form.controls.telephone) }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Mot de passe</mat-label>
+      <mat-label>{{ langue.t('Mot de passe') }}</mat-label>
       <input matInput type="password" formControlName="mot_de_passe" autocomplete="new-password" />
-      <mat-hint>Au moins {{ motDePasseMin }} caractères</mat-hint>
+      <mat-hint>{{ langue.t('Au moins') }} {{ motDePasseMin }} {{ langue.t('caractères') }}</mat-hint>
       <mat-error>{{ messageErreurChamp(form.controls.mot_de_passe) }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Confirmer le mot de passe</mat-label>
+      <mat-label>{{ langue.t('Confirmer le mot de passe') }}</mat-label>
       <input matInput type="password" formControlName="confirmation" autocomplete="new-password" />
       <mat-error>{{ messageErreurChamp(form.controls.confirmation) }}</mat-error>
     </mat-form-field>
 
     <button mat-flat-button class="auth-form__submit" type="submit" [disabled]="envoi()">
       @if (envoi()) {
-        <mat-progress-spinner mode="indeterminate" diameter="20" aria-label="Création du compte" />
+        <mat-progress-spinner mode="indeterminate" diameter="20" [attr.aria-label]="langue.t('Création du compte')" />
       } @else {
-        Créer mon compte
+        {{ langue.t('Créer mon compte') }}
       }
     </button>
   </form>
 
-  <p class="auth-switch">Déjà inscrit ? <a routerLink="/connexion">Se connecter</a></p>
+  <p class="auth-switch">{{ langue.t('Déjà inscrit ?') }} <a routerLink="/connexion">{{ langue.t('Se connecter') }}</a></p>
 </app-auth-shell>

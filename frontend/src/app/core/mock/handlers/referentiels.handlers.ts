@@ -29,7 +29,9 @@ export const auteursRoutes = crudRoutes<Auteur>({
   lire: (b, _db, id) => ({
     id_auteur: id,
     nom: requiredString(b, 'nom', 'nom'),
+    nom_ar: optionalString(b, 'nom_ar', 'nom arabe'),
     prenom: requiredString(b, 'prenom', 'prénom'),
+    prenom_ar: optionalString(b, 'prenom_ar', 'prénom arabe'),
     nationalite: optionalString(b, 'nationalite', 'nationalité'),
   }),
   avantSuppression: (db, id) => verifierNonUtilise(db, (l) => l.auteurs.includes(id), 'cet auteur'),
@@ -46,6 +48,7 @@ export const editeursRoutes = crudRoutes<Editeur>({
   lire: (b, _db, id) => ({
     id_editeur: id,
     nom: requiredString(b, 'nom', 'nom'),
+    nom_ar: optionalString(b, 'nom_ar', 'nom arabe'),
     pays: optionalString(b, 'pays', 'pays'),
   }),
   avantSuppression: (db, id) => verifierNonUtilise(db, (l) => l.id_editeur === id, 'cet éditeur'),

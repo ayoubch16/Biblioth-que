@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
@@ -44,6 +45,7 @@ const TOUT = { size: 100 };
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardPage {
+  protected readonly langue = inject(LangueService);
   protected readonly auth = inject(AuthService);
   private readonly livres = inject(LivreService);
   private readonly empruntService = inject(EmpruntService);

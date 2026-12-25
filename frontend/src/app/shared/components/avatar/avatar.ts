@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 /** Données minimales pour afficher un avatar. */
 export interface AvatarPersonne {
@@ -55,6 +56,7 @@ const NB_COULEURS = 6;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Avatar {
+  protected readonly langue = inject(LangueService);
   readonly personne = input.required<AvatarPersonne>();
   /** Diamètre en pixels. */
   readonly taille = input(36);

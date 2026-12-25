@@ -1,19 +1,19 @@
 <div class="bib-container catalogue">
   <header class="bib-page-header">
-    <p class="bib-eyebrow">Catalogue en ligne</p>
-    <h1>Trouver un livre</h1>
-    <p>Recherchez parmi les ouvrages de la bibliothèque et vérifiez leur disponibilité.</p>
+    <p class="bib-eyebrow">{{ langue.t('Catalogue en ligne') }}</p>
+    <h1>{{ langue.t('Trouver un livre') }}</h1>
+    <p>{{ langue.t('Recherchez parmi les ouvrages de la bibliothèque et vérifiez leur disponibilité.') }}</p>
   </header>
 
   <form class="bib-search" role="search" (submit)="$event.preventDefault()">
     <mat-icon aria-hidden="true">search</mat-icon>
     <label for="recherche-catalogue" class="visually-hidden"
-      >Rechercher un titre, un auteur ou un ISBN</label
+      >{{ langue.t('Rechercher un titre, un auteur ou un ISBN') }}</label
     >
     <input
       id="recherche-catalogue"
       type="search"
-      placeholder="Titre, auteur, ISBN…"
+      [placeholder]="langue.t('Titre, auteur, ISBN…')"
       autocomplete="off"
       [formControl]="recherche"
     />
@@ -21,7 +21,7 @@
       <button
         mat-icon-button
         type="button"
-        aria-label="Effacer la recherche"
+        [attr.aria-label]="langue.t('Effacer la recherche')"
         (click)="recherche.setValue('')"
       >
         <mat-icon>close</mat-icon>
@@ -31,7 +31,7 @@
 
   <div class="layout">
     <!-- Filtres : panneau latéral (desktop) / repliable (mobile) -->
-    <aside id="filtres" class="filtres" [class.is-open]="filtresOuverts()" aria-label="Filtres">
+    <aside id="filtres" class="filtres" [class.is-open]="filtresOuverts()" [attr.aria-label]="langue.t('Filtres')">
       <app-catalogue-filters
         [categories]="categories()"
         [auteurs]="auteurs()"
@@ -47,9 +47,9 @@
       <div class="toolbar">
         <h2 id="titre-resultats" class="toolbar__total" aria-live="polite">
           @if (resultats.hasValue()) {
-            {{ resultats.value().total }} livre{{ resultats.value().total > 1 ? 's' : '' }}
+            {{ resultats.value().total }} {{ langue.t(resultats.value().total > 1 ? 'livres' : 'livre') }}
           } @else {
-            Recherche…
+            {{ langue.t('Recherche…') }}
           }
         </h2>
 
@@ -62,17 +62,17 @@
           (click)="filtresOuverts.set(!filtresOuverts())"
         >
           <mat-icon>tune</mat-icon>
-          Filtres
+          {{ langue.t('Filtres') }}
           @if (chipsActifs().length) {
             ({{ chipsActifs().length }})
           }
         </button>
 
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="toolbar__tri">
-          <mat-label>Trier par</mat-label>
+          <mat-label>{{ langue.t('Trier par') }}</mat-label>
           <mat-select [value]="triCourant()" (selectionChange)="changerTri($event.value)">
             @for (t of tris; track t.valeur) {
-              <mat-option [value]="t.valeur">{{ t.libelle }}</mat-option>
+              <mat-option [value]="t.valeur">{{ langue.t(t.libelle) }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
@@ -80,20 +80,20 @@
         <mat-button-toggle-group
           [value]="vue()"
           (change)="vue.set($event.value)"
-          aria-label="Mode d’affichage"
+          [attr.aria-label]="langue.t('Mode d’affichage')"
           hideSingleSelectionIndicator
         >
-          <mat-button-toggle value="carte" aria-label="Vue en cartes">
+          <mat-button-toggle value="carte" [attr.aria-label]="langue.t('Vue en cartes')">
             <mat-icon>grid_view</mat-icon>
           </mat-button-toggle>
-          <mat-button-toggle value="ligne" aria-label="Vue en liste">
+          <mat-button-toggle value="ligne" [attr.aria-label]="langue.t('Vue en liste')">
             <mat-icon>view_list</mat-icon>
           </mat-button-toggle>
         </mat-button-toggle-group>
       </div>
 
       @if (chipsActifs().length) {
-        <mat-chip-set class="chips" aria-label="Filtres actifs">
+        <mat-chip-set class="chips" [attr.aria-label]="langue.t('Filtres actifs')">
           @for (c of chipsActifs(); track c.cle) {
             <mat-chip (removed)="retirer(c.cle)">
               {{ c.libelle }}
@@ -109,20 +109,20 @@
         <app-empty-state
           variante="erreur"
           icone="cloud_off"
-          titre="Le catalogue est momentanément indisponible"
-          message="Vérifiez votre connexion puis réessayez."
+          [titre]="langue.t('Le catalogue est momentanément indisponible')"
+          [message]="langue.t('Vérifiez votre connexion puis réessayez.')"
         >
-          <button mat-flat-button type="button" (click)="resultats.reload()">Réessayer</button>
+          <button mat-flat-button type="button" (click)="resultats.reload()">{{ langue.t('Réessayer') }}</button>
         </app-empty-state>
       } @else if (resultats.hasValue()) {
         @let page = resultats.value();
         @if (page.items.length === 0) {
           <app-empty-state
-            titre="Aucun livre ne correspond"
-            message="Essayez d’autres mots-clés ou retirez des filtres."
+            [titre]="langue.t('Aucun livre ne correspond')"
+            [message]="langue.t('Essayez d’autres mots-clés ou retirez des filtres.')"
           >
             <button mat-stroked-button type="button" (click)="reinitialiser()">
-              Réinitialiser la recherche
+              {{ langue.t('Réinitialiser la recherche') }}
             </button>
           </app-empty-state>
         } @else {
@@ -137,7 +137,7 @@
             [pageSize]="page.size"
             [pageSizeOptions]="taillesPage"
             (page)="changerPage($event)"
-            aria-label="Pagination du catalogue"
+            [attr.aria-label]="langue.t('Pagination du catalogue')"
           />
         }
       } @else {

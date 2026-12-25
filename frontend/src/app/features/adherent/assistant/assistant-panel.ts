@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -66,6 +67,7 @@ const SUGGESTIONS_VISITEUR = [
   host: { '(keydown.escape)': 'fermer()' },
 })
 export class AssistantPanel {
+  protected readonly langue = inject(LangueService);
   protected readonly assistant = inject(AssistantService);
   private readonly auth = inject(AuthService);
   protected readonly visiteur = computed(() => !this.auth.estConnecte());

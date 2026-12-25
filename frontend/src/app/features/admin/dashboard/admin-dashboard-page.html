@@ -1,13 +1,13 @@
 <header class="bib-page-header entete">
   <div>
-    <p class="bib-eyebrow">Administration</p>
-    <h1>Tableau de bord</h1>
-    <p>Vue d’ensemble du catalogue, de la circulation et de la boutique.</p>
+    <p class="bib-eyebrow">{{ langue.t('Administration') }}</p>
+    <h1>{{ langue.t('Tableau de bord') }}</h1>
+    <p>{{ langue.t('Vue d’ensemble du catalogue, de la circulation et de la boutique.') }}</p>
   </div>
   <div class="entete__actions">
     <a mat-flat-button routerLink="/admin/prets">
       <mat-icon>swap_horiz</mat-icon>
-      Enregistrer un prêt
+      {{ langue.t('Enregistrer un prêt') }}
     </a>
     @if (demoReset) {
       <button
@@ -17,7 +17,7 @@
         (click)="reinitialiserDemo()"
       >
         <mat-icon>restart_alt</mat-icon>
-        Réinitialiser la démo
+        {{ langue.t('Réinitialiser la démo') }}
       </button>
     }
   </div>
@@ -27,26 +27,26 @@
   <app-empty-state
     variante="erreur"
     icone="cloud_off"
-    titre="Les statistiques n’ont pas pu être chargées"
+    [titre]="langue.t('Les statistiques n’ont pas pu être chargées')"
   >
-    <button mat-stroked-button type="button" (click)="stats.reload()">Réessayer</button>
+    <button mat-stroked-button type="button" (click)="stats.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else {
   @let s = stats.hasValue() ? stats.value() : null;
 
   <!-- Chiffres clés -->
-  <section class="kpis" aria-label="Chiffres clés">
+  <section class="kpis" [attr.aria-label]="langue.t('Chiffres clés')">
     <app-stat-card
-      libelle="Livres au catalogue"
+      [libelle]="langue.t('Livres au catalogue')"
       icone="menu_book"
       ton="primary"
       lien="/admin/livres"
       [valeur]="s?.nb_livres ?? '—'"
-      [detail]="s ? s.nb_exemplaires + ' exemplaires' : ''"
+      [detail]="s ? s.nb_exemplaires + ' ' + langue.t('exemplaires') : ''"
       [chargement]="!s"
     />
     <app-stat-card
-      libelle="Adhérents actifs"
+      [libelle]="langue.t('Adhérents actifs')"
       icone="group"
       ton="info"
       lien="/admin/utilisateurs"
@@ -54,7 +54,7 @@
       [chargement]="!s"
     />
     <app-stat-card
-      libelle="Emprunts en cours"
+      [libelle]="langue.t('Emprunts en cours')"
       icone="library_books"
       ton="info"
       lien="/admin/prets"
@@ -62,17 +62,17 @@
       [chargement]="!s"
     />
     <app-stat-card
-      libelle="Emprunts en retard"
+      [libelle]="langue.t('Emprunts en retard')"
       icone="warning"
       lien="/admin/prets"
       [parametres]="{ vue: 'retard' }"
       [ton]="(s?.emprunts_en_retard ?? 0) > 0 ? 'danger' : 'success'"
       [valeur]="s?.emprunts_en_retard ?? '—'"
-      [detail]="(s?.emprunts_en_retard ?? 0) > 0 ? 'Relances à envoyer' : 'Aucun retard'"
+      [detail]="(s?.emprunts_en_retard ?? 0) > 0 ? langue.t('Relances à envoyer') : langue.t('Aucun retard')"
       [chargement]="!s"
     />
     <app-stat-card
-      libelle="Amendes impayées"
+      [libelle]="langue.t('Amendes impayées')"
       icone="payments"
       lien="/admin/amendes"
       [ton]="(s?.amendes_impayees?.montant ?? 0) > 0 ? 'warning' : 'success'"
@@ -81,7 +81,7 @@
       [chargement]="!s"
     />
     <app-stat-card
-      libelle="Ventes du mois"
+      [libelle]="langue.t('Ventes du mois')"
       icone="point_of_sale"
       ton="success"
       lien="/admin/commandes"
@@ -96,13 +96,13 @@
     <div class="graphiques" [class.is-reloading]="stats.isLoading() && s">
       <app-chart-card
         class="graphiques__large"
-        titre="Emprunts par mois"
-        sousTitre="Nombre de prêts enregistrés sur les 12 derniers mois · cliquez sur un mois pour le détail"
+        [titre]="langue.t('Emprunts par mois')"
+        [sousTitre]="langue.t('Nombre de prêts enregistrés sur les 12 derniers mois · cliquez sur un mois pour le détail')"
       >
         <div graphique>
           @if (s) {
             <app-column-chart
-              libelle="Emprunts par mois"
+              [libelle]="langue.t('Emprunts par mois')"
               unite="emprunts"
               [points]="empruntsParMois()"
               (choisi)="ouvrirMois($event)"
@@ -114,8 +114,8 @@
         <table tableau>
           <thead>
             <tr>
-              <th scope="col">Mois</th>
-              <th scope="col" class="num">Emprunts</th>
+              <th scope="col">{{ langue.t('Mois') }}</th>
+              <th scope="col" class="num">{{ langue.t('Emprunts') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -130,19 +130,17 @@
       </app-chart-card>
 
       <app-chart-card
-        titre="État du fonds"
+        [titre]="langue.t('État du fonds')"
         [sousTitre]="
           s
-            ? 'Répartition des ' +
-              s.nb_exemplaires +
-              ' exemplaires · cliquez sur une part pour le détail'
+            ? langue.f('Répartition des {nb} exemplaires · cliquez sur une part pour le détail', { nb: s.nb_exemplaires })
             : ''
         "
       >
         <div graphique>
           @if (s) {
             <app-segmented-bar
-              unite="exemplaires"
+              [unite]="langue.t('exemplaires')"
               [segments]="segmentsExemplaires()"
               (choisi)="ouvrirEtat($event)"
             />
@@ -153,8 +151,8 @@
         <table tableau>
           <thead>
             <tr>
-              <th scope="col">Statut</th>
-              <th scope="col" class="num">Exemplaires</th>
+              <th scope="col">{{ langue.t('Statut') }}</th>
+              <th scope="col" class="num">{{ langue.t('Exemplaires') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -168,11 +166,11 @@
         </table>
       </app-chart-card>
 
-      <app-chart-card titre="Livres les plus empruntés" sousTitre="Top 5, tous temps confondus">
+      <app-chart-card [titre]="langue.t('Livres les plus empruntés')" [sousTitre]="langue.t('Top 5, tous temps confondus')">
         <div graphique>
           @if (s) {
             <app-ranked-bars
-              libelle="Livres les plus empruntés"
+              [libelle]="langue.t('Livres les plus empruntés')"
               unite="emprunts"
               [barres]="topLivres()"
             />
@@ -183,8 +181,8 @@
         <table tableau>
           <thead>
             <tr>
-              <th scope="col">Livre</th>
-              <th scope="col" class="num">Emprunts</th>
+              <th scope="col">{{ langue.t('Livre') }}</th>
+              <th scope="col" class="num">{{ langue.t('Emprunts') }}</th>
             </tr>
           </thead>
           <tbody>

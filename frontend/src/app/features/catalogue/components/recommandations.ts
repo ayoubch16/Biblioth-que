@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { LivreService } from '../../../core/services/livre.service';
@@ -11,10 +12,10 @@ import { BookShelf } from '../../../shared/components/book-shelf/book-shelf';
     @if (!recos.error() && (recos.isLoading() || (recos.value()?.length ?? 0) > 0)) {
       <section aria-labelledby="titre-recos">
         <div class="bib-section-head">
-          <h2 id="titre-recos">Vous aimerez aussi</h2>
+          <h2 id="titre-recos">{{ langue.t('Vous aimerez aussi') }}</h2>
         </div>
         <app-book-shelf
-          libelle="Recommandations"
+          [libelle]="langue.t('Recommandations')"
           [livres]="recos.value() ?? []"
           [chargement]="recos.isLoading()"
         />
@@ -24,6 +25,7 @@ import { BookShelf } from '../../../shared/components/book-shelf/book-shelf';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Recommandations {
+  protected readonly langue = inject(LangueService);
   private readonly livres = inject(LivreService);
   readonly livreId = input.required<number>();
 

@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
@@ -19,6 +20,7 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
       </button>
 
       <mat-menu #menu="matMenu" xPosition="before">
+        <div class="user-menu__contenu">
         <div class="entete">
           <strong>{{ u.prenom }} {{ u.nom }}</strong>
           <span class="entete__email">{{ u.email }}</span>
@@ -31,24 +33,35 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
         </a>
         <a mat-menu-item [routerLink]="auth.profil()">
           <mat-icon>person</mat-icon>
-          <span>Mon profil</span>
+          <span>{{ langue.t('Mon profil') }}</span>
         </a>
         <a mat-menu-item routerLink="/catalogue">
           <mat-icon>menu_book</mat-icon>
-          <span>Catalogue</span>
+          <span>{{ langue.t('Catalogue') }}</span>
         </a>
         <mat-divider />
         <button mat-menu-item type="button" (click)="auth.logout()">
           <mat-icon>logout</mat-icon>
-          <span>Se déconnecter</span>
+          <span>{{ langue.t('Se déconnecter') }}</span>
         </button>
+        </div>
       </mat-menu>
     }
   `,
   styles: `
+    /* Même hauteur et même axe que le sélecteur de langue et le bouton de thème (40 px). */
+    :host {
+      display: flex;
+      align-items: center;
+    }
     .trigger {
-      display: inline-flex;
-      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      box-sizing: border-box;
       border: 0;
       border-radius: 50%;
       background: none;
@@ -57,6 +70,15 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
     }
     .trigger:hover {
       box-shadow: 0 0 0 3px var(--bib-color-primary-soft);
+    }
+    /* Contenu du menu aligné à gauche, même en arabe (le panneau reste sous l’avatar). */
+    .user-menu__contenu {
+      direction: ltr;
+      text-align: left;
+    }
+    .user-menu__contenu [mat-menu-item] {
+      text-align: left;
+      justify-content: flex-start;
     }
     .entete {
       display: grid;
@@ -82,6 +104,7 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserMenu {
+  protected readonly langue = inject(LangueService);
   protected readonly auth = inject(AuthService);
   protected readonly libelleEspace = computed(() =>
     this.auth.estAdmin() ? 'Administration' : 'Mon espace',

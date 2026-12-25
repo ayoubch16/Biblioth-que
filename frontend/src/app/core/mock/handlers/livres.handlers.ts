@@ -60,7 +60,9 @@ function lireLivre(
   return {
     isbn,
     titre: requiredString(b, 'titre', 'titre'),
+    titre_ar: optionalString(b, 'titre_ar', 'titre arabe'),
     description: optionalString(b, 'description', 'description'),
+    description_ar: optionalString(b, 'description_ar', 'description arabe'),
     annee_publication: optionalNumber(b, 'annee_publication', 'année de publication', {
       entier: true,
       min: 0,

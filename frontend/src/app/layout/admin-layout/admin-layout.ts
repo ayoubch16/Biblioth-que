@@ -1,3 +1,4 @@
+import { LangueService } from '../../core/i18n/langue.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -9,6 +10,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { BrandLogo } from '../../shared/components/brand-logo/brand-logo';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
+import { LangueSelecteur } from '../../shared/components/langue-selecteur/langue-selecteur';
 import { UserMenu } from '../components/user-menu/user-menu';
 import { ADMIN_NAV } from '../navigation';
 
@@ -31,6 +33,7 @@ import { ADMIN_NAV } from '../navigation';
     MatTooltip,
     BrandLogo,
     ThemeToggle,
+    LangueSelecteur,
     UserMenu,
   ],
   templateUrl: './admin-layout.html',
@@ -38,6 +41,7 @@ import { ADMIN_NAV } from '../navigation';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminLayout {
+  protected readonly langue = inject(LangueService);
   protected readonly nav = ADMIN_NAV;
 
   /** true sous 960 px de large. */

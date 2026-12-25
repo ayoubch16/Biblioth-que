@@ -1,3 +1,4 @@
+import { traduire } from '../i18n/langue.service';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { TimeoutError, firstValueFrom, retry, throwError, timeout, timer } from 'rxjs';
@@ -167,7 +168,7 @@ export function messageErreurIa(err: unknown): string {
   if (!(err instanceof HttpErrorResponse)) return 'Erreur inattendue de l’IA.';
   const detail = JSON.stringify(err.error ?? '');
   if (err.status === 0 || err.status === 502 || err.status === 504) {
-    return 'Le service d’IA est injoignable. Vérifiez la connexion Internet.';
+    return traduire('Le service d’IA est injoignable. Vérifiez la connexion Internet.');
   }
   if (err.status === 401 && /Connexion requise/.test(detail)) {
     return 'Session expirée : reconnectez-vous pour utiliser l’IA.';

@@ -1,3 +1,4 @@
+import { LangueService, traduire } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -86,6 +87,7 @@ function lireVue(): Vue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CataloguePage {
+  protected readonly langue = inject(LangueService);
   private readonly router = inject(Router);
   private readonly livreService = inject(LivreService);
   private readonly auth = inject(AuthService);
@@ -152,7 +154,7 @@ export class CataloguePage {
     if (cat) chips.push({ cle: 'categorie', libelle: cat.nom });
     const aut = this.auteurs().find((a) => a.id_auteur === f.auteur);
     if (aut) chips.push({ cle: 'auteur', libelle: `${aut.prenom} ${aut.nom}` });
-    if (f.disponible) chips.push({ cle: 'disponible', libelle: 'Disponible' });
+    if (f.disponible) chips.push({ cle: 'disponible', libelle: traduire('Disponible') });
     if (f.en_vente) chips.push({ cle: 'en_vente', libelle: 'En vente' });
     return chips;
   });

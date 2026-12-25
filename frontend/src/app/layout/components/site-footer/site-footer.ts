@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { APP_NAME } from '../../../core/config/app.constants';
 
@@ -10,9 +11,9 @@ import { APP_NAME } from '../../../core/config/app.constants';
     <footer class="footer">
       <div class="bib-container footer__inner">
         <p class="footer__brand">{{ appName }}</p>
-        <nav class="footer__links" aria-label="Liens du pied de page">
-          <a routerLink="/catalogue">Catalogue</a>
-          <a routerLink="/connexion">Connexion</a>
+        <nav class="footer__links" [attr.aria-label]="langue.t('Liens du pied de page')">
+          <a routerLink="/catalogue">{{ langue.t('Catalogue') }}</a>
+          <a routerLink="/connexion">{{ langue.t('Connexion') }}</a>
         </nav>
         <p class="footer__copy">© {{ year }} {{ appName }}</p>
       </div>
@@ -48,12 +49,14 @@ import { APP_NAME } from '../../../core/config/app.constants';
       color: inherit;
     }
     .footer__copy {
-      margin: 0 0 0 auto;
+      margin: 0;
+      margin-inline-start: auto;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteFooter {
+  protected readonly langue = inject(LangueService);
   protected readonly appName = APP_NAME;
   protected readonly year = new Date().getFullYear();
 }

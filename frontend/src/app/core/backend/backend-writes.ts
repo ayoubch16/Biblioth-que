@@ -23,9 +23,19 @@ import { MockDb, PanierRow, ReservationRow } from '../mock/mock-db.model';
 import { MockResponse, created, noContent, ok } from '../mock/mock-router';
 import { addDays, Body, diffDays, today } from '../mock/mock-utils';
 import { BackendClient, erreur } from './backend-client';
-import { cleLignePanier, cleReservation, Snapshot, versUtilisateur } from './backend-snapshot';
+import {
+  cleLignePanier,
+  cleReservation,
+  Snapshot,
+  versAuteur,
+  versCategorie,
+  versEditeur,
+  versUtilisateur,
+} from './backend-snapshot';
 import {
   AuteurBackend,
+  CategorieBackend,
+  EditeurBackend,
   CommandeBackend,
   CompteTemporaireBackend,
   EmpruntBackend,
@@ -80,8 +90,10 @@ function corpsLivre(b: Body) {
   const prix =
     b['prix_vente'] === null || b['prix_vente'] === undefined ? null : Number(b['prix_vente']);
   return {
-    titre: str(b, 'titre'),
-    description: strOuNull(b, 'description'),
+    titre_fr: str(b, 'titre'),
+    titre_ar: strOuNull(b, 'titre_ar'),
+    description_fr: strOuNull(b, 'description'),
+    description_ar: strOuNull(b, 'description_ar'),
     annee_publication: (b['annee_publication'] as number | null) ?? null,
     prix_vente: prix,
     stock_vente: prix === null ? 0 : Number(b['stock_vente'] ?? 0),
@@ -119,17 +131,22 @@ const livres: Record<string, Ecriture> = {
 };
 
 /** Auteurs, éditeurs, catégories : mêmes chemins, PUT du contrat → PATCH du backend. */
-function referentiel(
+/** Nom de champ côté backend : les champs bilingues deviennent leur version _fr. */
+const versCleBackend = (champ: string) =>
+  ['nom', 'prenom', 'titre', 'description'].includes(champ) ? `${champ}_fr` : champ;
+
+function referentiel<B>(
   paths: { liste: string; detail: string },
   champs: string[],
-  versContrat: (r: Record<string, unknown>) => unknown = (r) => r,
+  versContrat: (r: B) => unknown,
 ): Record<string, Ecriture> {
-  const corps = (b: Body) => Object.fromEntries(champs.map((c) => [c, strOuNull(b, c)]));
+  const corps = (b: Body) =>
+    Object.fromEntries(champs.map((c) => [versCleBackend(c), strOuNull(b, c)]));
   return {
     [`POST ${paths.liste}`]: async (ctx) =>
-      created(versContrat(await ctx.client.post(paths.liste, corps(ctx.body)))),
+      created(versContrat(await ctx.client.post<B>(paths.liste, corps(ctx.body)))),
     [`PUT ${paths.detail}`]: async (ctx) =>
-      ok(versContrat(await ctx.client.patch(`${paths.liste}/${id(ctx)}`, corps(ctx.body)))),
+      ok(versContrat(await ctx.client.patch<B>(`${paths.liste}/${id(ctx)}`, corps(ctx.body)))),
     [`DELETE ${paths.detail}`]: async (ctx) => {
       await ctx.client.delete(`${paths.liste}/${id(ctx)}`);
       return noContent();
@@ -138,12 +155,13 @@ function referentiel(
 }
 
 const referentiels: Record<string, Ecriture> = {
-  ...referentiel(API_PATHS.auteurs, ['nom', 'prenom', 'nationalite'], (a) => ({
-    ...(a as unknown as AuteurBackend),
-    prenom: (a as unknown as AuteurBackend).prenom ?? '',
-  })),
-  ...referentiel(API_PATHS.editeurs, ['nom', 'pays']),
-  ...referentiel(API_PATHS.categories, ['nom']),
+  ...referentiel<AuteurBackend>(
+    API_PATHS.auteurs,
+    ['nom', 'nom_ar', 'prenom', 'prenom_ar', 'nationalite'],
+    versAuteur,
+  ),
+  ...referentiel<EditeurBackend>(API_PATHS.editeurs, ['nom', 'nom_ar', 'pays'], versEditeur),
+  ...referentiel<CategorieBackend>(API_PATHS.categories, ['nom', 'nom_ar'], versCategorie),
 };
 
 // =============================================================================
@@ -536,8 +554,10 @@ const commandes: Record<string, Ecriture> = {
 //  UTILISATEURS
 // =============================================================================
 const corpsProfil = (b: Body) => ({
-  nom: str(b, 'nom'),
-  prenom: str(b, 'prenom'),
+  nom_fr: str(b, 'nom'),
+  nom_ar: strOuNull(b, 'nom_ar'),
+  prenom_fr: str(b, 'prenom'),
+  prenom_ar: strOuNull(b, 'prenom_ar'),
   telephone: strOuNull(b, 'telephone'),
 });
 

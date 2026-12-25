@@ -1,6 +1,6 @@
 <header class="bib-page-header">
-  <h1>Mon profil</h1>
-  <p>Gérez vos informations personnelles et la sécurité de votre compte.</p>
+  <h1>{{ langue.t('Mon profil') }}</h1>
+  <p>{{ langue.t('Gérez vos informations personnelles et la sécurité de votre compte.') }}</p>
 </header>
 
 @if (doitChangerMotDePasse()) {
@@ -15,7 +15,7 @@
 <form class="profil" [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
   <!-- Carte d'identité -->
   <section class="bib-panel identite" aria-labelledby="titre-photo">
-    <h2 id="titre-photo" class="visually-hidden">Photo de profil</h2>
+    <h2 id="titre-photo" class="visually-hidden">{{ langue.t('Photo de profil') }}</h2>
     <app-avatar [personne]="apercu()" [taille]="112" />
     <p class="identite__nom">{{ utilisateur()?.prenom }} {{ utilisateur()?.nom }}</p>
     <p class="identite__email">{{ utilisateur()?.email }}</p>
@@ -30,7 +30,7 @@
         accept="image/*"
         class="visually-hidden"
         tabindex="-1"
-        aria-label="Photo de profil"
+        [attr.aria-label]="langue.t('Photo de profil')"
         (change)="choisirPhoto($event)"
       />
       <button mat-stroked-button type="button" (click)="fichier.click()">
@@ -38,37 +38,37 @@
         {{ photo() ? 'Changer la photo' : 'Ajouter une photo' }}
       </button>
       @if (photo()) {
-        <button mat-button type="button" (click)="retirerPhoto()">Retirer</button>
+        <button mat-button type="button" (click)="retirerPhoto()">{{ langue.t('Retirer') }}</button>
       }
     </div>
     @if (erreurPhoto(); as e) {
       <p class="identite__erreur" role="alert">{{ e }}</p>
     }
-    <p class="identite__aide">JPG ou PNG, 5 Mo maximum. L’image est recadrée en carré.</p>
+    <p class="identite__aide">{{ langue.t('JPG ou PNG, 5 Mo maximum. L’image est recadrée en carré.') }}</p>
   </section>
 
   <div class="colonne">
     <!-- Informations -->
     <section class="bib-panel" aria-labelledby="titre-infos">
-      <h2 id="titre-infos" class="titre-section">Informations personnelles</h2>
+      <h2 id="titre-infos" class="titre-section">{{ langue.t('Informations personnelles') }}</h2>
       <div class="grille">
         <mat-form-field appearance="outline">
-          <mat-label>Prénom</mat-label>
+          <mat-label>{{ langue.t('Prénom') }}</mat-label>
           <input matInput formControlName="prenom" autocomplete="given-name" />
           <mat-error>{{ messageErreurChamp(form.controls.prenom) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Nom</mat-label>
+          <mat-label>{{ langue.t('Nom') }}</mat-label>
           <input matInput formControlName="nom" autocomplete="family-name" />
           <mat-error>{{ messageErreurChamp(form.controls.nom) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Adresse e-mail</mat-label>
+          <mat-label>{{ langue.t('Adresse e-mail') }}</mat-label>
           <input matInput [value]="utilisateur()?.email ?? ''" disabled />
-          <mat-hint>Contactez la bibliothèque pour la modifier</mat-hint>
+          <mat-hint>{{ langue.t('Contactez la bibliothèque pour la modifier') }}</mat-hint>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Téléphone</mat-label>
+          <mat-label>{{ langue.t('Téléphone') }}</mat-label>
           <input matInput type="tel" formControlName="telephone" autocomplete="tel" />
           <mat-error>{{ messageErreurChamp(form.controls.telephone) }}</mat-error>
         </mat-form-field>
@@ -77,11 +77,11 @@
 
     <!-- Mot de passe -->
     <section class="bib-panel" aria-labelledby="titre-mdp">
-      <h2 id="titre-mdp" class="titre-section">Changer de mot de passe</h2>
-      <p class="bib-muted aide">Laissez vide pour conserver votre mot de passe actuel.</p>
+      <h2 id="titre-mdp" class="titre-section">{{ langue.t('Changer de mot de passe') }}</h2>
+      <p class="bib-muted aide">{{ langue.t('Laissez vide pour conserver votre mot de passe actuel.') }}</p>
       <div class="grille">
         <mat-form-field appearance="outline" class="grille__pleine">
-          <mat-label>Mot de passe actuel</mat-label>
+          <mat-label>{{ langue.t('Mot de passe actuel') }}</mat-label>
           <input
             matInput
             type="password"
@@ -91,7 +91,7 @@
           <mat-error>{{ messageErreurChamp(form.controls.mot_de_passe_actuel) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Nouveau mot de passe</mat-label>
+          <mat-label>{{ langue.t('Nouveau mot de passe') }}</mat-label>
           <input
             matInput
             type="password"
@@ -102,7 +102,7 @@
           <mat-error>{{ messageErreurChamp(form.controls.mot_de_passe) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Confirmation</mat-label>
+          <mat-label>{{ langue.t('Confirmation') }}</mat-label>
           <input
             matInput
             type="password"

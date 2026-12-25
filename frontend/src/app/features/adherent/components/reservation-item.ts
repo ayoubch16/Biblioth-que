@@ -1,5 +1,6 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -60,6 +61,7 @@ const AIDE: Partial<Record<Reservation['statut'], string>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReservationItem {
+  protected readonly langue = inject(LangueService);
   readonly reservation = input.required<Reservation>();
   /** Annulation en cours pour cette ligne. */
   readonly enCours = input(false);

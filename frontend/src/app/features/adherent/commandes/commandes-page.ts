@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -27,17 +28,17 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
   ],
   template: `
     <header class="bib-page-header">
-      <h1>Mes commandes</h1>
-      <p>Suivez vos achats de livres, de la validation au retrait.</p>
+      <h1>{{ langue.t('Mes commandes') }}</h1>
+      <p>{{ langue.t('Suivez vos achats de livres, de la validation au retrait.') }}</p>
     </header>
 
     @if (commandes.error()) {
       <app-empty-state
         variante="erreur"
         icone="cloud_off"
-        titre="Vos commandes n’ont pas pu être chargées"
+        [titre]="langue.t('Vos commandes n’ont pas pu être chargées')"
       >
-        <button mat-stroked-button type="button" (click)="commandes.reload()">Réessayer</button>
+        <button mat-stroked-button type="button" (click)="commandes.reload()">{{ langue.t('Réessayer') }}</button>
       </app-empty-state>
     } @else if (commandes.isLoading()) {
       <app-list-skeleton [nombre]="3" />
@@ -72,11 +73,11 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
           <li>
             <app-empty-state
               icone="receipt_long"
-              titre="Aucune commande pour le moment"
-              message="Les livres en vente peuvent être ajoutés au panier depuis le catalogue."
+              [titre]="langue.t('Aucune commande pour le moment')"
+              [message]="langue.t('Les livres en vente peuvent être ajoutés au panier depuis le catalogue.')"
             >
               <a mat-flat-button routerLink="/catalogue" [queryParams]="{ en_vente: 'true' }"
-                >Voir les livres en vente</a
+                >{{ langue.t('Voir les livres en vente') }}</a
               >
             </app-empty-state>
           </li>
@@ -132,6 +133,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandesPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(CommandeService);
   protected readonly commandes = rxResource({
     stream: () => this.service.mesCommandes({ size: 100 }).pipe(map((p) => p.items)),

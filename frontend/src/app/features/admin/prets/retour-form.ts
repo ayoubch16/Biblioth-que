@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -50,6 +51,7 @@ import { amendeEstimee, echeanceEmprunt, messageRetour } from '../../../shared/u
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RetourForm {
+  protected readonly langue = inject(LangueService);
   private readonly emprunts = inject(EmpruntService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

@@ -1,3 +1,4 @@
+import { traduire } from '../i18n/langue.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 /** Élément d'erreur de validation FastAPI (422 : { detail: [{ loc, msg, type }] }). */
@@ -7,14 +8,14 @@ interface ValidationItem {
 }
 
 const MESSAGES_PAR_STATUT: Record<number, string> = {
-  0: 'Impossible de joindre le serveur. Vérifiez votre connexion.',
-  400: 'La requête est invalide.',
-  401: 'Vous devez vous connecter.',
-  403: 'Vous n’avez pas les droits pour effectuer cette action.',
-  404: 'Élément introuvable.',
-  409: 'Cette action est en conflit avec l’état actuel des données.',
-  422: 'Certaines données saisies sont invalides.',
-  500: 'Erreur du serveur. Réessayez plus tard.',
+  get 0() { return traduire('Impossible de joindre le serveur. Vérifiez votre connexion.'); },
+  get 400() { return traduire('La requête est invalide.'); },
+  get 401() { return traduire('Vous devez vous connecter.'); },
+  get 403() { return traduire('Vous n’avez pas les droits pour effectuer cette action.'); },
+  get 404() { return traduire('Élément introuvable.'); },
+  get 409() { return traduire('Cette action est en conflit avec l’état actuel des données.'); },
+  get 422() { return traduire('Certaines données saisies sont invalides.'); },
+  get 500() { return traduire('Erreur du serveur. Réessayez plus tard.'); },
 };
 
 /**

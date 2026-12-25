@@ -21,3 +21,9 @@
   --mat-menu-item-label-text-color: var(--bib-color-danger);
   --mat-menu-item-icon-color: var(--bib-color-danger);
 }
+
+// Menu utilisateur : contenu aligné à gauche, y compris en arabe (le panneau reste sous l'avatar).
+.user-menu-panel {
+  direction: ltr;
+  text-align: left;
+}

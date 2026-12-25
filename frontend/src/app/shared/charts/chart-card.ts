@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { LangueService } from '../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -92,6 +93,7 @@ import { MatTooltip } from '@angular/material/tooltip';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartCard {
+  protected readonly langue = inject(LangueService);
   private static compteur = 0;
   readonly titre = input.required<string>();
   readonly sousTitre = input('');

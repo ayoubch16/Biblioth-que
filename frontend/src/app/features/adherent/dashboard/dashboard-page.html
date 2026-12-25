@@ -1,7 +1,7 @@
 <header class="bib-page-header">
   <p class="bib-eyebrow">{{ dateDuJour }}</p>
   <h1>Bonjour {{ auth.utilisateur()?.prenom }}</h1>
-  <p>Voici l’essentiel de votre activité à la bibliothèque.</p>
+  <p>{{ langue.t('Voici l’essentiel de votre activité à la bibliothèque.') }}</p>
 </header>
 
 <!-- Alertes -->
@@ -13,7 +13,7 @@
       Rapportez-{{ nbRetards() > 1 ? 'les' : 'le' }} au plus vite : chaque jour de retard est
       facturé.
     </p>
-    <a mat-button routerLink="/espace/emprunts">Voir</a>
+    <a mat-button routerLink="/espace/emprunts">{{ langue.t('Voir') }}</a>
   </div>
 }
 @if (nbPretes() > 0) {
@@ -24,16 +24,16 @@
         >{{ pluriel(nbPretes(), 'réservation') }} prête{{ nbPretes() > 1 ? 's' : '' }} à
         retirer</strong
       >
-      à l’accueil de la bibliothèque.
+      {{ langue.t('à l’accueil de la bibliothèque.') }}
     </p>
-    <a mat-button routerLink="/espace/reservations">Voir</a>
+    <a mat-button routerLink="/espace/reservations">{{ langue.t('Voir') }}</a>
   </div>
 }
 
 <!-- Indicateurs -->
-<section class="kpis" aria-label="Indicateurs">
+<section class="kpis" [attr.aria-label]="langue.t('Indicateurs')">
   <app-stat-card
-    libelle="Emprunts en cours"
+    [libelle]="langue.t('Emprunts en cours')"
     icone="library_books"
     ton="info"
     lien="/espace/emprunts"
@@ -41,7 +41,7 @@
     [chargement]="emprunts.isLoading()"
   />
   <app-stat-card
-    libelle="En retard"
+    [libelle]="langue.t('En retard')"
     icone="warning"
     lien="/espace/emprunts"
     [ton]="nbRetards() > 0 ? 'danger' : 'success'"
@@ -50,7 +50,7 @@
     [chargement]="emprunts.isLoading()"
   />
   <app-stat-card
-    libelle="Réservations actives"
+    [libelle]="langue.t('Réservations actives')"
     icone="bookmark"
     ton="warning"
     lien="/espace/reservations"
@@ -59,7 +59,7 @@
     [chargement]="reservations.isLoading()"
   />
   <app-stat-card
-    libelle="Amendes à régler"
+    [libelle]="langue.t('Amendes à régler')"
     icone="payments"
     lien="/espace/amendes"
     [ton]="montantImpaye() > 0 ? 'danger' : 'success'"
@@ -71,16 +71,16 @@
 <!-- Échéances -->
 <section class="section" aria-labelledby="titre-echeances">
   <div class="bib-section-head">
-    <h2 id="titre-echeances">À rendre prochainement</h2>
-    <a routerLink="/espace/emprunts">Tous mes emprunts →</a>
+    <h2 id="titre-echeances">{{ langue.t('À rendre prochainement') }}</h2>
+    <a routerLink="/espace/emprunts">{{ langue.t('Tous mes emprunts →') }}</a>
   </div>
   @if (emprunts.error()) {
     <app-empty-state
       variante="erreur"
       icone="cloud_off"
-      titre="Vos emprunts n’ont pas pu être chargés"
+      [titre]="langue.t('Vos emprunts n’ont pas pu être chargés')"
     >
-      <button mat-stroked-button type="button" (click)="emprunts.reload()">Réessayer</button>
+      <button mat-stroked-button type="button" (click)="emprunts.reload()">{{ langue.t('Réessayer') }}</button>
     </app-empty-state>
   } @else if (emprunts.isLoading()) {
     <app-list-skeleton [nombre]="2" />
@@ -92,10 +92,10 @@
         <li>
           <app-empty-state
             icone="local_library"
-            titre="Aucun emprunt en cours"
-            message="Parcourez le catalogue et réservez votre prochaine lecture."
+            [titre]="langue.t('Aucun emprunt en cours')"
+            [message]="langue.t('Parcourez le catalogue et réservez votre prochaine lecture.')"
           >
-            <a mat-flat-button routerLink="/catalogue">Explorer le catalogue</a>
+            <a mat-flat-button routerLink="/catalogue">{{ langue.t('Explorer le catalogue') }}</a>
           </app-empty-state>
         </li>
       }
@@ -107,12 +107,12 @@
 @defer (on viewport) {
   <section class="section" aria-labelledby="titre-recos">
     <div class="bib-section-head">
-      <h2 id="titre-recos">Sélectionnés pour vous</h2>
-      <span class="bib-muted">D’après vos lectures</span>
+      <h2 id="titre-recos">{{ langue.t('Sélectionnés pour vous') }}</h2>
+      <span class="bib-muted">{{ langue.t('D’après vos lectures') }}</span>
     </div>
     @if (!recommandations.error()) {
       <app-book-shelf
-        libelle="Recommandations personnalisées"
+        [libelle]="langue.t('Recommandations personnalisées')"
         [livres]="recommandations.value() ?? []"
         [chargement]="recommandations.isLoading()"
       />

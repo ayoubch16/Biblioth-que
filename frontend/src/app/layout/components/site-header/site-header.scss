@@ -18,7 +18,7 @@
 .header__nav {
   display: none;
   gap: var(--bib-space-1);
-  margin-left: var(--bib-space-4);
+  margin-inline-start: var(--bib-space-4);
 }
 
 // On passe par le token Material : une simple règle `color` serait écrasée.
@@ -32,10 +32,14 @@
 }
 
 .header__actions {
+  app-theme-toggle {
+    display: flex;
+  }
+
   display: flex;
   align-items: center;
   gap: var(--bib-space-2);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 @media (min-width: 768px) {

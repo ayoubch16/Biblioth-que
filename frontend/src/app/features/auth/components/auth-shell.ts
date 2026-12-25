@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
 /**
  * Mise en page commune aux pages de connexion et d'inscription :
@@ -14,8 +15,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           <path class="shell__signet" d="M44 10h28v52l-14-10-14 10z" />
         </svg>
         <blockquote class="shell__citation">
-          « Une bibliothèque, c’est le carrefour de tous les rêves de l’humanité. »
-          <cite>Julien Green</cite>
+          {{ langue.t('« Une bibliothèque, c’est le carrefour de tous les rêves de l’humanité. »') }}
+          <cite>{{ langue.t('Julien Green') }}</cite>
         </blockquote>
       </aside>
 
@@ -110,6 +111,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthShell {
+  protected readonly langue = inject(LangueService);
   readonly surtitre = input('');
   readonly titre = input.required<string>();
   readonly sousTitre = input('');

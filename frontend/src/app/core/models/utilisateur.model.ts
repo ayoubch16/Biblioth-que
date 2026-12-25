@@ -7,7 +7,9 @@ export type Role = (typeof ROLES)[number];
 export interface Utilisateur {
   id_utilisateur: number;
   nom: string;
+  nom_ar?: string | null;
   prenom: string;
+  prenom_ar?: string | null;
   email: string;
   role: Role;
   photo_profil: string | null;
@@ -32,7 +34,9 @@ export interface UtilisateurCree extends Utilisateur {
 /** POST /utilisateurs (admin). */
 export interface UtilisateurCreate {
   nom: string;
+  nom_ar?: string | null;
   prenom: string;
+  prenom_ar?: string | null;
   email: string;
   /** Ignoré par le vrai backend, qui génère un mot de passe temporaire. */
   mot_de_passe: string;
@@ -47,7 +51,9 @@ export type UtilisateurUpdate = Omit<UtilisateurCreate, 'mot_de_passe'>;
 /** PUT /utilisateurs/moi : profil de l'utilisateur connecté. */
 export interface ProfilUpdate {
   nom: string;
+  nom_ar?: string | null;
   prenom: string;
+  prenom_ar?: string | null;
   telephone: string | null;
   photo_profil: string | null;
   /** Renseigné uniquement pour changer de mot de passe. */

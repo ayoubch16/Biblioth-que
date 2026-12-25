@@ -1,3 +1,4 @@
+import { traduire } from '../i18n/langue.service';
 import {
   HttpBackend,
   HttpClient,
@@ -198,7 +199,7 @@ function versBackendError(e: unknown): BackendError {
   if (e.status === 0 || e.status === 502 || e.status === 504) {
     return erreur(
       503,
-      'Le serveur de la bibliothèque est injoignable. Vérifiez que le backend FastAPI est démarré.',
+      traduire('Le serveur de la bibliothèque est injoignable. Vérifiez que le backend FastAPI est démarré.'),
     );
   }
   const corps =

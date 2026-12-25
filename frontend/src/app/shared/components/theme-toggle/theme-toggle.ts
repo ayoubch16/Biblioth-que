@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -22,6 +23,7 @@ import { ThemeService } from '../../../core/services/theme.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeToggle {
+  protected readonly langue = inject(LangueService);
   protected readonly themeService = inject(ThemeService);
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
   protected readonly label = computed(() =>

@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,6 +30,7 @@ const ACTIVES = new Set<Reservation['statut']>(['en_attente', 'prete']);
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReservationsPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(ReservationService);
   private readonly confirm = inject(ConfirmService);
   private readonly notifications = inject(NotificationService);

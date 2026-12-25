@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import {
@@ -9,7 +10,6 @@ import {
 } from '@angular/material/dialog';
 import { StatutExemplaire } from '../../../core/models';
 import { Segment } from '../../../shared/charts/segmented-bar';
-import { PlurielPipe } from '../../../shared/pipes/pluriel.pipe';
 
 export interface EtatFondsDialogData {
   /** Les statuts, dans l'ordre de la barre. */
@@ -38,30 +38,31 @@ const SIGNIFICATION: Record<StatutExemplaire, string> = {
     MatDialogActions,
     MatDialogClose,
     MatButton,
-    PlurielPipe,
   ],
   template: `
     <h2 mat-dialog-title>{{ choisi().libelle }}</h2>
     <mat-dialog-content>
       <div class="chiffre">
-        <span class="chiffre__valeur">{{ choisi().valeur | pluriel: 'exemplaire' }}</span>
-        <span class="chiffre__unite">sur {{ total() }} dans le fonds</span>
+        <span class="chiffre__valeur"
+          >{{ choisi().valeur }} {{ langue.t(choisi().valeur > 1 ? 'exemplaires' : 'exemplaire') }}</span
+        >
+        <span class="chiffre__unite">{{ langue.f('sur {total} dans le fonds', { total: total() }) }}</span>
       </div>
 
       <p class="explication">
         {{ signification() }}
-        Cela représente {{ part() }} % du fonds.
+        {{ langue.f('Cela représente {part} % du fonds.', { part: part() }) }}
       </p>
 
       <table class="tableau">
         <caption class="visually-hidden">
-          Répartition des exemplaires par statut
+          {{ langue.t('Répartition des exemplaires par statut') }}
         </caption>
         <thead>
           <tr>
-            <th scope="col">Statut</th>
-            <th scope="col" class="num">Exemplaires</th>
-            <th scope="col" class="num">Part</th>
+            <th scope="col">{{ langue.t('Statut') }}</th>
+            <th scope="col" class="num">{{ langue.t('Exemplaires') }}</th>
+            <th scope="col" class="num">{{ langue.t('Part') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -76,7 +77,7 @@ const SIGNIFICATION: Record<StatutExemplaire, string> = {
       </table>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button type="button" [mat-dialog-close]="true">Fermer</button>
+      <button mat-button type="button" [mat-dialog-close]="true">{{ langue.t('Fermer') }}</button>
     </mat-dialog-actions>
   `,
   styles: `
@@ -122,6 +123,7 @@ const SIGNIFICATION: Record<StatutExemplaire, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EtatFondsDialog {
+  protected readonly langue = inject(LangueService);
   private readonly data = inject<EtatFondsDialogData>(MAT_DIALOG_DATA);
 
   protected readonly segments = computed(() => this.data.segments);
@@ -131,7 +133,7 @@ export class EtatFondsDialog {
   protected readonly part = computed(() => this.pourcentage(this.choisi().valeur));
   protected readonly signification = computed(() => {
     const cle = this.choisi().cle as StatutExemplaire | undefined;
-    return cle && SIGNIFICATION[cle] ? SIGNIFICATION[cle] : '';
+    return cle && SIGNIFICATION[cle] ? this.langue.t(SIGNIFICATION[cle]) : '';
   });
 
   protected pourcentage(valeur: number): number {

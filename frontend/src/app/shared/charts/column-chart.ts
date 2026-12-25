@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { LangueService } from '../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 
 export interface PointColonne {
   /** Libellé court sous la colonne (ex. « déc. »). */
@@ -91,6 +92,7 @@ export function graduations(max: number, n = 4): number[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColumnChart {
+  protected readonly langue = inject(LangueService);
   readonly points = input.required<readonly PointColonne[]>();
   /** Nom accessible du graphique. */
   readonly libelle = input('Histogramme');

@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -72,6 +73,7 @@ const TAILLE_PAGE = 15;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InventairePage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(ExemplaireService);
 
   protected readonly STATUTS = STATUTS_EXEMPLAIRE;

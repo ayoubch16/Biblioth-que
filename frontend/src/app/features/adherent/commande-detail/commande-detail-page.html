@@ -1,28 +1,28 @@
 <a mat-button routerLink="/espace/commandes" class="retour">
-  <mat-icon>arrow_back</mat-icon>
-  Mes commandes
+  <mat-icon class="bib-sens-rtl">arrow_back</mat-icon>
+  {{ langue.t('Mes commandes') }}
 </a>
 
 @if (commande.error()) {
   @if (introuvable()) {
-    <app-empty-state icone="search_off" titre="Commande introuvable">
-      <a mat-flat-button routerLink="/espace/commandes">Retour à mes commandes</a>
+    <app-empty-state icone="search_off" [titre]="langue.t('Commande introuvable')">
+      <a mat-flat-button routerLink="/espace/commandes">{{ langue.t('Retour à mes commandes') }}</a>
     </app-empty-state>
   } @else {
     <app-empty-state
       variante="erreur"
       icone="cloud_off"
-      titre="La commande n’a pas pu être chargée"
+      [titre]="langue.t('La commande n’a pas pu être chargée')"
     >
-      <button mat-stroked-button type="button" (click)="commande.reload()">Réessayer</button>
+      <button mat-stroked-button type="button" (click)="commande.reload()">{{ langue.t('Réessayer') }}</button>
     </app-empty-state>
   }
 } @else if (commande.hasValue()) {
   @let c = commande.value();
   <header class="bib-page-header entete">
     <div>
-      <h1>Commande n° {{ c.id_commande }}</h1>
-      <p>Passée le {{ c.date_commande | date: 'EEEE d MMMM y à HH:mm' }}</p>
+      <h1>{{ langue.f('Commande n° {id}', { id: c.id_commande }) }}</h1>
+      <p>{{ langue.t('Passée le') }} {{ c.date_commande | date: 'EEEE d MMMM y à HH:mm' }}</p>
     </div>
     <app-status-badge [info]="statuts[c.statut]" />
   </header>
@@ -31,10 +31,10 @@
   @if (c.statut === 'annulee') {
     <div class="bib-alert" role="status">
       <mat-icon aria-hidden="true">cancel</mat-icon>
-      <p>Cette commande a été annulée. Les livres ont été remis en stock.</p>
+      <p>{{ langue.t('Cette commande a été annulée. Les livres ont été remis en stock.') }}</p>
     </div>
   } @else {
-    <ol class="suivi" aria-label="Suivi de la commande">
+    <ol class="suivi" [attr.aria-label]="langue.t('Suivi de la commande')">
       @for (s of suivi(); track s.etape) {
         <li
           class="suivi__etape"
@@ -54,7 +54,7 @@
 
   <!-- Lignes -->
   <section class="bib-panel" aria-labelledby="titre-articles">
-    <h2 id="titre-articles" class="titre-section">Articles</h2>
+    <h2 id="titre-articles" class="titre-section">{{ langue.t('Articles') }}</h2>
     <ul class="lignes">
       @for (l of c.lignes; track l.id_livre) {
         <li class="ligne">
@@ -76,10 +76,10 @@
       }
     </ul>
     <div class="total">
-      <span>Total</span>
+      <span>{{ langue.t('Total') }}</span>
       <strong>{{ c.montant_total | prix }}</strong>
     </div>
-    <p class="note">Les prix sont ceux en vigueur au moment de la commande.</p>
+    <p class="note">{{ langue.t('Les prix sont ceux en vigueur au moment de la commande.') }}</p>
   </section>
 } @else {
   <app-list-skeleton [nombre]="2" />

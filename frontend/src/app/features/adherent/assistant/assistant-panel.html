@@ -3,12 +3,12 @@
     <header class="panneau__entete">
       <mat-icon class="panneau__logo" aria-hidden="true">auto_awesome</mat-icon>
       <div class="panneau__titres">
-        <h2 id="assistant-titre" class="panneau__titre">Assistant</h2>
+        <h2 id="assistant-titre" class="panneau__titre">{{ langue.t('Assistant') }}</h2>
         <p class="panneau__sous-titre">
           @if (visiteur()) {
-            Catalogue et disponibilités
+            {{ langue.t('Catalogue et disponibilités') }}
           } @else {
-            Catalogue, emprunts, réservations, amendes
+            {{ langue.t('Catalogue, emprunts, réservations, amendes') }}
           }
         </p>
       </div>
@@ -18,13 +18,13 @@
           type="button"
           (click)="assistant.effacer()"
           [disabled]="assistant.enCours()"
-          matTooltip="Nouvelle conversation"
-          aria-label="Nouvelle conversation"
+          [matTooltip]="langue.t('Nouvelle conversation')"
+          [attr.aria-label]="langue.t('Nouvelle conversation')"
         >
           <mat-icon>restart_alt</mat-icon>
         </button>
       }
-      <button mat-icon-button type="button" (click)="fermer()" aria-label="Fermer l’assistant">
+      <button mat-icon-button type="button" (click)="fermer()" [attr.aria-label]="langue.t('Fermer l’assistant')">
         <mat-icon>close</mat-icon>
       </button>
     </header>
@@ -34,15 +34,15 @@
         <div class="accueil">
           <p>
             @if (visiteur()) {
-              Bonjour ! Posez-moi une question sur le catalogue de la bibliothèque.
+              {{ langue.t('Bonjour ! Posez-moi une question sur le catalogue de la bibliothèque.') }}
             } @else {
-              Bonjour ! Posez-moi une question sur la bibliothèque ou sur votre compte.
+              {{ langue.t('Bonjour ! Posez-moi une question sur la bibliothèque ou sur votre compte.') }}
             }
           </p>
           <ul class="suggestions">
             @for (s of suggestions(); track s) {
               <li>
-                <button type="button" class="suggestion" (click)="envoyer(s)">{{ s }}</button>
+                <button type="button" class="suggestion" (click)="envoyer(langue.t(s))">{{ langue.t(s) }}</button>
               </li>
             }
           </ul>
@@ -52,7 +52,7 @@
       @for (m of assistant.messages(); track $index) {
         <p class="bulle" [class.bulle--moi]="m.role === 'utilisateur'">
           <span class="visually-hidden"
-            >{{ m.role === 'utilisateur' ? 'Vous' : 'Assistant' }} :</span
+            >{{ m.role === 'utilisateur' ? langue.t('Vous') : langue.t('Assistant') }} :</span
           >
           <span class="bulle__texte">
             @for (seg of segments(texteAffiche($index, m.texte)); track $index) {
@@ -69,10 +69,10 @@
       }
 
       @if (!assistant.vide() && !assistant.enCours() && ecritureTerminee()) {
-        <ul class="suggestions suggestions--suite" aria-label="Autres questions">
+        <ul class="suggestions suggestions--suite" [attr.aria-label]="langue.t('Autres questions')">
           @for (s of suggestions(); track s) {
             <li>
-              <button type="button" class="suggestion" (click)="envoyer(s)">{{ s }}</button>
+              <button type="button" class="suggestion" (click)="envoyer(langue.t(s))">{{ langue.t(s) }}</button>
             </li>
           }
         </ul>
@@ -81,14 +81,14 @@
       @if (assistant.enCours()) {
         <p class="ecrit" role="status">
           <mat-spinner diameter="16" aria-hidden="true" />
-          L’assistant réfléchit…
+          {{ langue.t('L’assistant réfléchit…') }}
         </p>
       }
 
       @if (assistant.erreur(); as erreur) {
         <div class="erreur" role="alert">
           <p>{{ erreur }}</p>
-          <button mat-button type="button" (click)="assistant.reessayer()">Réessayer</button>
+          <button mat-button type="button" (click)="assistant.reessayer()">{{ langue.t('Réessayer') }}</button>
         </div>
       }
     </div>
@@ -103,28 +103,28 @@
         (ngModelChange)="question.set($event)"
         (keydown.enter)="toucheEntree($event)"
         [maxlength]="questionMax"
-        placeholder="Votre question…"
-        aria-label="Votre question"
+        [placeholder]="langue.t('Votre question…')"
+        [attr.aria-label]="langue.t('Votre question')"
       ></textarea>
       <button
         mat-icon-button
         type="submit"
         class="saisie__envoyer"
         [disabled]="!question().trim() || assistant.enCours()"
-        aria-label="Envoyer"
+        [attr.aria-label]="langue.t('Envoyer')"
       >
         <mat-icon>send</mat-icon>
       </button>
     </form>
     @if (visiteur()) {
       <p class="invitation">
-        Pour réserver ou voir votre dossier :
-        <a routerLink="/connexion">se connecter</a> ou
-        <a routerLink="/inscription">créer un compte</a>.
+        {{ langue.t('Pour réserver ou voir votre dossier :') }}
+        <a routerLink="/connexion">{{ langue.t('se connecter') }}</a> ou
+        <a routerLink="/inscription">{{ langue.t('créer un compte') }}</a>.
       </p>
     }
     <p class="mention">
-      Réponses générées par IA (Gemini) : vérifiez les informations importantes.
+      {{ langue.t('Réponses générées par IA (Gemini) : vérifiez les informations importantes.') }}
     </p>
   </section>
 }
@@ -135,8 +135,8 @@
   class="lanceur"
   (click)="basculer()"
   [attr.aria-expanded]="ouvert()"
-  [attr.aria-label]="ouvert() ? 'Fermer l’assistant' : 'Ouvrir l’assistant'"
-  [matTooltip]="ouvert() ? '' : 'Assistant'"
+  [attr.aria-label]="ouvert() ? langue.t('Fermer l’assistant') : langue.t('Ouvrir l’assistant')"
+  [matTooltip]="ouvert() ? '' : langue.t('Assistant')"
   matTooltipPosition="left"
 >
   <mat-icon>{{ ouvert() ? 'close' : 'smart_toy' }}</mat-icon>

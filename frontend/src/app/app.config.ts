@@ -26,6 +26,8 @@ import { backendAdapterInterceptor } from './core/backend/backend-adapter.interc
 import { mockBackendInterceptor, reinitialisationDemo } from './core/mock/mock-backend.interceptor';
 import { AuthService } from './core/services/auth.service';
 import { DEVISE } from './core/config/app.constants';
+import { Directionality } from '@angular/cdk/bidi';
+import { DirectionLangue } from './core/i18n/direction-langue';
 import { PageTitleStrategy } from './core/services/page-title.strategy';
 
 registerLocaleData(localeFr);
@@ -40,6 +42,8 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
     { provide: TitleStrategy, useClass: PageTitleStrategy },
+    // Sens de lecture des composants Material : suit la langue (RTL pour l’arabe).
+    { provide: Directionality, useClass: DirectionLangue },
     // Ordre : token, puis gestion des erreurs, puis en dernier ce qui joue le rôle du serveur :
     // le faux backend (mock) ou l'adaptateur vers le vrai backend FastAPI.
     provideHttpClient(

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Skeleton } from './skeleton';
 
 /** Liste de lignes de chargement (pages en liste : emprunts, commandes…). */
@@ -40,6 +41,7 @@ import { Skeleton } from './skeleton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListSkeleton {
+  protected readonly langue = inject(LangueService);
   readonly nombre = input(3);
   protected readonly lignes = computed(() => Array.from({ length: this.nombre() }, (_, i) => i));
 }

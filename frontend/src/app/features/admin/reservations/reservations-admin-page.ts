@@ -1,3 +1,4 @@
+import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -66,6 +67,7 @@ const cle = (r: Pick<Reservation, 'id_utilisateur' | 'id_livre'>) =>
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReservationsAdminPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(ReservationService);
   private readonly confirm = inject(ConfirmService);
   private readonly notifications = inject(NotificationService);
@@ -145,12 +147,12 @@ export class ReservationsAdminPage {
     this.executer(
       r,
       this.confirm.confirmer({
-        titre: 'Remettre le livre ?',
-        message: `Un prêt de « ${r.livre.titre} » sera enregistré pour ${r.utilisateur.prenom} ${r.utilisateur.nom}, à rendre dans ${DUREE_EMPRUNT_JOURS} jours.`,
-        confirmer: 'Enregistrer le prêt',
+        titre: traduire('Remettre le livre ?'),
+        message: traduireAvec('Un prêt de « {titre} » sera enregistré pour {prenom} {nom}, à rendre dans {jours} jours.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom, jours: DUREE_EMPRUNT_JOURS }),
+        confirmer: traduire('Enregistrer le prêt'),
       }),
       'honoree',
-      `Prêt enregistré : « ${r.livre.titre} » remis à ${r.utilisateur.prenom} ${r.utilisateur.nom}.`,
+      traduireAvec('Prêt enregistré : « {titre} » remis à {prenom} {nom}.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
     );
   }
 
@@ -158,13 +160,13 @@ export class ReservationsAdminPage {
     this.executer(
       r,
       this.confirm.confirmer({
-        titre: 'Annuler cette réservation ?',
+        titre: traduire('Annuler cette réservation ?'),
         message:
           r.statut === 'prete'
-            ? `L’exemplaire mis de côté pour ${r.utilisateur.prenom} ${r.utilisateur.nom} sera remis en rayon.`
-            : `La réservation de « ${r.livre.titre} » par ${r.utilisateur.prenom} ${r.utilisateur.nom} sera annulée.`,
-        confirmer: 'Annuler la réservation',
-        annuler: 'Retour',
+            ? traduireAvec('L’exemplaire mis de côté pour {prenom} {nom} sera remis en rayon.', { prenom: r.utilisateur.prenom, nom: r.utilisateur.nom })
+            : traduireAvec('La réservation de « {titre} » par {prenom} {nom} sera annulée.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
+        confirmer: traduire('Annuler la réservation'),
+        annuler: traduire('Retour'),
         danger: true,
       }),
       'annulee',

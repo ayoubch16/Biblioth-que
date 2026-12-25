@@ -1,3 +1,4 @@
+import { traduire } from '../../../core/i18n/langue.service';
 import { Type } from '@angular/core';
 import {
   Auteur,
@@ -54,54 +55,71 @@ const texte = (v: ValeursReferentiel, cle: string) => (v[cle] ?? '').trim();
 const texteOuNull = (v: ValeursReferentiel, cle: string) => texte(v, cle) || null;
 
 export const AUTEURS = defineReferentiel<Auteur, AuteurCreate>({
-  titre: 'Auteurs',
-  description: 'Les auteurs sont associés aux livres (au moins un par livre).',
-  unNom: 'un auteur',
-  leNom: 'l’auteur',
+  get titre() { return traduire('Auteurs'); },
+  get description() { return traduire('Les auteurs sont associés aux livres (au moins un par livre).'); },
+  get unNom() { return traduire('un auteur'); },
+  get leNom() { return traduire('l’auteur'); },
   icone: 'history_edu',
   service: AuteurService,
   champs: [
-    { cle: 'prenom', libelle: 'Prénom', requis: true },
-    { cle: 'nom', libelle: 'Nom', requis: true },
-    { cle: 'nationalite', libelle: 'Nationalité' },
+    { cle: 'prenom', get libelle() { return traduire('Prénom'); }, requis: true },
+    { cle: 'prenom_ar', get libelle() { return traduire('Prénom (arabe)'); } },
+    { cle: 'nom', get libelle() { return traduire('Nom'); }, requis: true },
+    { cle: 'nom_ar', get libelle() { return traduire('Nom (arabe)'); } },
+    { cle: 'nationalite', get libelle() { return traduire('Nationalité'); } },
   ],
   id: (a) => a.id_auteur,
   libelle: (a) => `${a.prenom} ${a.nom}`,
-  valeur: (a, cle) => (cle === 'prenom' ? a.prenom : cle === 'nom' ? a.nom : a.nationalite),
+  valeur: (a, cle) =>
+    cle === 'prenom' ? a.prenom
+    : cle === 'nom' ? a.nom
+    : cle === 'nom_ar' ? (a.nom_ar ?? null)
+    : cle === 'prenom_ar' ? (a.prenom_ar ?? null)
+    : a.nationalite,
   versCreate: (v) => ({
     prenom: texte(v, 'prenom'),
+    prenom_ar: texteOuNull(v, 'prenom_ar'),
     nom: texte(v, 'nom'),
+    nom_ar: texteOuNull(v, 'nom_ar'),
     nationalite: texteOuNull(v, 'nationalite'),
   }),
 });
 
 export const EDITEURS = defineReferentiel<Editeur, EditeurCreate>({
-  titre: 'Éditeurs',
-  description: 'Maisons d’édition (facultatif pour un livre).',
-  unNom: 'un éditeur',
-  leNom: 'l’éditeur',
+  get titre() { return traduire('Éditeurs'); },
+  get description() { return traduire('Maisons d’édition (facultatif pour un livre).'); },
+  get unNom() { return traduire('un éditeur'); },
+  get leNom() { return traduire('l’éditeur'); },
   icone: 'domain',
   service: EditeurService,
   champs: [
-    { cle: 'nom', libelle: 'Nom', requis: true },
-    { cle: 'pays', libelle: 'Pays' },
+    { cle: 'nom', get libelle() { return traduire('Nom'); }, requis: true },
+    { cle: 'nom_ar', get libelle() { return traduire('Nom (arabe)'); } },
+    { cle: 'pays', get libelle() { return traduire('Pays'); } },
   ],
   id: (e) => e.id_editeur,
   libelle: (e) => e.nom,
-  valeur: (e, cle) => (cle === 'nom' ? e.nom : e.pays),
-  versCreate: (v) => ({ nom: texte(v, 'nom'), pays: texteOuNull(v, 'pays') }),
+  valeur: (e, cle) => (cle === 'nom' ? e.nom : cle === 'nom_ar' ? (e.nom_ar ?? null) : e.pays),
+  versCreate: (v) => ({
+    nom: texte(v, 'nom'),
+    nom_ar: texteOuNull(v, 'nom_ar'),
+    pays: texteOuNull(v, 'pays'),
+  }),
 });
 
 export const CATEGORIES = defineReferentiel<Categorie, CategorieCreate>({
-  titre: 'Catégories',
-  description: 'Classement thématique du catalogue (nom unique).',
-  unNom: 'une catégorie',
-  leNom: 'la catégorie',
+  get titre() { return traduire('Catégories'); },
+  get description() { return traduire('Classement thématique du catalogue (nom unique).'); },
+  get unNom() { return traduire('une catégorie'); },
+  get leNom() { return traduire('la catégorie'); },
   icone: 'category',
   service: CategorieService,
-  champs: [{ cle: 'nom', libelle: 'Nom', requis: true }],
+  champs: [
+    { cle: 'nom', get libelle() { return traduire('Nom'); }, requis: true },
+    { cle: 'nom_ar', get libelle() { return traduire('Nom (arabe)'); } },
+  ],
   id: (c) => c.id_categorie,
   libelle: (c) => c.nom,
-  valeur: (c) => c.nom,
-  versCreate: (v) => ({ nom: texte(v, 'nom') }),
+  valeur: (c, cle) => (cle === 'nom_ar' ? (c.nom_ar ?? null) : c.nom),
+  versCreate: (v) => ({ nom: texte(v, 'nom'), nom_ar: texteOuNull(v, 'nom_ar') }),
 });

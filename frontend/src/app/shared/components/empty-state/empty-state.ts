@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
 /**
@@ -91,6 +92,7 @@ import { MatIcon } from '@angular/material/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyState {
+  protected readonly langue = inject(LangueService);
   readonly titre = input.required<string>();
   readonly message = input<string>('');
   readonly icone = input('search_off');

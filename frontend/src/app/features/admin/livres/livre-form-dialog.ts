@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -92,6 +93,7 @@ const ANNEE_MAX = new Date().getFullYear() + 1;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LivreFormDialog {
+  protected readonly langue = inject(LangueService);
   private readonly livres = inject(LivreService);
   private readonly descriptionIa = inject(DescriptionLivreService);
   private readonly ref = inject<MatDialogRef<LivreFormDialog, Livre>>(MatDialogRef);
@@ -105,6 +107,7 @@ export class LivreFormDialog {
   private readonly l = this.data.livre;
   protected readonly form = inject(NonNullableFormBuilder).group({
     titre: [this.l?.titre ?? '', [Validators.required, Validators.maxLength(255)]],
+    titre_ar: [this.l?.titre_ar ?? '', [Validators.maxLength(255)]],
     isbn: [this.l?.isbn ?? '', [Validators.required, Validators.pattern(/^[\d\s-]{10,17}X?$/)]],
     auteurs: [this.l?.auteurs.map((a) => a.id_auteur) ?? [], Validators.required],
     id_categorie: [this.l?.id_categorie ?? (null as number | null)],
@@ -114,6 +117,7 @@ export class LivreFormDialog {
       [Validators.min(0), Validators.max(ANNEE_MAX)],
     ],
     description: [this.l?.description ?? ''],
+    description_ar: [this.l?.description_ar ?? ''],
     en_vente: [this.l ? this.l.prix_vente !== null : false],
     prix_vente: [this.l?.prix_vente ?? (null as number | null), Validators.min(0)],
     stock_vente: [this.l?.stock_vente ?? 0, [Validators.min(0)]],
@@ -212,7 +216,9 @@ export class LivreFormDialog {
       id_categorie: v.id_categorie,
       id_editeur: v.id_editeur,
       annee_publication: v.annee_publication,
+      titre_ar: v.titre_ar.trim() || null,
       description: v.description.trim() || null,
+      description_ar: v.description_ar.trim() || null,
       prix_vente: v.en_vente ? v.prix_vente : null,
       stock_vente: v.en_vente ? v.stock_vente : 0,
     };

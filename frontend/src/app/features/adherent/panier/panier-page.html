@@ -1,17 +1,17 @@
 <header class="bib-page-header">
-  <h1>Mon panier</h1>
-  <p>Les achats sont réglés au retrait ; les réservations sont gratuites.</p>
+  <h1>{{ langue.t('Mon panier') }}</h1>
+  <p>{{ langue.t('Les achats sont réglés au retrait ; les réservations sont gratuites.') }}</p>
 </header>
 
 @if (resultat(); as res) {
   <!-- Écran de confirmation après validation -->
   <section class="succes bib-panel" role="status">
     <span class="succes__icone"><mat-icon aria-hidden="true">task_alt</mat-icon></span>
-    <h2>Merci, votre panier est validé !</h2>
+    <h2>{{ langue.t('Merci, votre panier est validé !') }}</h2>
     @if (res.commande; as c) {
       <p>
-        Commande <strong>n° {{ c.id_commande }}</strong> enregistrée pour
-        <strong>{{ c.montant_total | prix }}</strong>. Vous serez prévenu de son avancement.
+        {{ langue.t('Commande') }} <strong>n° {{ c.id_commande }}</strong> {{ langue.t('enregistrée pour') }}
+        <strong>{{ c.montant_total | prix }}</strong>{{ langue.t('. Vous serez prévenu de son avancement.') }}
       </p>
     }
     @if (res.reservations.length) {
@@ -25,33 +25,33 @@
     <div class="succes__actions">
       @if (res.commande; as c) {
         <a mat-flat-button [routerLink]="['/espace/commandes', c.id_commande]"
-          >Suivre ma commande</a
+          >{{ langue.t('Suivre ma commande') }}</a
         >
       }
       @if (res.reservations.length) {
-        <a mat-stroked-button routerLink="/espace/reservations">Mes réservations</a>
+        <a mat-stroked-button routerLink="/espace/reservations">{{ langue.t('Mes réservations') }}</a>
       }
-      <a mat-button routerLink="/catalogue" (click)="nouveauPanier()">Continuer mes recherches</a>
+      <a mat-button routerLink="/catalogue" (click)="nouveauPanier()">{{ langue.t('Continuer mes recherches') }}</a>
     </div>
   </section>
 } @else if (chargement.error()) {
-  <app-empty-state variante="erreur" icone="cloud_off" titre="Votre panier n’a pas pu être chargé">
-    <button mat-stroked-button type="button" (click)="chargement.reload()">Réessayer</button>
+  <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('Votre panier n’a pas pu être chargé')">
+    <button mat-stroked-button type="button" (click)="chargement.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!panier()) {
   <app-list-skeleton [nombre]="2" />
 } @else if (lignes().length === 0) {
   <app-empty-state
     icone="shopping_bag"
-    titre="Votre panier est vide"
-    message="Ajoutez des livres depuis le catalogue pour les acheter ou les réserver."
+    [titre]="langue.t('Votre panier est vide')"
+    [message]="langue.t('Ajoutez des livres depuis le catalogue pour les acheter ou les réserver.')"
   >
-    <a mat-flat-button routerLink="/catalogue">Explorer le catalogue</a>
+    <a mat-flat-button routerLink="/catalogue">{{ langue.t('Explorer le catalogue') }}</a>
   </app-empty-state>
 } @else {
   <div class="panier">
-    <h2 class="visually-hidden">Articles du panier</h2>
-    <ul class="bib-list" aria-label="Articles du panier">
+    <h2 class="visually-hidden">{{ langue.t('Articles du panier') }}</h2>
+    <ul class="bib-list" [attr.aria-label]="langue.t('Articles du panier')">
       @for (l of lignes(); track l.id_livre) {
         <li class="ligne" [class.is-busy]="ligneEnCours() === l.id_livre">
           <app-book-cover
@@ -90,7 +90,7 @@
                 <button
                   mat-icon-button
                   type="button"
-                  aria-label="Diminuer la quantité"
+                  [attr.aria-label]="langue.t('Diminuer la quantité')"
                   [disabled]="l.quantite <= 1 || ligneEnCours() === l.id_livre"
                   (click)="changerQuantite(l, -1)"
                 >
@@ -100,7 +100,7 @@
                 <button
                   mat-icon-button
                   type="button"
-                  aria-label="Augmenter la quantité"
+                  [attr.aria-label]="langue.t('Augmenter la quantité')"
                   [matTooltip]="l.quantite >= l.livre.stock_vente ? 'Stock maximum atteint' : ''"
                   [disabled]="l.quantite >= l.livre.stock_vente || ligneEnCours() === l.id_livre"
                   (click)="changerQuantite(l, 1)"
@@ -111,14 +111,14 @@
               <span class="ligne__prix">{{ l.sous_total | prix }}</span>
               <span class="ligne__unitaire">{{ l.livre.prix_vente | prix }} l’unité</span>
             } @else {
-              <span class="ligne__gratuit">À retirer à la bibliothèque</span>
+              <span class="ligne__gratuit">{{ langue.t('À retirer à la bibliothèque') }}</span>
             }
             <button
               mat-icon-button
               type="button"
               class="ligne__retirer"
               [attr.aria-label]="'Retirer ' + l.livre.titre + ' du panier'"
-              matTooltip="Retirer"
+              [matTooltip]="langue.t('Retirer')"
               [disabled]="ligneEnCours() === l.id_livre"
               (click)="retirer(l)"
             >
@@ -130,18 +130,18 @@
     </ul>
 
     <aside class="recap bib-panel" aria-labelledby="titre-recap">
-      <h2 id="titre-recap" class="recap__titre">Récapitulatif</h2>
+      <h2 id="titre-recap" class="recap__titre">{{ langue.t('Récapitulatif') }}</h2>
       <dl>
         <div class="recap__ligne">
-          <dt>Achats</dt>
+          <dt>{{ langue.t('Achats') }}</dt>
           <dd>{{ pluriel(nbArticlesAchat(), 'article') }}</dd>
         </div>
         <div class="recap__ligne">
-          <dt>Réservations</dt>
+          <dt>{{ langue.t('Réservations') }}</dt>
           <dd>{{ nbReservations() }}</dd>
         </div>
         <div class="recap__ligne recap__total">
-          <dt>Total à régler</dt>
+          <dt>{{ langue.t('Total à régler') }}</dt>
           <dd>{{ panier()?.total ?? 0 | prix }}</dd>
         </div>
       </dl>

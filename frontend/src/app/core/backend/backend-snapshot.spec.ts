@@ -9,15 +9,17 @@ import { LivreBackend } from './backend-types';
 const livre: LivreBackend = {
   id_livre: 7,
   isbn: '9782070360024',
-  titre: 'L’Étranger',
-  description: null,
+  titre_fr: 'L’Étranger',
+  titre_ar: null,
+  description_fr: null,
+  description_ar: null,
   quantite_totale: 2,
   annee_publication: 1942,
   prix_vente: '70.00',
   stock_vente: 3,
-  editeur: { nom: 'Gallimard', pays: 'France' },
-  categorie: { nom: 'Roman' },
-  auteurs: [{ nom: 'Camus', prenom: 'Albert', nationalite: 'Française' }],
+  editeur: { nom_fr: 'Gallimard', nom_ar: null, pays: 'France' },
+  categorie: { nom_fr: 'Roman', nom_ar: null },
+  auteurs: [{ nom_fr: 'Camus', nom_ar: null, prenom_fr: 'Albert', prenom_ar: null, nationalite: 'Française' }],
   nb_exemplaires_disponibles: 1,
 };
 
@@ -72,9 +74,9 @@ describe('backend-snapshot', () => {
           doit_changer_mot_de_passe: false,
         },
         '/catalogue/livres': [livre],
-        '/categories': [{ id_categorie: 12, nom: 'Roman' }],
-        '/editeurs': [{ id_editeur: 4, nom: 'Gallimard', pays: 'France' }],
-        '/auteurs': [{ id_auteur: 9, nom: 'Camus', prenom: 'Albert', nationalite: 'Française' }],
+        '/categories': [{ id_categorie: 12, nom_fr: 'Roman', nom_ar: null }],
+        '/editeurs': [{ id_editeur: 4, nom_fr: 'Gallimard', nom_ar: null, pays: 'France' }],
+        '/auteurs': [{ id_auteur: 9, nom_fr: 'Camus', nom_ar: null, prenom_fr: 'Albert', prenom_ar: null, nationalite: 'Française' }],
         '/exemplaires': [
           {
             id_exemplaire: 1,

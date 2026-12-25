@@ -1,3 +1,5 @@
+import { traduire } from '../../../core/i18n/langue.service';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -30,11 +32,11 @@ const LIGNES_VISIBLES = 2;
 
 /** Libellé de l'action qui mène à chaque statut. */
 const ACTION_STATUT: Record<StatutCommande, { libelle: string; icone: string }> = {
-  en_attente: { libelle: 'Remettre en attente', icone: 'hourglass_top' },
-  payee: { libelle: 'Marquer comme payée', icone: 'paid' },
-  expediee: { libelle: 'Marquer comme expédiée', icone: 'local_shipping' },
-  livree: { libelle: 'Marquer comme livrée', icone: 'task_alt' },
-  annulee: { libelle: 'Annuler la commande', icone: 'cancel' },
+  en_attente: { get libelle() { return traduire('Remettre en attente'); }, icone: 'hourglass_top' },
+  payee: { get libelle() { return traduire('Marquer comme payée'); }, icone: 'paid' },
+  expediee: { get libelle() { return traduire('Marquer comme expédiée'); }, icone: 'local_shipping' },
+  livree: { get libelle() { return traduire('Marquer comme livrée'); }, icone: 'task_alt' },
+  annulee: { get libelle() { return traduire('Annuler la commande'); }, icone: 'cancel' },
 };
 
 /**
@@ -71,6 +73,7 @@ const ACTION_STATUT: Record<StatutCommande, { libelle: string; icone: string }> 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandesAdminPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(CommandeService);
   private readonly confirm = inject(ConfirmService);
   private readonly notifications = inject(NotificationService);

@@ -1,7 +1,7 @@
 <header class="bib-page-header bib-page-header--actions">
   <div>
-    <h1>Inventaire</h1>
-    <p>État du fonds physique : chaque exemplaire, son statut et son état de conservation.</p>
+    <h1>{{ langue.t('Inventaire') }}</h1>
+    <p>{{ langue.t('État du fonds physique : chaque exemplaire, son statut et son état de conservation.') }}</p>
   </div>
   <button
     mat-flat-button
@@ -18,25 +18,25 @@
 </header>
 
 @if (fonds.error()) {
-  <app-empty-state variante="erreur" icone="cloud_off" titre="L’inventaire n’a pas pu être chargé">
-    <button mat-stroked-button type="button" (click)="fonds.reload()">Réessayer</button>
+  <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('L’inventaire n’a pas pu être chargé')">
+    <button mat-stroked-button type="button" (click)="fonds.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else {
   @let m = matrice();
   <app-chart-card
     class="repartition"
-    titre="Répartition du fonds"
-    [sousTitre]="fonds.hasValue() ? m.total + ' exemplaires, par statut et par état' : ''"
+    [titre]="langue.t('Répartition du fonds')"
+    [sousTitre]="fonds.hasValue() ? langue.f('{total} exemplaires, par statut et par état', { total: m.total }) : ''"
   >
     <div graphique class="repartition__barres">
       @if (fonds.hasValue()) {
         <div>
-          <h3 class="repartition__titre">Par statut</h3>
-          <app-segmented-bar unite="exemplaires" [segments]="segmentsStatut()" />
+          <h3 class="repartition__titre">{{ langue.t('Par statut') }}</h3>
+          <app-segmented-bar [unite]="langue.t('exemplaires')" [segments]="segmentsStatut()" />
         </div>
         <div>
-          <h3 class="repartition__titre">Par état</h3>
-          <app-segmented-bar unite="exemplaires" [segments]="segmentsEtat()" />
+          <h3 class="repartition__titre">{{ langue.t('Par état') }}</h3>
+          <app-segmented-bar [unite]="langue.t('exemplaires')" [segments]="segmentsEtat()" />
         </div>
       } @else {
         <app-skeleton hauteur="60px" />
@@ -45,15 +45,15 @@
     </div>
     <table tableau>
       <caption class="visually-hidden">
-        Nombre d’exemplaires par statut (lignes) et par état (colonnes)
+        {{ langue.t('Nombre d’exemplaires par statut (lignes) et par état (colonnes)') }}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Statut \ État</th>
+          <th scope="col">{{ langue.t('Statut et état') }}</th>
           @for (e of ETATS; track e) {
             <th scope="col" class="num">{{ ETAT_EXEMPLAIRE[e].libelle }}</th>
           }
-          <th scope="col" class="num">Total</th>
+          <th scope="col" class="num">{{ langue.t('Total') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -71,7 +71,7 @@
       </tbody>
       <tfoot>
         <tr>
-          <th scope="row">Total</th>
+          <th scope="row">{{ langue.t('Total') }}</th>
           @for (v of m.totauxEtat; track $index) {
             <td class="num">
               <strong>{{ v }}</strong>
@@ -85,27 +85,27 @@
     </table>
   </app-chart-card>
 
-  <h2 class="titre-liste">Exemplaires</h2>
+  <h2 class="titre-liste">{{ langue.t('Exemplaires') }}</h2>
 
   <div class="bib-toolbar">
     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
       <mat-icon matPrefix>search</mat-icon>
-      <mat-label>Rechercher (code-barres, titre, auteur, ISBN)</mat-label>
+      <mat-label>{{ langue.t('Rechercher (code-barres, titre, auteur, ISBN)') }}</mat-label>
       <input matInput type="search" [formControl]="recherche" />
     </mat-form-field>
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>Statut</mat-label>
+      <mat-label>{{ langue.t('Statut') }}</mat-label>
       <mat-select [value]="statut()" (selectionChange)="filtrerStatut($event.value)">
-        <mat-option [value]="null">Tous</mat-option>
+        <mat-option [value]="null">{{ langue.t('Tous') }}</mat-option>
         @for (s of STATUTS; track s) {
           <mat-option [value]="s">{{ STATUT_EXEMPLAIRE[s].libelle }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>État</mat-label>
+      <mat-label>{{ langue.t('État') }}</mat-label>
       <mat-select [value]="etat()" (selectionChange)="filtrerEtat($event.value)">
-        <mat-option [value]="null">Tous</mat-option>
+        <mat-option [value]="null">{{ langue.t('Tous') }}</mat-option>
         @for (e of ETATS; track e) {
           <mat-option [value]="e">{{ ETAT_EXEMPLAIRE[e].libelle }}</mat-option>
         }
@@ -128,17 +128,17 @@
         mat-table
         class="bib-table"
         [dataSource]="items"
-        aria-label="Exemplaires de l’inventaire"
+        [attr.aria-label]="langue.t('Exemplaires de l’inventaire')"
       >
         <ng-container matColumnDef="code">
-          <th mat-header-cell *matHeaderCellDef>Code-barres</th>
+          <th mat-header-cell *matHeaderCellDef>{{ langue.t('Code-barres') }}</th>
           <td mat-cell *matCellDef="let x; table: items" class="bib-num code">
             {{ x.code_barre }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="livre">
-          <th mat-header-cell *matHeaderCellDef>Livre</th>
+          <th mat-header-cell *matHeaderCellDef>{{ langue.t('Livre') }}</th>
           <td mat-cell *matCellDef="let x; table: items" data-label="Livre">
             <div class="bib-cell">
               <span class="bib-cell__main">{{ x.livre.titre }}</span>
@@ -148,25 +148,25 @@
         </ng-container>
 
         <ng-container matColumnDef="etat">
-          <th mat-header-cell *matHeaderCellDef>État</th>
+          <th mat-header-cell *matHeaderCellDef>{{ langue.t('État') }}</th>
           <td mat-cell *matCellDef="let x; table: items" data-label="État">
             <app-status-badge [info]="ETAT_EXEMPLAIRE[x.etat]" />
           </td>
         </ng-container>
 
         <ng-container matColumnDef="statut">
-          <th mat-header-cell *matHeaderCellDef>Statut</th>
+          <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
           <td mat-cell *matCellDef="let x; table: items" data-label="Statut">
             <app-status-badge [info]="STATUT_EXEMPLAIRE[x.statut]" />
           </td>
         </ng-container>
 
         <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
           <td mat-cell *matCellDef="let x; table: items" class="bib-actions">
             <a
               mat-icon-button
-              matTooltip="Gérer les exemplaires de ce livre"
+              [matTooltip]="langue.t('Gérer les exemplaires de ce livre')"
               [routerLink]="['/admin/livres', x.id_livre, 'exemplaires']"
               [attr.aria-label]="'Gérer les exemplaires de ' + x.livre.titre"
             >
@@ -179,9 +179,9 @@
         <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
         <tr class="mat-row" *matNoDataRow>
           <td class="mat-cell" [attr.colspan]="colonnes.length">
-            <app-empty-state icone="inventory_2" titre="Aucun exemplaire ne correspond">
+            <app-empty-state icone="inventory_2" [titre]="langue.t('Aucun exemplaire ne correspond')">
               <button mat-stroked-button type="button" (click)="reinitialiser()">
-                Réinitialiser les filtres
+                {{ langue.t('Réinitialiser les filtres') }}
               </button>
             </app-empty-state>
           </td>
@@ -193,7 +193,7 @@
         [pageSize]="taillePage"
         [hidePageSize]="true"
         (page)="changerPage($event)"
-        aria-label="Pagination de l’inventaire"
+        [attr.aria-label]="langue.t('Pagination de l’inventaire')"
       />
     </div>
   }

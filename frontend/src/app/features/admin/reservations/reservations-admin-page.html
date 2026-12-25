@@ -1,8 +1,7 @@
 <header class="bib-page-header">
-  <h1>Réservations</h1>
+  <h1>{{ langue.t('Réservations') }}</h1>
   <p>
-    Mettez un exemplaire de côté quand une réservation peut être servie, puis remettez-le à
-    l’adhérent : le prêt est enregistré automatiquement.
+    {{ langue.t('Mettez un exemplaire de côté quand une réservation peut être servie, puis remettez-le à l’adhérent : le prêt est enregistré automatiquement.') }}
   </p>
 </header>
 
@@ -10,18 +9,18 @@
   <mat-button-toggle-group
     [value]="statut()"
     (change)="filtrer($event.value)"
-    aria-label="Filtrer par statut"
+    [attr.aria-label]="langue.t('Filtrer par statut')"
     hideSingleSelectionIndicator
   >
-    <mat-button-toggle value="en_attente">En attente</mat-button-toggle>
-    <mat-button-toggle value="prete">Prêtes</mat-button-toggle>
-    <mat-button-toggle value="honoree">Honorées</mat-button-toggle>
-    <mat-button-toggle value="annulee">Annulées</mat-button-toggle>
-    <mat-button-toggle value="toutes">Toutes</mat-button-toggle>
+    <mat-button-toggle value="en_attente">{{ langue.t('En attente') }}</mat-button-toggle>
+    <mat-button-toggle value="prete">{{ langue.t('Prêtes') }}</mat-button-toggle>
+    <mat-button-toggle value="honoree">{{ langue.t('Honorées') }}</mat-button-toggle>
+    <mat-button-toggle value="annulee">{{ langue.t('Annulées') }}</mat-button-toggle>
+    <mat-button-toggle value="toutes">{{ langue.t('Toutes') }}</mat-button-toggle>
   </mat-button-toggle-group>
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Rechercher (titre, adhérent)</mat-label>
+    <mat-label>{{ langue.t('Rechercher (titre, adhérent)') }}</mat-label>
     <input matInput type="search" [formControl]="recherche" />
   </mat-form-field>
 </div>
@@ -30,18 +29,18 @@
   <app-empty-state
     variante="erreur"
     icone="cloud_off"
-    titre="Les réservations n’ont pas pu être chargées"
+    [titre]="langue.t('Les réservations n’ont pas pu être chargées')"
   >
-    <button mat-stroked-button type="button" (click)="resultats.reload()">Réessayer</button>
+    <button mat-stroked-button type="button" (click)="resultats.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!resultats.hasValue()) {
   <app-list-skeleton [nombre]="5" />
 } @else {
   @let page = resultats.value();
   <div class="bib-table-wrap" [class.is-reloading]="resultats.isLoading()">
-    <table mat-table class="bib-table" [dataSource]="page.items" aria-label="Réservations">
+    <table mat-table class="bib-table" [dataSource]="page.items" [attr.aria-label]="langue.t('Réservations')">
       <ng-container matColumnDef="adherent">
-        <th mat-header-cell *matHeaderCellDef>Adhérent</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Adhérent') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items">
           <div class="personne">
             <app-avatar [personne]="r.utilisateur" [taille]="32" />
@@ -54,14 +53,14 @@
       </ng-container>
 
       <ng-container matColumnDef="livre">
-        <th mat-header-cell *matHeaderCellDef>Livre</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Livre') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items" data-label="Livre">
           <span class="bib-cell__main">{{ r.livre.titre }}</span>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="date">
-        <th mat-header-cell *matHeaderCellDef>Réservé le</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Réservé le') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items" data-label="Réservé le">
           <div class="bib-cell">
             <span class="bib-num">{{ r.date_reservation | date: 'd MMM y' }}</span>
@@ -73,14 +72,14 @@
       </ng-container>
 
       <ng-container matColumnDef="statut">
-        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items" data-label="Statut">
           <app-status-badge [info]="STATUT_RESERVATION[r.statut]" />
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
         <td mat-cell *matCellDef="let r; table: page.items" class="bib-actions">
           @let occupe = ligneEnCours() === cle(r);
           @if (peut(r, 'prete')) {
@@ -137,7 +136,7 @@
               "
               (click)="annuler(r)"
             >
-              Annuler
+              {{ langue.t('Annuler') }}
             </button>
           }
         </td>
@@ -157,7 +156,7 @@
       [pageSize]="page.size"
       [hidePageSize]="true"
       (page)="changerPage($event)"
-      aria-label="Pagination des réservations"
+      [attr.aria-label]="langue.t('Pagination des réservations')"
     />
   </div>
 }

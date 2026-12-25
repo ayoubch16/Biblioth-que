@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { couleurCategorie } from '../../utils/categorie';
 
 /**
@@ -92,6 +93,7 @@ import { couleurCategorie } from '../../utils/categorie';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookCover {
+  protected readonly langue = inject(LangueService);
   readonly titre = input.required<string>();
   readonly auteur = input('');
   readonly idCategorie = input<number | null>(null);

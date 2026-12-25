@@ -1,3 +1,4 @@
+import { LangueService } from '../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink, RouterOutlet } from '@angular/router';
@@ -25,15 +26,15 @@ import { UserMenu } from '../components/user-menu/user-menu';
     <app-site-header>
       @if (auth.estConnecte()) {
         <a mat-button [routerLink]="auth.accueil()" class="hide-xs">
-          {{ auth.estAdmin() ? 'Administration' : 'Mon espace' }}
+          {{ auth.estAdmin() ? langue.t('Administration') : langue.t('Mon espace') }}
         </a>
         @if (auth.estAdherent()) {
           <app-cart-button />
         }
         <app-user-menu />
       } @else {
-        <a mat-button routerLink="/connexion" class="hide-xs">Connexion</a>
-        <a mat-flat-button routerLink="/inscription">S’inscrire</a>
+        <a mat-button routerLink="/connexion" class="hide-xs">{{ langue.t('Connexion') }}</a>
+        <a mat-flat-button routerLink="/inscription">{{ langue.t('S’inscrire') }}</a>
       }
     </app-site-header>
     <main id="contenu" class="layout-main" tabindex="-1">
@@ -63,5 +64,6 @@ import { UserMenu } from '../components/user-menu/user-menu';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicLayout {
+  protected readonly langue = inject(LangueService);
   protected readonly auth = inject(AuthService);
 }

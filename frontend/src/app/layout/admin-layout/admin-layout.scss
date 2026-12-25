@@ -6,7 +6,7 @@
 .admin__sidenav {
   width: var(--bib-sidenav-width);
   padding: var(--bib-space-4) var(--bib-space-3);
-  border-right: 1px solid var(--bib-color-border);
+  border-inline-end: 1px solid var(--bib-color-border);
   transition: width var(--bib-duration) var(--bib-ease);
 
   &.is-rail {
@@ -83,6 +83,11 @@
 
 // --- Contenu ----------------------------------------------------------------
 .admin__toolbar {
+  // Même ligne que les autres commandes : le bouton de thème est en ligne, il le faut en bloc.
+  app-theme-toggle {
+    display: flex;
+  }
+
   position: sticky;
   top: 0;
   z-index: 10;

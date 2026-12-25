@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Livre } from '../../../core/models';
 import { BookCard } from '../book-card/book-card';
 import { BookCardSkeleton } from '../skeleton/skeleton';
@@ -57,6 +58,7 @@ import { BookCardSkeleton } from '../skeleton/skeleton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookShelf {
+  protected readonly langue = inject(LangueService);
   readonly livres = input<readonly Livre[]>([]);
   readonly chargement = input(false);
   readonly libelle = input('Livres');

@@ -1,3 +1,4 @@
+import { traduire } from '../i18n/langue.service';
 /**
  * Règles de gestion partagées entre plusieurs handlers (numéros = règles du cahier des charges).
  * Toutes ces fonctions modifient la base en mémoire ; en cas d'erreur, l'intercepteur
@@ -59,8 +60,8 @@ export function creerEmprunt(db: MockDb, data: NouvelEmprunt): EmpruntRow {
 
   const x = db.exemplaires.find((e) => e.code_barre === data.code_barre);
   if (!x) throw notFound(`Aucun exemplaire avec le code-barres « ${data.code_barre} »`);
-  if (empruntOuvert(db, x.code_barre)) throw conflict('Cet exemplaire est déjà emprunté'); // règle 3
-  if (x.statut === 'perdu') throw conflict('Cet exemplaire est déclaré perdu');
+  if (empruntOuvert(db, x.code_barre)) throw conflict(traduire('Cet exemplaire est déjà emprunté')); // règle 3
+  if (x.statut === 'perdu') throw conflict(traduire('Cet exemplaire est déclaré perdu'));
 
   const reservation = db.reservations.find(
     (r) =>
@@ -73,7 +74,7 @@ export function creerEmprunt(db: MockDb, data: NouvelEmprunt): EmpruntRow {
   const dateEmprunt = data.date_emprunt ?? today();
   const dateRetour = data.date_retour_prevue ?? addDays(dateEmprunt, DUREE_EMPRUNT_JOURS);
   if (dateRetour < dateEmprunt) {
-    throw badRequest('La date de retour prévue doit être postérieure à la date d’emprunt'); // règle 4
+    throw badRequest(traduire('La date de retour prévue doit être postérieure à la date d’emprunt')); // règle 4
   }
 
   // La réservation « prête » de cet adhérent est honorée par cet emprunt.

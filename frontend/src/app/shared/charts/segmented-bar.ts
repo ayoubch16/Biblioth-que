@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { traduire } from '../../core/i18n/langue.service';
+import { LangueService } from '../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
 export interface Segment {
   libelle: string;
@@ -28,7 +30,7 @@ const NB_COULEURS = 4;
             type="button"
             class="bloc"
             (click)="choisi.emit(i)"
-            [attr.aria-label]="s.libelle + ' : ' + s.valeur + ' ' + unite() + ', voir le détail'"
+            [attr.aria-label]="s.libelle + ' : ' + s.valeur + ' ' + unite() + traduire(', voir le détail')"
             [style.flex-grow]="s.valeur"
             [style.background]="s.couleur"
             [style.color]="s.encre"
@@ -108,6 +110,8 @@ const NB_COULEURS = 4;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SegmentedBar {
+  protected readonly traduire = traduire;
+  protected readonly langue = inject(LangueService);
   readonly segments = input.required<readonly Segment[]>();
   readonly unite = input('');
   /** Émis avec l'index du segment cliqué (dans l'ordre de `segments`). */

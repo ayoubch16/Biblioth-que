@@ -1,5 +1,6 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Emprunt } from '../../../core/models';
 import { BookCover } from '../../../shared/components/book-cover/book-cover';
@@ -38,7 +39,7 @@ import { amendeEstimee, echeanceEmprunt } from '../../../shared/utils/emprunts';
       <div class="item__statut">
         <app-status-badge [info]="echeance()" />
         @if (amende() > 0) {
-          <span class="item__amende">Amende estimée : {{ amende() | prix }}</span>
+          <span class="item__amende">{{ langue.t('Amende estimée') }} : {{ amende() | prix }}</span>
         }
       </div>
     </article>
@@ -110,6 +111,7 @@ import { amendeEstimee, echeanceEmprunt } from '../../../shared/utils/emprunts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmpruntItem {
+  protected readonly langue = inject(LangueService);
   readonly emprunt = input.required<Emprunt>();
   protected readonly echeance = computed(() => echeanceEmprunt(this.emprunt()));
   protected readonly amende = computed(() => amendeEstimee(this.emprunt()));

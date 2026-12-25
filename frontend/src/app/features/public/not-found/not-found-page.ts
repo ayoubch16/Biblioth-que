@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 
@@ -9,9 +10,9 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="nf bib-container">
       <p class="nf__code" aria-hidden="true">404</p>
-      <h1>Cette page s’est égarée dans les rayonnages</h1>
-      <p class="bib-muted">La page demandée n’existe pas ou a été déplacée.</p>
-      <a mat-flat-button routerLink="/">Retour à l’accueil</a>
+      <h1>{{ langue.t('Cette page s’est égarée dans les rayonnages') }}</h1>
+      <p class="bib-muted">{{ langue.t('La page demandée n’existe pas ou a été déplacée.') }}</p>
+      <a mat-flat-button routerLink="/">{{ langue.t('Retour à l’accueil') }}</a>
     </section>
   `,
   styles: `
@@ -32,4 +33,6 @@ import { RouterLink } from '@angular/router';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  protected readonly langue = inject(LangueService);
+}

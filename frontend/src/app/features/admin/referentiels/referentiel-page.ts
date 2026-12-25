@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -74,6 +75,7 @@ interface Ligne {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReferentielPage {
+  protected readonly langue = inject(LangueService);
   private readonly injector = inject(Injector);
   private readonly dialog = inject(MatDialog);
   private readonly confirm = inject(ConfirmService);

@@ -1,7 +1,7 @@
 <header class="bib-page-header">
-  <h1>Mes réservations</h1>
+  <h1>{{ langue.t('Mes réservations') }}</h1>
   <p>
-    Réservez un livre depuis le catalogue ; il vous sera mis de côté dès qu’un exemplaire est libre.
+    {{ langue.t('Réservez un livre depuis le catalogue ; il vous sera mis de côté dès qu’un exemplaire est libre.') }}
   </p>
 </header>
 
@@ -9,9 +9,9 @@
   <app-empty-state
     variante="erreur"
     icone="cloud_off"
-    titre="Vos réservations n’ont pas pu être chargées"
+    [titre]="langue.t('Vos réservations n’ont pas pu être chargées')"
   >
-    <button mat-stroked-button type="button" (click)="reservations.reload()">Réessayer</button>
+    <button mat-stroked-button type="button" (click)="reservations.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (reservations.isLoading() && !reservations.hasValue()) {
   <app-list-skeleton [nombre]="3" />
@@ -31,10 +31,10 @@
         <li>
           <app-empty-state
             icone="bookmark_border"
-            titre="Aucune réservation en cours"
-            message="Un livre est déjà emprunté ? Réservez-le depuis sa fiche."
+            [titre]="langue.t('Aucune réservation en cours')"
+            [message]="langue.t('Un livre est déjà emprunté ? Réservez-le depuis sa fiche.')"
           >
-            <a mat-flat-button routerLink="/catalogue">Explorer le catalogue</a>
+            <a mat-flat-button routerLink="/catalogue">{{ langue.t('Explorer le catalogue') }}</a>
           </app-empty-state>
         </li>
       }
@@ -43,7 +43,7 @@
 
   @if (passees().length) {
     <section aria-labelledby="titre-passees" class="passees">
-      <h2 id="titre-passees" class="section-titre">Historique</h2>
+      <h2 id="titre-passees" class="section-titre">{{ langue.t('Historique') }}</h2>
       <ul class="bib-list">
         @for (r of passees(); track r.id_livre) {
           <li><app-reservation-item [reservation]="r" /></li>

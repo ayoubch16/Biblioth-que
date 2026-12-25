@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LangueService } from '../../../core/i18n/langue.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { APP_NAME } from '../../../core/config/app.constants';
 
@@ -48,6 +49,7 @@ import { APP_NAME } from '../../../core/config/app.constants';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BrandLogo {
+  protected readonly langue = inject(LangueService);
   /** Masque le nom (ex. sidenav repliée). */
   readonly compact = input(false);
   /** Destination du clic. */

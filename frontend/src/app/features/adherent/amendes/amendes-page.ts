@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -19,7 +20,7 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
   imports: [DatePipe, MatButton, MatIcon, StatusBadge, EmptyState, ListSkeleton, PrixPipe],
   template: `
     <header class="bib-page-header">
-      <h1>Mes amendes</h1>
+      <h1>{{ langue.t('Mes amendes') }}</h1>
       <p>
         Chaque jour de retard est facturé {{ amendeJour | prix }}. Le règlement se fait à l’accueil.
       </p>
@@ -29,9 +30,9 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
       <app-empty-state
         variante="erreur"
         icone="cloud_off"
-        titre="Vos amendes n’ont pas pu être chargées"
+        [titre]="langue.t('Vos amendes n’ont pas pu être chargées')"
       >
-        <button mat-stroked-button type="button" (click)="amendes.reload()">Réessayer</button>
+        <button mat-stroked-button type="button" (click)="amendes.reload()">{{ langue.t('Réessayer') }}</button>
       </app-empty-state>
     } @else if (amendes.isLoading()) {
       <app-list-skeleton [nombre]="2" />
@@ -49,7 +50,7 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
       </div>
 
       @if (amendes.value().length) {
-        <h2 class="visually-hidden">Détail des amendes</h2>
+        <h2 class="visually-hidden">{{ langue.t('Détail des amendes') }}</h2>
         <ul class="bib-list liste">
           @for (a of amendes.value(); track a.id_amende) {
             <li class="amende" [class.is-payee]="a.payee">
@@ -65,9 +66,9 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
               </div>
               <span class="amende__montant">{{ a.montant | prix }}</span>
               @if (a.payee) {
-                <app-status-badge ton="success" icone="check_circle">Payée</app-status-badge>
+                <app-status-badge ton="success" icone="check_circle">{{ langue.t('Payée') }}</app-status-badge>
               } @else {
-                <app-status-badge ton="danger" icone="error">À régler</app-status-badge>
+                <app-status-badge ton="danger" icone="error">{{ langue.t('À régler') }}</app-status-badge>
               }
             </li>
           }
@@ -75,8 +76,8 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
       } @else {
         <app-empty-state
           icone="sentiment_satisfied"
-          titre="Aucune amende"
-          message="Votre historique est vierge."
+          [titre]="langue.t('Aucune amende')"
+          [message]="langue.t('Votre historique est vierge.')"
         />
       }
     }
@@ -123,6 +124,7 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AmendesPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(AmendeService);
 
   /** Impayées en premier (ordre de l'API). */

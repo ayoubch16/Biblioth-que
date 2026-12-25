@@ -13,7 +13,7 @@
 <div class="bib-toolbar">
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="bib-toolbar__recherche">
     <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Rechercher</mat-label>
+    <mat-label>{{ langue.t('Rechercher') }}</mat-label>
     <input
       matInput
       type="search"
@@ -27,8 +27,8 @@
 </div>
 
 @if (items.error()) {
-  <app-empty-state variante="erreur" icone="cloud_off" titre="Chargement impossible">
-    <button mat-stroked-button type="button" (click)="items.reload()">Réessayer</button>
+  <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('Chargement impossible')">
+    <button mat-stroked-button type="button" (click)="items.reload()">{{ langue.t('Réessayer') }}</button>
   </app-empty-state>
 } @else if (!items.hasValue()) {
   <app-list-skeleton [nombre]="4" />
@@ -46,12 +46,12 @@
       }
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+        <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ langue.t('Actions') }}</span></th>
         <td mat-cell *matCellDef="let l; table: data" class="bib-actions">
           <button
             mat-icon-button
             type="button"
-            matTooltip="Modifier"
+            [matTooltip]="langue.t('Modifier')"
             [attr.aria-label]="'Modifier ' + l.libelle"
             (click)="ouvrir(l)"
           >
@@ -60,7 +60,7 @@
           <button
             mat-icon-button
             type="button"
-            matTooltip="Supprimer"
+            [matTooltip]="langue.t('Supprimer')"
             [attr.aria-label]="'Supprimer ' + l.libelle"
             (click)="supprimer(l)"
           >
@@ -73,7 +73,7 @@
       <tr mat-row *matRowDef="let row; columns: colonnes()"></tr>
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="colonnes().length">
-          <app-empty-state [icone]="cfg.icone" titre="Aucun résultat" />
+          <app-empty-state [icone]="cfg.icone" [titre]="langue.t('Aucun résultat')" />
         </td>
       </tr>
     </table>

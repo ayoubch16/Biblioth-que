@@ -174,3 +174,14 @@ img {
     transition-duration: 1ms !important;
   }
 }
+
+/* Arabe : police Lalezar pour les titres et le texte (les icônes gardent leur police). */
+html[lang='ar'] {
+  --bib-font-display: 'Lalezar', 'Tahoma', sans-serif;
+  --bib-font-body: 'Lalezar', 'Tahoma', sans-serif;
+}
+
+/* Icônes directionnelles : retournées en mode droite-à-gauche. */
+html[dir='rtl'] .bib-sens-rtl {
+  transform: scaleX(-1);
+}

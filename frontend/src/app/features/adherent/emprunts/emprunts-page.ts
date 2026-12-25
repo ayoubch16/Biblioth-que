@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
@@ -30,7 +31,7 @@ type Onglet = 'en_cours' | 'historique';
   ],
   template: `
     <header class="bib-page-header">
-      <h1>Mes emprunts</h1>
+      <h1>{{ langue.t('Mes emprunts') }}</h1>
       <p>
         Durée de prêt : {{ duree }} jours. Chaque jour de retard est facturé
         {{ amendeJour | prix }}.
@@ -41,7 +42,7 @@ type Onglet = 'en_cours' | 'historique';
       class="onglets"
       [value]="onglet()"
       (change)="onglet.set($event.value)"
-      aria-label="Afficher les emprunts"
+      [attr.aria-label]="langue.t('Afficher les emprunts')"
       hideSingleSelectionIndicator
     >
       <mat-button-toggle value="en_cours">En cours ({{ enCours().length }})</mat-button-toggle>
@@ -54,9 +55,9 @@ type Onglet = 'en_cours' | 'historique';
       <app-empty-state
         variante="erreur"
         icone="cloud_off"
-        titre="Vos emprunts n’ont pas pu être chargés"
+        [titre]="langue.t('Vos emprunts n’ont pas pu être chargés')"
       >
-        <button mat-stroked-button type="button" (click)="emprunts.reload()">Réessayer</button>
+        <button mat-stroked-button type="button" (click)="emprunts.reload()">{{ langue.t('Réessayer') }}</button>
       </app-empty-state>
     } @else if (emprunts.isLoading()) {
       <app-list-skeleton [nombre]="3" />
@@ -72,8 +73,8 @@ type Onglet = 'en_cours' | 'historique';
             @if (onglet() === 'en_cours') {
               <app-empty-state
                 icone="local_library"
-                titre="Aucun emprunt en cours"
-                message="Les livres empruntés au comptoir apparaîtront ici."
+                [titre]="langue.t('Aucun emprunt en cours')"
+                [message]="langue.t('Les livres empruntés au comptoir apparaîtront ici.')"
               >
                 <a mat-flat-button routerLink="/catalogue">
                   <mat-icon>menu_book</mat-icon>
@@ -81,7 +82,7 @@ type Onglet = 'en_cours' | 'historique';
                 </a>
               </app-empty-state>
             } @else {
-              <app-empty-state icone="history" titre="Pas encore d’historique" />
+              <app-empty-state icone="history" [titre]="langue.t('Pas encore d’historique')" />
             }
           </li>
         }
@@ -96,6 +97,7 @@ type Onglet = 'en_cours' | 'historique';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmpruntsPage {
+  protected readonly langue = inject(LangueService);
   private readonly service = inject(EmpruntService);
 
   protected readonly emprunts = rxResource({

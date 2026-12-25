@@ -1,3 +1,4 @@
+import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -72,6 +73,7 @@ const TAILLE_PAGE = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LivresAdminPage {
+  protected readonly langue = inject(LangueService);
   private readonly livres = inject(LivreService);
   private readonly dialog = inject(MatDialog);
   private readonly confirm = inject(ConfirmService);

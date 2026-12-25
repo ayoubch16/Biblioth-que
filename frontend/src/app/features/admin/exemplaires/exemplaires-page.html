@@ -1,11 +1,11 @@
 <a mat-button routerLink="/admin/livres" class="retour">
-  <mat-icon>arrow_back</mat-icon>
+  <mat-icon class="bib-sens-rtl">arrow_back</mat-icon>
   Livres
 </a>
 
 @if (livre.error()) {
-  <app-empty-state variante="erreur" icone="search_off" titre="Livre introuvable">
-    <a mat-flat-button routerLink="/admin/livres">Retour aux livres</a>
+  <app-empty-state variante="erreur" icone="search_off" [titre]="langue.t('Livre introuvable')">
+    <a mat-flat-button routerLink="/admin/livres">{{ langue.t('Retour aux livres') }}</a>
   </app-empty-state>
 } @else {
   <!-- En-tête du livre -->
@@ -19,7 +19,7 @@
         taille="sm"
       />
       <div>
-        <p class="bib-eyebrow">Exemplaires</p>
+        <p class="bib-eyebrow">{{ langue.t('Exemplaires') }}</p>
         <h1 class="entete__titre">{{ l.titre }}</h1>
         <p class="bib-muted">{{ l.auteurs | auteurs }} · ISBN {{ l.isbn }}</p>
         <div class="resume">
@@ -38,22 +38,22 @@
         {{ exemplaires.hasValue() ? (exemplaires.value().length | pluriel: 'exemplaire') : '…' }}
       </h2>
       @if (exemplaires.error()) {
-        <app-empty-state variante="erreur" icone="cloud_off" titre="Chargement impossible">
-          <button mat-stroked-button type="button" (click)="exemplaires.reload()">Réessayer</button>
+        <app-empty-state variante="erreur" icone="cloud_off" [titre]="langue.t('Chargement impossible')">
+          <button mat-stroked-button type="button" (click)="exemplaires.reload()">{{ langue.t('Réessayer') }}</button>
         </app-empty-state>
       } @else if (!exemplaires.hasValue()) {
         <app-list-skeleton [nombre]="3" />
       } @else {
         @let items = exemplaires.value();
         <div class="bib-table-wrap">
-          <table mat-table class="bib-table" [dataSource]="items" aria-label="Exemplaires du livre">
+          <table mat-table class="bib-table" [dataSource]="items" [attr.aria-label]="langue.t('Exemplaires du livre')">
             <ng-container matColumnDef="code">
-              <th mat-header-cell *matHeaderCellDef>Code-barres</th>
+              <th mat-header-cell *matHeaderCellDef>{{ langue.t('Code-barres') }}</th>
               <td mat-cell *matCellDef="let x; table: items" class="code">{{ x.code_barre }}</td>
             </ng-container>
 
             <ng-container matColumnDef="etat">
-              <th mat-header-cell *matHeaderCellDef>État</th>
+              <th mat-header-cell *matHeaderCellDef>{{ langue.t('État') }}</th>
               <td mat-cell *matCellDef="let x; table: items" data-label="État">
                 <mat-form-field
                   appearance="outline"
@@ -75,7 +75,7 @@
             </ng-container>
 
             <ng-container matColumnDef="statut">
-              <th mat-header-cell *matHeaderCellDef>Statut</th>
+              <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
               <td mat-cell *matCellDef="let x; table: items" data-label="Statut">
                 @if (x.statut === 'emprunte') {
                   <!-- Un exemplaire emprunté ne change de statut que par l'enregistrement du retour -->
@@ -109,8 +109,8 @@
               <td class="mat-cell" [attr.colspan]="colonnes.length">
                 <app-empty-state
                   icone="inventory_2"
-                  titre="Aucun exemplaire"
-                  message="Ajoutez le premier exemplaire de ce livre avec le formulaire."
+                  [titre]="langue.t('Aucun exemplaire')"
+                  [message]="langue.t('Ajoutez le premier exemplaire de ce livre avec le formulaire.')"
                 />
               </td>
             </tr>
@@ -126,15 +126,15 @@
 
     <!-- Ajout -->
     <aside class="bib-panel ajout" aria-labelledby="titre-ajout">
-      <h2 id="titre-ajout" class="titre-section">Ajouter un exemplaire</h2>
+      <h2 id="titre-ajout" class="titre-section">{{ langue.t('Ajouter un exemplaire') }}</h2>
       <form [formGroup]="form" (ngSubmit)="ajouter()" novalidate>
         <mat-form-field appearance="outline">
-          <mat-label>Code-barres</mat-label>
+          <mat-label>{{ langue.t('Code-barres') }}</mat-label>
           <input matInput formControlName="code_barre" class="code" />
           <mat-error>{{ messageErreurChamp(form.controls.code_barre) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>État</mat-label>
+          <mat-label>{{ langue.t('État') }}</mat-label>
           <mat-select formControlName="etat">
             @for (e of etats; track e) {
               <mat-option [value]="e">{{ infoEtat[e].libelle }}</mat-option>

@@ -7,17 +7,17 @@
     (closedStart)="mobileOpen.set(false)"
   >
     <!-- Logo dans la navigation : tout le contenu de la barre latérale est dans un landmark -->
-    <nav aria-label="Navigation administration">
+    <nav [attr.aria-label]="langue.t('Navigation administration')">
       <div class="admin__brand">
         <app-brand-logo link="/admin" [compact]="rail()" />
         @if (!rail()) {
-          <span class="admin__badge">Admin</span>
+          <span class="admin__badge">{{ langue.t('Admin') }}</span>
         }
       </div>
 
       @for (group of nav; track group.titre) {
         @if (!rail()) {
-          <p class="admin__group">{{ group.titre }}</p>
+          <p class="admin__group">{{ langue.t(group.titre) }}</p>
         } @else {
           <hr class="admin__sep" />
         }
@@ -54,16 +54,17 @@
           isMobile() ? 'Ouvrir le menu' : rail() ? 'Déplier le menu' : 'Replier le menu'
         "
       >
-        <mat-icon>{{
+        <mat-icon class="bib-sens-rtl">{{
           isMobile() ? 'menu' : rail() ? 'left_panel_open' : 'left_panel_close'
         }}</mat-icon>
       </button>
       <a class="admin__public-link" routerLink="/">
         <mat-icon aria-hidden="true">open_in_new</mat-icon>
-        <span>Voir le site</span>
+        <span>{{ langue.t('Voir le site') }}</span>
       </a>
       <span class="admin__spacer"></span>
       <app-theme-toggle />
+      <app-langue-selecteur />
       <app-user-menu />
     </header>
 

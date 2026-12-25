@@ -2,19 +2,19 @@
   <header class="comptoir__entete">
     <span class="comptoir__icone" aria-hidden="true"><mat-icon>output</mat-icon></span>
     <div>
-      <h2>Enregistrer un prêt</h2>
-      <p>Recherchez l’adhérent, puis saisissez ou scannez le code-barres de l’exemplaire.</p>
+      <h2>{{ langue.t('Enregistrer un prêt') }}</h2>
+      <p>{{ langue.t('Recherchez l’adhérent, puis saisissez ou scannez le code-barres de l’exemplaire.') }}</p>
     </div>
   </header>
 
   <mat-form-field appearance="outline">
-    <mat-label>Adhérent</mat-label>
+    <mat-label>{{ langue.t('Adhérent') }}</mat-label>
     <mat-icon matPrefix>person_search</mat-icon>
     <input
       #champAdherent
       matInput
       formControlName="adherent"
-      placeholder="Nom, prénom ou e-mail"
+      [placeholder]="langue.t('Nom, prénom ou e-mail')"
       autocomplete="off"
       [matAutocomplete]="auto"
       [errorStateMatcher]="apresEnvoi"
@@ -24,7 +24,7 @@
         mat-icon-button
         matSuffix
         type="button"
-        aria-label="Changer d’adhérent"
+        [attr.aria-label]="langue.t('Changer d’adhérent')"
         (click)="changerAdherent()"
       >
         <mat-icon>close</mat-icon>
@@ -36,7 +36,7 @@
       (optionSelected)="adherentSelectionne()"
     >
       @if (suggestions.isLoading()) {
-        <mat-option disabled>Recherche…</mat-option>
+        <mat-option disabled>{{ langue.t('Recherche…') }}</mat-option>
       } @else if (suggestions.hasValue()) {
         @for (u of suggestions.value(); track u.id_utilisateur) {
           <mat-option [value]="u" [disabled]="!u.actif">
@@ -49,12 +49,12 @@
             </span>
           </mat-option>
         } @empty {
-          <mat-option disabled>Aucun adhérent trouvé</mat-option>
+          <mat-option disabled>{{ langue.t('Aucun adhérent trouvé') }}</mat-option>
         }
       }
     </mat-autocomplete>
     @if (!adherent()) {
-      <mat-hint>Tapez au moins 2 caractères</mat-hint>
+      <mat-hint>{{ langue.t('Tapez au moins 2 caractères') }}</mat-hint>
     }
     <mat-error>{{ erreurAdherent() }}</mat-error>
   </mat-form-field>
@@ -68,30 +68,30 @@
         </app-status-badge>
         @if (s.enRetard > 0) {
           <app-status-badge ton="danger" icone="warning"
-            >{{ s.enRetard }} en retard</app-status-badge
+            >{{ s.enRetard }} {{ langue.t('en retard') }}</app-status-badge
           >
         }
         @if (s.amendes > 0) {
           <app-status-badge ton="warning" icone="payments">
-            {{ s.amendes | prix }} d’amendes impayées
+            {{ s.amendes | prix }} {{ langue.t('d’amendes impayées') }}
           </app-status-badge>
         }
       } @else if (situation.isLoading()) {
-        <span class="bib-cell__sub">Chargement de la situation de l’adhérent…</span>
+        <span class="bib-cell__sub">{{ langue.t('Chargement de la situation de l’adhérent…') }}</span>
       }
     </div>
   }
 
   <div class="comptoir__ligne">
     <mat-form-field appearance="outline">
-      <mat-label>Code-barres</mat-label>
+      <mat-label>{{ langue.t('Code-barres') }}</mat-label>
       <mat-icon matPrefix>barcode_scanner</mat-icon>
       <input
         #champCode
         matInput
         class="code"
         formControlName="code"
-        placeholder="BIB-004-01"
+        [placeholder]="langue.t('BIB-004-01')"
         autocomplete="off"
         spellcheck="false"
         [errorStateMatcher]="apresEnvoi"
@@ -100,7 +100,7 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Retour prévu le</mat-label>
+      <mat-label>{{ langue.t('Retour prévu le') }}</mat-label>
       <input matInput formControlName="retour" [matDatepicker]="picker" [min]="dateMin" />
       <mat-datepicker-toggle matIconSuffix [for]="picker" />
       <mat-datepicker #picker />
@@ -113,7 +113,7 @@
     @if (codeInconnu()) {
       <p class="message" data-ton="danger">
         <mat-icon aria-hidden="true">error</mat-icon>
-        Aucun exemplaire avec ce code-barres.
+        {{ langue.t('Aucun exemplaire avec ce code-barres.') }}
       </p>
     } @else if (exemplaire.hasValue()) {
       @let x = exemplaire.value();
@@ -135,7 +135,7 @@
       } @else if (x.statut === 'reserve') {
         <p class="message" data-ton="warning">
           <mat-icon aria-hidden="true">bookmark</mat-icon>
-          Exemplaire mis de côté : seul l’adhérent dont la réservation est prête peut l’emprunter.
+          {{ langue.t('Exemplaire mis de côté : seul l’adhérent dont la réservation est prête peut l’emprunter.') }}
         </p>
       }
     }
@@ -144,7 +144,7 @@
   <div class="comptoir__actions">
     <button mat-flat-button type="submit" [disabled]="enCours() || !!blocage()">
       <mat-icon>check</mat-icon>
-      {{ enCours() ? 'Enregistrement…' : 'Enregistrer le prêt' }}
+      {{ enCours() ? langue.t('Enregistrement…') : langue.t('Enregistrer le prêt') }}
     </button>
   </div>
 </form>
