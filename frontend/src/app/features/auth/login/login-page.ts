@@ -1,4 +1,4 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -98,7 +98,7 @@ export class LoginPage {
             void this.router.navigateByUrl(this.auth.profil());
             return;
           }
-          this.notifications.succes(`Bonjour ${u.prenom} !`);
+          this.notifications.succes(traduireAvec('Bonjour {prenom} !', { prenom: u.prenom }));
           void this.router.navigateByUrl(this.destination());
         },
         error: (err: unknown) => this.erreur.set(messageErreur(err)),

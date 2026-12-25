@@ -1,4 +1,4 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -149,7 +149,7 @@ export class ExemplairesPage {
       )
       .subscribe({
         next: (x) => {
-          this.notifications.succes(`Exemplaire ${x.code_barre} ajouté.`);
+          this.notifications.succes(traduireAvec('Exemplaire {code} ajouté.', { code: x.code_barre }));
           this.form.reset({ code_barre: '', etat: 'neuf' });
           this.rafraichir();
         },
@@ -175,7 +175,7 @@ export class ExemplairesPage {
       )
       .subscribe({
         next: () => {
-          this.notifications.succes(`Exemplaire ${x.code_barre} mis à jour.`);
+          this.notifications.succes(traduireAvec('Exemplaire {code} mis à jour.', { code: x.code_barre }));
           this.rafraichir();
         },
         // Refus (ex. exemplaire emprunté) : snackbar globale + on recharge pour annuler la sélection

@@ -1,4 +1,4 @@
-import { traduire } from '../i18n/langue.service';
+import { traduire, langueCourante } from '../i18n/langue.service';
 import {
   HttpBackend,
   HttpClient,
@@ -143,7 +143,7 @@ export class BackendClient {
     { body, query }: Options,
     auth: boolean,
   ): Promise<T> {
-    let headers = new HttpHeaders();
+    let headers = new HttpHeaders().set('Accept-Language', langueCourante());
     if (auth && this.tokens)
       headers = headers.set('Authorization', `Bearer ${this.tokens.access_token}`);
     let params = new HttpParams();

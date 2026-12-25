@@ -1,4 +1,4 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -83,7 +83,7 @@ export class RegisterPage {
       )
       .subscribe({
         next: (u) => {
-          this.notifications.succes(`Bienvenue ${u.prenom}, votre compte est créé !`);
+          this.notifications.succes(traduireAvec('Bienvenue {prenom}, votre compte est créé !', { prenom: u.prenom }));
           void this.router.navigateByUrl(this.auth.accueil());
         },
         error: (err: unknown) => this.erreur.set(messageErreur(err)),

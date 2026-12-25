@@ -1,4 +1,4 @@
-import { traduire } from '../../../core/i18n/langue.service';
+import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { formatDate } from '@angular/common';
 import {
@@ -261,7 +261,7 @@ export class PretForm {
         next: (e) => {
           const echeance = formatDate(e.date_retour_prevue, 'd MMMM', this.locale);
           this.notifications.succes(
-            `Prêt enregistré : « ${e.livre.titre} », à rendre le ${echeance}.`,
+            traduireAvec('Prêt enregistré : « {titre} », à rendre le {echeance}.', { titre: e.livre.titre, echeance }),
           );
           // L'adhérent reste sélectionné : on enchaîne avec le livre suivant.
           // resetForm (et non reset) remet aussi « submitted » à false : sinon le

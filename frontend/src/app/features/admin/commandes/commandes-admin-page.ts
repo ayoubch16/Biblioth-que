@@ -1,4 +1,4 @@
-import { traduire } from '../../../core/i18n/langue.service';
+import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
@@ -147,7 +147,7 @@ export class CommandesAdminPage {
         next: (maj) => {
           this.ligneEnCours.set(null);
           this.notifications.succes(
-            `Commande n° ${maj.id_commande} : ${STATUT_COMMANDE[maj.statut].libelle.toLowerCase()}.`,
+            traduireAvec('Commande n° {id} : {statut}.', { id: maj.id_commande, statut: STATUT_COMMANDE[maj.statut].libelle.toLowerCase() }),
           );
           this.resultats.reload();
         },

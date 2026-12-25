@@ -1,4 +1,4 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -135,7 +135,7 @@ export class ReferentielPage {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (item) => this.notifications.succes(`« ${cfg.libelle(item)} » enregistré.`),
+        next: (item) => this.notifications.succes(traduireAvec('« {libelle} » enregistré.', { libelle: cfg.libelle(item) })),
         error: () => undefined, // 409 (nom de catégorie déjà pris…) : snackbar globale
       });
   }
@@ -154,7 +154,7 @@ export class ReferentielPage {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => this.notifications.succes(`« ${ligne.libelle} » supprimé.`),
+        next: () => this.notifications.succes(traduireAvec('« {libelle} » supprimé.', { libelle: ligne.libelle })),
         error: () => undefined, // 409 encore utilisé : snackbar globale
       });
   }

@@ -1,4 +1,4 @@
-import { LangueService, traduire } from '../../../core/i18n/langue.service';
+import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -139,7 +139,7 @@ export class AmendesAdminPage {
       .subscribe({
         next: (maj) => {
           this.ligneEnCours.set(null);
-          this.notifications.succes(`Amende de ${formatPrix(maj.montant)} encaissée.`);
+          this.notifications.succes(traduireAvec('Amende de {montant} encaissée.', { montant: formatPrix(maj.montant) }));
           this.resultats.reload();
           this.impayees.reload();
         },

@@ -1,4 +1,4 @@
-import { traduire } from '../../../core/i18n/langue.service';
+import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
@@ -150,8 +150,8 @@ export class UtilisateursPage {
         } else {
           this.notifications.succes(
             utilisateur
-              ? `Compte de ${u.prenom} ${u.nom} modifié.`
-              : `Compte de ${u.prenom} ${u.nom} créé.`,
+              ? traduireAvec('Compte de {prenom} {nom} modifié.', { prenom: u.prenom, nom: u.nom })
+              : traduireAvec('Compte de {prenom} {nom} créé.', { prenom: u.prenom, nom: u.nom }),
           );
         }
         this.resultats.reload();

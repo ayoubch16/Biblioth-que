@@ -1,5 +1,6 @@
 import { EnvironmentInjector, Injectable, inject } from '@angular/core';
 import type { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { traduire } from '../i18n/langue.service';
 
 /** Durée d'affichage par défaut (ms). */
 const DUREE = 4000;
@@ -40,7 +41,7 @@ export class NotificationService {
       this.injector.get(m.MatSnackBar),
     );
     void this.snackBar.then((snackBar) =>
-      snackBar.open(message, action, {
+      snackBar.open(traduire(message), traduire(action), {
         duration: DUREE,
         horizontalPosition: 'center',
         verticalPosition: 'bottom',

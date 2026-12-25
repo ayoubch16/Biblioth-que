@@ -1,4 +1,4 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -151,7 +151,7 @@ export class LivresAdminPage {
       .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
       .subscribe((l) => {
         this.notifications.succes(
-          livre ? `« ${l.titre} » a été modifié.` : `« ${l.titre} » a été ajouté.`,
+          livre ? traduireAvec('« {titre} » a été modifié.', { titre: l.titre }) : traduireAvec('« {titre} » a été ajouté.', { titre: l.titre }),
         );
         this.resultats.reload();
       });
@@ -172,7 +172,7 @@ export class LivresAdminPage {
       )
       .subscribe({
         next: () => {
-          this.notifications.succes(`« ${livre.titre} » a été supprimé.`);
+          this.notifications.succes(traduireAvec('« {titre} » a été supprimé.', { titre: livre.titre }));
           this.resultats.reload();
         },
         error: () => undefined, // 409 (historique d'emprunts…) : snackbar globale

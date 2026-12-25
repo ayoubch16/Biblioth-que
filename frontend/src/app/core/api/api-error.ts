@@ -27,7 +27,7 @@ export function messageErreur(erreur: unknown): string {
   if (!err) return 'Une erreur inattendue est survenue.';
 
   const detail: unknown = (err.error as { detail?: unknown } | null)?.detail;
-  if (typeof detail === 'string' && detail) return detail;
+  if (typeof detail === 'string' && detail) return traduire(detail);
   if (Array.isArray(detail) && detail.length > 0) {
     return (detail as ValidationItem[])
       .map((d) => {
