@@ -21,7 +21,13 @@ import { asBody } from '../mock/mock-utils';
 import { BackendClient, BackendError, erreur } from './backend-client';
 import { Snapshot, chargerSnapshot, versUtilisateur } from './backend-snapshot';
 import { TokensBackend, UtilisateurBackend } from './backend-types';
-import { ECRITURES, SANS_VALIDATION_MOCK, assurerPanier, modifierProfil } from './backend-writes';
+import {
+  ECRITURES,
+  SANS_VALIDATION_MOCK,
+  assurerPanier,
+  modifierProfil,
+  modifierUtilisateurAdmin,
+} from './backend-writes';
 
 /** Durée pendant laquelle un snapshot est réutilisé entre deux lectures (ms). */
 const DUREE_CACHE = 5000;
@@ -144,6 +150,14 @@ async function traiter(
   if (cleProfil === `PUT ${API_PATHS.utilisateurs.moi}`) {
     try {
       return await modifierProfil(client, asBody(req.body ?? {}));
+    } finally {
+      cache.invalider();
+    }
+  }
+  // Modification d'un compte par l'administrateur : même principe, seul ce compte est lu.
+  if (cleProfil === `PUT ${API_PATHS.utilisateurs.detail}`) {
+    try {
+      return await modifierUtilisateurAdmin(client, Number(match.params['id']), asBody(req.body ?? {}));
     } finally {
       cache.invalider();
     }

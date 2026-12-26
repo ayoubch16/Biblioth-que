@@ -583,6 +583,22 @@ export async function modifierProfil(client: BackendClient, body: Body): Promise
   return ok(versUtilisateur(u));
 }
 
+/**
+ * Modification d'un compte par l'administrateur. Ne lit que ce compte (pas le snapshot complet),
+ * ce qui évite de recharger tout le fonds à chaque enregistrement.
+ */
+export async function modifierUtilisateurAdmin(client: BackendClient, idU: number, body: Body): Promise<MockResponse> {
+  const actuel = await client.get<UtilisateurBackend>(`/admin/utilisateurs/${idU}`);
+  if (str(body, 'email').toLowerCase() !== actuel.email.toLowerCase()) {
+    throw erreur(400, 'L’adresse e-mail d’un compte ne peut pas être modifiée.');
+  }
+  const corps: Record<string, unknown> = corpsProfil(body);
+  if (body['role'] !== actuel.role) corps['role'] = body['role'];
+  const u = await client.patch<UtilisateurBackend>(`/admin/utilisateurs/${idU}`, corps);
+  enregistrerPhoto(idU, strOuNull(body, 'photo_profil'));
+  return ok(versUtilisateur(u));
+}
+
 const utilisateurs: Record<string, Ecriture> = {
   /** Le backend génère un mot de passe temporaire, à changer à la première connexion. */
   [`POST ${API_PATHS.utilisateurs.liste}`]: async (ctx) => {
@@ -598,21 +614,7 @@ const utilisateurs: Record<string, Ecriture> = {
     });
   },
 
-  [`PUT ${API_PATHS.utilisateurs.detail}`]: async (ctx) => {
-    const idU = id(ctx);
-    const actuel = requis(
-      ctx.snap.db.utilisateurs.find((u) => u.id_utilisateur === idU),
-      'Utilisateur introuvable',
-    );
-    if (str(ctx.body, 'email').toLowerCase() !== actuel.email.toLowerCase()) {
-      throw erreur(400, 'L’adresse e-mail d’un compte ne peut pas être modifiée.');
-    }
-    const corps: Record<string, unknown> = corpsProfil(ctx.body);
-    if (ctx.body['role'] !== actuel.role) corps['role'] = ctx.body['role'];
-    const u = await ctx.client.patch<UtilisateurBackend>(`/admin/utilisateurs/${idU}`, corps);
-    enregistrerPhoto(idU, strOuNull(ctx.body, 'photo_profil'));
-    return ok(versUtilisateur(u));
-  },
+  [`PUT ${API_PATHS.utilisateurs.detail}`]: (ctx) => modifierUtilisateurAdmin(ctx.client, id(ctx), ctx.body),
 
   [`PATCH ${API_PATHS.utilisateurs.activer}`]: async (ctx) =>
     ok(
