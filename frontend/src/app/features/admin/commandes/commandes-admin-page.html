@@ -99,7 +99,7 @@
 
       <ng-container matColumnDef="statut">
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
-        <td mat-cell *matCellDef="let c; table: page.items" data-label="Statut">
+        <td mat-cell *matCellDef="let c; table: page.items" [attr.data-label]="langue.t('Statut')">
           <app-status-badge [info]="STATUT_COMMANDE[c.statut]" />
         </td>
       </ng-container>
@@ -113,9 +113,9 @@
               type="button"
               [disabled]="ligneEnCours() === c.id_commande"
               [matMenuTriggerFor]="menu"
-              [attr.aria-label]="'Changer le statut de la commande n° ' + c.id_commande"
+              [attr.aria-label]="langue.f('Changer le statut de la commande n° {id}', { id: c.id_commande })"
             >
-              Statut
+              {{ langue.t('Statut') }}
               <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
             </button>
             <mat-menu #menu="matMenu" xPosition="before">

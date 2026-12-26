@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>{{ data.livre ? 'Modifier le livre' : 'Ajouter un livre' }}</h2>
+<h2 mat-dialog-title>{{ data.livre ? langue.t('Modifier le livre') : langue.t('Ajouter un livre') }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
   <mat-dialog-content>
@@ -130,7 +130,7 @@
   <mat-dialog-actions align="end">
     <button mat-button type="button" mat-dialog-close>{{ langue.t('Annuler') }}</button>
     <button mat-flat-button type="submit" [disabled]="enregistrement()">
-      {{ enregistrement() ? 'Enregistrement…' : data.livre ? 'Enregistrer' : 'Ajouter' }}
+      {{ enregistrement() ? langue.t('Enregistrement…') : data.livre ? langue.t('Enregistrer') : langue.t('Ajouter') }}
     </button>
   </mat-dialog-actions>
 </form>

@@ -1,4 +1,5 @@
 import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
+import { traduire } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -116,7 +117,7 @@ export class ReferentielPage {
   protected ouvrir(ligne?: Ligne): void {
     const cfg = this.config();
     const data: ReferentielDialogData = {
-      titre: ligne ? `Modifier ${cfg.leNom}` : `Ajouter ${cfg.unNom}`,
+      titre: ligne ? `${traduire('Modifier')} ${cfg.leNom}` : `${traduire('Ajouter')} ${cfg.unNom}`,
       champs: cfg.champs,
       valeurs: ligne?.valeurs ?? {},
     };

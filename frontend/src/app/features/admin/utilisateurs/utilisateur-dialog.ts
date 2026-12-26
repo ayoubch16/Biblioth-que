@@ -45,7 +45,7 @@ const MOT_DE_PASSE_MIN = 8;
     MatButton,
   ],
   template: `
-    <h2 mat-dialog-title>{{ u ? 'Modifier le compte' : 'Créer un compte' }}</h2>
+    <h2 mat-dialog-title>{{ u ? langue.t('Modifier le compte') : langue.t('Créer un compte') }}</h2>
     <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
       <mat-dialog-content>
         <div class="bib-form-grid">

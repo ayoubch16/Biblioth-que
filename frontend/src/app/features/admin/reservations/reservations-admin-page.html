@@ -87,18 +87,11 @@
               mat-stroked-button
               type="button"
               [disabled]="occupe"
-              [attr.aria-label]="
-                'Mettre de côté « ' +
-                (r.livre | titreLivre) +
-                ' » pour ' +
-                r.utilisateur.prenom +
-                ' ' +
-                r.utilisateur.nom
-              "
+              [attr.aria-label]="langue.f('Mettre de côté « {titre} » pour {nom}', { titre: (r.livre | titreLivre), nom: nomComplet(r.utilisateur) })"
               (click)="mettreDeCote(r)"
             >
               <mat-icon>inventory</mat-icon>
-              Mettre de côté
+              {{ langue.t('Mettre de côté') }}
             </button>
           }
           @if (peut(r, 'honoree')) {

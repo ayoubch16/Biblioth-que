@@ -7,7 +7,7 @@
   </div>
   <button mat-flat-button type="button" (click)="ouvrir()">
     <mat-icon>person_add</mat-icon>
-    Créer un compte
+    {{ langue.t('Créer un compte') }}
   </button>
 </header>
 
@@ -91,7 +91,7 @@
 
       <ng-container matColumnDef="statut">
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Statut') }}</th>
-        <td mat-cell *matCellDef="let u; table: page.items" data-label="Statut">
+        <td mat-cell *matCellDef="let u; table: page.items" [attr.data-label]="langue.t('Statut')">
           @if (u.actif) {
             <app-status-badge ton="success" icone="check_circle">{{ langue.t('Actif') }}</app-status-badge>
           } @else {
@@ -121,13 +121,13 @@
             "
             [matTooltip]="
               u.id_utilisateur === moi()?.id_utilisateur
-                ? 'Vous ne pouvez pas désactiver votre propre compte'
+                ? langue.t('Vous ne pouvez pas désactiver votre propre compte')
                 : ''
             "
             (click)="basculer(u)"
           >
             <mat-icon>{{ u.actif ? 'person_off' : 'person_check' }}</mat-icon>
-            {{ u.actif ? 'Désactiver' : 'Réactiver' }}
+            {{ u.actif ? langue.t('Désactiver') : langue.t('Réactiver') }}
           </button>
         </td>
       </ng-container>

@@ -69,7 +69,11 @@ export class AmendesAdminPage {
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly tarif = `${formatPrix(AMENDE_PAR_JOUR)} / jour`;
+  protected readonly nomComplet = nomComplet;
+
+  protected tarif(): string {
+    return traduireAvec('{montant} / jour', { montant: formatPrix(AMENDE_PAR_JOUR) });
+  }
   protected readonly colonnes = ['adherent', 'livre', 'retard', 'montant', 'statut', 'actions'];
 
   protected readonly recherche = new FormControl('', { nonNullable: true });
@@ -128,7 +132,7 @@ export class AmendesAdminPage {
   protected encaisser(a: Amende): void {
     this.confirm
       .confirmer({
-        titre: 'Encaisser cette amende ?',
+        titre: traduire('Encaisser cette amende ?'),
         message: traduireAvec('{nom} règle {montant} pour le retard de « {titre} ».', { nom: nomComplet(a.utilisateur), montant: formatPrix(a.montant), titre: titreDuLivre(a.emprunt.livre) }),
         get confirmer() { return traduire('Marquer comme payée'); },
       })

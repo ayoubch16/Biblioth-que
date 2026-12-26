@@ -25,8 +25,8 @@
     [libelle]="langue.t('Tarif de retard')"
     icone="schedule"
     ton="info"
-    [valeur]="tarif"
-    detail="Calculé automatiquement au retour"
+    [valeur]="tarif()"
+    [detail]="langue.t('Calculé automatiquement au retour')"
   />
 </div>
 
@@ -131,13 +131,11 @@
               mat-stroked-button
               type="button"
               [disabled]="ligneEnCours() === a.id_amende"
-              [attr.aria-label]="
-                'Encaisser l’amende de ' + a.utilisateur.prenom + ' ' + a.utilisateur.nom
-              "
+              [attr.aria-label]="langue.f('Encaisser l’amende de {nom}', { nom: nomComplet(a.utilisateur) })"
               (click)="encaisser(a)"
             >
               <mat-icon>point_of_sale</mat-icon>
-              Encaisser
+              {{ langue.t('Encaisser') }}
             </button>
           }
         </td>

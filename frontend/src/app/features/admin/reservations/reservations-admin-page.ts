@@ -78,6 +78,7 @@ export class ReservationsAdminPage {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly STATUT_RESERVATION = STATUT_RESERVATION;
+  protected readonly nomComplet = nomComplet;
   protected readonly colonnes = ['adherent', 'livre', 'date', 'statut', 'actions'];
   protected readonly cle = cle;
 
