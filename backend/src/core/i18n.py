@@ -65,7 +65,7 @@ MESSAGES_AR: dict[str, str] = {
     "Seule une commande annulée peut être supprimée": "لا يمكن حذف إلا طلب ملغى",
     "Un compte existe déjà avec cet email": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
     "Un livre du panier n'a pas de prix": "ليس لأحد كتب السلة سعر",
-    "Un livre existe déjà avec cet ISBN": "يوجد كتاب بهذا الرقم الدولي ISBN بالفعل",
+    "Un livre existe déjà avec cet ISBN": "يوجد كتاب بهذا الردمك بالفعل",
     "Un livre n'apparaît qu'une fois par commande": "لا يظهر الكتاب إلا مرة واحدة في كل طلب",
     "Un livre ne peut apparaître qu'une fois dans une commande": "لا يمكن أن يظهر الكتاب إلا مرة واحدة في الطلب",
     "Un ou plusieurs auteurs sont introuvables": "مؤلف واحد أو أكثر غير موجود",

@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -45,7 +46,7 @@ const TAILLE_PAGE = 15;
  */
 @Component({
   selector: 'app-inventaire-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     ReactiveFormsModule,
     RouterLink,
     MatTableModule,

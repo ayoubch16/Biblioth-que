@@ -1,7 +1,7 @@
 <div class="bib-container detail">
   <nav class="fil" [attr.aria-label]="langue.t('Fil d’Ariane')">
     <a routerLink="/catalogue">{{ langue.t('Catalogue') }}</a>
-    <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    <mat-icon class="bib-sens-rtl" aria-hidden="true">chevron_right</mat-icon>
     <span aria-current="page">{{ livre.hasValue() ? langue.nom(livre.value().titre, livre.value().titre_ar) : '…' }}</span>
   </nav>
 
@@ -41,7 +41,7 @@
         }
         <h1 class="fiche__titre">{{ langue.nom(l.titre, l.titre_ar) }}</h1>
         <p class="fiche__auteurs">
-          par
+          {{ langue.t('par') }}
           @for (a of l.auteurs; track a.id_auteur; let last = $last; let i = $index) {
             @if (i > 0) {
               {{ last ? ' et ' : ', ' }}
@@ -73,7 +73,7 @@
                 >{{ langue.t('Tous les exemplaires sont empruntés') }}</app-status-badge
               >
             }
-            <span class="dispo__detail">sur {{ l.quantite_totale }} au total</span>
+            <span class="dispo__detail">{{ langue.f('sur {total} au total', { total: l.quantite_totale }) }}</span>
           </div>
           <div class="dispo__bloc">
             <span class="dispo__label">{{ langue.t('Achat') }}</span>
@@ -82,7 +82,7 @@
             } @else {
               <span class="dispo__prix">{{ l.prix_vente | prix }}</span>
               @if (l.stock_vente > 0) {
-                <span class="dispo__detail">{{ l.stock_vente }} en stock</span>
+                <span class="dispo__detail">{{ langue.f('{nb} en stock', { nb: l.stock_vente }) }}</span>
               } @else {
                 <app-status-badge ton="danger" icone="block">{{ langue.t('Rupture de stock') }}</app-status-badge>
               }
@@ -107,7 +107,7 @@
               (click)="reserver(l.id_livre)"
             >
               <mat-icon>bookmark_add</mat-icon>
-              {{ enCours() === 'reserver' ? 'Réservation…' : 'Réserver' }}
+              {{ enCours() === 'reserver' ? langue.t('Réservation…') : langue.t('Réserver') }}
             </button>
             @if (l.prix_vente !== null) {
               <button
@@ -117,7 +117,7 @@
                 (click)="ajouterAuPanier(l.id_livre)"
               >
                 <mat-icon>add_shopping_cart</mat-icon>
-                {{ enCours() === 'panier' ? 'Ajout…' : 'Ajouter au panier' }}
+                {{ enCours() === 'panier' ? langue.t('Ajout…') : langue.t('Ajouter au panier') }}
               </button>
             }
           </div>

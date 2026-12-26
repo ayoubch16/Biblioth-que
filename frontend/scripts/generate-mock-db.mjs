@@ -64,6 +64,22 @@ const editeurs = [
 ].map(([nom, pays], i) => ({ id_editeur: i + 1, nom, pays }));
 const ED = { gallimard: 1, seuil: 2, albin: 3, flammarion: 4, fennec: 5, pearson: 6 };
 
+// Noms arabes (brouillon, à relire) : [nom_ar, prenom_ar], même ordre que la liste ci-dessus.
+const AUTEURS_AR = [
+  ["هوغو", "فيكتور"],
+  ["كامو", "ألبير"],
+  ["دو سانت إكزوبيري", "أنطوان"],
+  ["بن جلون", "الطاهر"],
+  ["الشرايبي", "إدريس"],
+  ["سليماني", "ليلى"],
+  ["المرنيسي", "فاطمة"],
+  ["هراري", "يوفال نوح"],
+  ["هوكينغ", "ستيفن"],
+  ["مارتن", "روبرت سي."],
+  ["هانت", "أندرو"],
+  ["توماس", "ديفيد"],
+];
+
 const auteurs = [
   ['Hugo', 'Victor', 'Française'],
   ['Camus', 'Albert', 'Française'],
@@ -77,7 +93,14 @@ const auteurs = [
   ['Martin', 'Robert C.', 'Américaine'],
   ['Hunt', 'Andrew', 'Américaine'],
   ['Thomas', 'David', 'Britannique'],
-].map(([nom, prenom, nationalite], i) => ({ id_auteur: i + 1, nom, prenom, nationalite }));
+].map(([nom, prenom, nationalite], i) => ({
+  id_auteur: i + 1,
+  nom,
+  nom_ar: AUTEURS_AR[i][0],
+  prenom,
+  prenom_ar: AUTEURS_AR[i][1],
+  nationalite,
+}));
 const AU = {
   hugo: 1, camus: 2, saintex: 3, benjelloun: 4, chraibi: 5, slimani: 6,
   mernissi: 7, harari: 8, hawking: 9, martin: 10, hunt: 11, thomas: 12,
@@ -149,11 +172,46 @@ const LIVRES = [
     'Le guide de référence du langage Ruby, surnommé « le Pickaxe ».'],
 ];
 
+// Titres arabes (brouillon, à relire par un locuteur) : index = position dans LIVRES.
+const TITRES_AR = [
+  "البؤساء",
+  "أحدب نوتردام",
+  "آخر أيام محكوم بالإعدام",
+  "الغريب",
+  "الطاعون",
+  "أسطورة سيزيف",
+  "الإنسان المتمرد",
+  "الأمير الصغير",
+  "رحلة الليل",
+  "أرض البشر",
+  "ابن الرمال",
+  "الليلة المقدسة",
+  "العنصرية كما أشرحها لابنتي",
+  "الإسلام كما أشرحه للأطفال",
+  "الماضي البسيط",
+  "الحضارة يا أمي!…",
+  "أغنية هادئة",
+  "بلاد الآخرين",
+  "في حديقة الغول",
+  "الحريم السياسي",
+  "أحلام نساء",
+  "سابيينس: موجز تاريخ الإنسانية",
+  "هوموديوس: موجز تاريخ المستقبل",
+  "موجز تاريخ الزمن",
+  "هل يوجد مهندس عظيم في الكون؟",
+  "إجابات موجزة عن الأسئلة الكبرى",
+  "البرمجة بإتقان",
+  "هندسة البرمجيات النظيفة",
+  "المبرمج البراغماتي",
+  "برمجة روبي",
+];
+
 const livres = LIVRES.map(
   ([titre, auteursIds, cat, id_editeur, annee, prix, stock, nb, description], i) => ({
     id_livre: i + 1,
     isbn: isbn13(i + 1),
     titre,
+    titre_ar: TITRES_AR[i],
     description,
     quantite_totale: nb,
     annee_publication: annee,

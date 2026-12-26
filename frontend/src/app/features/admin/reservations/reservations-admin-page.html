@@ -55,7 +55,7 @@
       <ng-container matColumnDef="livre">
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Livre') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items" data-label="Livre">
-          <span class="bib-cell__main">{{ r.livre.titre }}</span>
+          <span class="bib-cell__main">{{ (r.livre | titreLivre) }}</span>
         </td>
       </ng-container>
 
@@ -89,7 +89,7 @@
               [disabled]="occupe"
               [attr.aria-label]="
                 'Mettre de côté « ' +
-                r.livre.titre +
+                (r.livre | titreLivre) +
                 ' » pour ' +
                 r.utilisateur.prenom +
                 ' ' +
@@ -108,7 +108,7 @@
               [disabled]="occupe"
               [attr.aria-label]="
                 'Remettre « ' +
-                r.livre.titre +
+                (r.livre | titreLivre) +
                 ' » à ' +
                 r.utilisateur.prenom +
                 ' ' +
@@ -128,7 +128,7 @@
               [disabled]="occupe"
               [attr.aria-label]="
                 'Annuler la réservation de « ' +
-                r.livre.titre +
+                (r.livre | titreLivre) +
                 ' » par ' +
                 r.utilisateur.prenom +
                 ' ' +

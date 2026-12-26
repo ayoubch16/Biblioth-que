@@ -1,4 +1,5 @@
 import { LangueService, traduire } from '../../../core/i18n/langue.service';
+import { titreDuLivre } from '../../../shared/pipes/titre-livre.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -107,7 +108,7 @@ export class AdminDashboardPage {
   protected readonly topLivres = computed<BarreClassee[]>(() =>
     this.stats.hasValue()
       ? this.stats.value().top_livres.map((t) => ({
-          libelle: t.livre.titre,
+          libelle: titreDuLivre(t.livre),
           valeur: t.nb_emprunts,
           lien: ['/catalogue', t.livre.id_livre],
         }))

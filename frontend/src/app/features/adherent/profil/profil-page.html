@@ -6,9 +6,7 @@
 @if (doitChangerMotDePasse()) {
   <p class="bib-panel alerte" role="alert">
     <mat-icon>key</mat-icon>
-    Votre compte a été créé avec un mot de passe temporaire. Choisissez votre propre mot de passe
-    ci-dessous (saisissez d’abord le mot de passe temporaire) pour accéder au reste de
-    l’application.
+    {{ langue.t('Votre compte a été créé avec un mot de passe temporaire. Choisissez votre propre mot de passe ci-dessous (saisissez d’abord le mot de passe temporaire) pour accéder au reste de l’application.') }}
   </p>
 }
 
@@ -19,8 +17,8 @@
     <app-avatar [personne]="apercu()" [taille]="112" />
     <p class="identite__nom">{{ utilisateur()?.prenom }} {{ utilisateur()?.nom }}</p>
     <p class="identite__email">{{ utilisateur()?.email }}</p>
-    @if (utilisateur()?.date_inscription; as depuis) {
-      <p class="identite__depuis">Membre depuis le {{ depuis | date: 'd MMMM y' }}</p>
+    @if (dateInscription(); as depuis) {
+      <p class="identite__depuis">{{ langue.t('Membre depuis le') }} {{ depuis }}</p>
     }
 
     <div class="identite__actions">
@@ -58,9 +56,17 @@
           <mat-error>{{ messageErreurChamp(form.controls.prenom) }}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
+          <mat-label>{{ langue.t('Prénom en arabe') }}</mat-label>
+          <input matInput formControlName="prenom_ar" dir="rtl" autocomplete="off" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
           <mat-label>{{ langue.t('Nom') }}</mat-label>
           <input matInput formControlName="nom" autocomplete="family-name" />
           <mat-error>{{ messageErreurChamp(form.controls.nom) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ langue.t('Nom en arabe') }}</mat-label>
+          <input matInput formControlName="nom_ar" dir="rtl" autocomplete="off" />
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>{{ langue.t('Adresse e-mail') }}</mat-label>
@@ -120,7 +126,7 @@
         type="submit"
         [disabled]="enregistrement() || (form.pristine && !photoModifiee())"
       >
-        {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer les modifications' }}
+        {{ enregistrement() ? langue.t('Enregistrement…') : langue.t('Enregistrer les modifications') }}
       </button>
     </div>
   </div>

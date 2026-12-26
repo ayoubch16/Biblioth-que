@@ -57,13 +57,13 @@
           <app-book-cover
             class="ligne__cover"
             taille="sm"
-            [titre]="l.livre.titre"
+            [titre]="(l.livre | titreLivre)"
             [idCategorie]="l.livre.id_categorie"
           />
 
           <div class="ligne__infos">
             <h3 class="ligne__titre">
-              <a [routerLink]="['/catalogue', l.id_livre]">{{ l.livre.titre }}</a>
+              <a [routerLink]="['/catalogue', l.id_livre]">{{ (l.livre | titreLivre) }}</a>
             </h3>
             <p class="ligne__auteurs">{{ l.livre.auteurs | auteurs }}</p>
 
@@ -72,7 +72,7 @@
               [value]="l.type_action"
               [disabled]="ligneEnCours() === l.id_livre"
               (change)="changerType(l, $event.value)"
-              [attr.aria-label]="'Type d’action pour ' + l.livre.titre"
+              [attr.aria-label]="'Type d’action pour ' + (l.livre | titreLivre)"
               hideSingleSelectionIndicator
             >
               <mat-button-toggle value="achat" [disabled]="l.livre.prix_vente === null">
@@ -86,7 +86,7 @@
 
           <div class="ligne__droite">
             @if (l.type_action === 'achat') {
-              <div class="quantite" role="group" [attr.aria-label]="'Quantité de ' + l.livre.titre">
+              <div class="quantite" role="group" [attr.aria-label]="'Quantité de ' + (l.livre | titreLivre)">
                 <button
                   mat-icon-button
                   type="button"
@@ -117,7 +117,7 @@
               mat-icon-button
               type="button"
               class="ligne__retirer"
-              [attr.aria-label]="'Retirer ' + l.livre.titre + ' du panier'"
+              [attr.aria-label]="'Retirer ' + (l.livre | titreLivre) + ' du panier'"
               [matTooltip]="langue.t('Retirer')"
               [disabled]="ligneEnCours() === l.id_livre"
               (click)="retirer(l)"

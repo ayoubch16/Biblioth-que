@@ -14,14 +14,14 @@
       @let l = livre.value();
       <app-book-cover
         class="entete__cover"
-        [titre]="l.titre"
+        [titre]="(l | titreLivre)"
         [idCategorie]="l.id_categorie"
         taille="sm"
       />
       <div>
         <p class="bib-eyebrow">{{ langue.t('Exemplaires') }}</p>
-        <h1 class="entete__titre">{{ l.titre }}</h1>
-        <p class="bib-muted">{{ l.auteurs | auteurs }} · ISBN {{ l.isbn }}</p>
+        <h1 class="entete__titre">{{ (l | titreLivre) }}</h1>
+        <p class="bib-muted">{{ l.auteurs | auteurs }} · {{ langue.t('ISBN') }} {{ l.isbn }}</p>
         <div class="resume">
           @for (r of resume(); track r.info.libelle) {
             <app-status-badge [info]="r.info">&nbsp;· {{ r.nombre }}</app-status-badge>

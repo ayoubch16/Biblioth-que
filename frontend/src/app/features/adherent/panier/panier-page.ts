@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -31,7 +32,7 @@ import { pluriel } from '../../../shared/utils/dates';
  */
 @Component({
   selector: 'app-panier-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     RouterLink,
     MatButton,
     MatIconButton,

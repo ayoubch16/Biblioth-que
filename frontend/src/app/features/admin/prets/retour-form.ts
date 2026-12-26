@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -32,7 +33,7 @@ import { amendeEstimee, echeanceEmprunt, messageRetour } from '../../../shared/u
  */
 @Component({
   selector: 'app-retour-form',
-  imports: [
+  imports: [TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     RouterLink,

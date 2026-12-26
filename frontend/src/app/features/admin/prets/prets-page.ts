@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -49,7 +50,7 @@ const FILTRES_VUE: Record<VuePrets, EmpruntFiltres> = {
  */
 @Component({
   selector: 'app-prets-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

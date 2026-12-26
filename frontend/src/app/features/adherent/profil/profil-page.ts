@@ -1,6 +1,5 @@
 import { traduire } from '../../../core/i18n/langue.service';
 import { LangueService } from '../../../core/i18n/langue.service';
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -48,7 +47,6 @@ function actuelSiNouveau(group: AbstractControl): ValidationErrors | null {
   selector: 'app-profil-page',
   imports: [
     ReactiveFormsModule,
-    DatePipe,
     MatFormField,
     MatLabel,
     MatError,
@@ -76,6 +74,8 @@ export class ProfilPage {
     {
       prenom: [this.initial?.prenom ?? '', [Validators.required, Validators.maxLength(80)]],
       nom: [this.initial?.nom ?? '', [Validators.required, Validators.maxLength(80)]],
+      prenom_ar: [this.initial?.prenom_ar ?? '', Validators.maxLength(80)],
+      nom_ar: [this.initial?.nom_ar ?? '', Validators.maxLength(80)],
       telephone: [this.initial?.telephone ?? '', Validators.pattern(/^\+?[\d\s.-]{8,20}$/)],
       mot_de_passe_actuel: [''],
       mot_de_passe: ['', Validators.minLength(MOT_DE_PASSE_MIN)],
@@ -99,6 +99,18 @@ export class ProfilPage {
     nom: this.utilisateur()?.nom ?? '',
     photo_profil: this.photo(),
   }));
+
+  /** Date d'inscription dans la langue affichée (mois en arabe ou en français). */
+  protected readonly dateInscription = computed(() => {
+    const iso = this.utilisateur()?.date_inscription;
+    if (!iso) return null;
+    const date = new Date(iso.slice(0, 10) + 'T12:00:00');
+    return new Intl.DateTimeFormat(this.langue.estArabe() ? 'ar' : 'fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date);
+  });
 
   protected readonly motDePasseMin = MOT_DE_PASSE_MIN;
   protected readonly messageErreurChamp = messageErreurChamp;
@@ -131,6 +143,8 @@ export class ProfilPage {
     const body: ProfilUpdate = {
       prenom: v.prenom.trim(),
       nom: v.nom.trim(),
+      nom_ar: v.nom_ar.trim() || null,
+      prenom_ar: v.prenom_ar.trim() || null,
       telephone: v.telephone.trim() || null,
       photo_profil: this.photo(),
       ...(v.mot_de_passe
@@ -148,7 +162,13 @@ export class ProfilPage {
       .subscribe({
         next: (u) => {
           this.auth.majUtilisateur(u);
-          this.form.reset({ prenom: u.prenom, nom: u.nom, telephone: u.telephone ?? '' });
+          this.form.reset({
+            prenom: u.prenom,
+            prenom_ar: u.prenom_ar ?? '',
+            nom: u.nom,
+            nom_ar: u.nom_ar ?? '',
+            telephone: u.telephone ?? '',
+          });
           this.photoModifiee.set(false);
           this.notifications.succes(
             v.mot_de_passe ? traduire('Profil et mot de passe mis à jour.') : traduire('Profil mis à jour.'),

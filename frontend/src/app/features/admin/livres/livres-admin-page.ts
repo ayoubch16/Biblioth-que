@@ -1,4 +1,5 @@
 import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -41,7 +42,7 @@ const TAILLE_PAGE = 10;
 /** Admin · Livres : tableau trié, filtré et paginé côté serveur ; ajout, modification, suppression. */
 @Component({
   selector: 'app-livres-admin-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     ReactiveFormsModule,
     RouterLink,
     MatTableModule,

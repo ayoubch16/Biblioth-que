@@ -1,4 +1,5 @@
 import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -54,7 +55,7 @@ function codeSuivant(idLivre: number, existants: readonly Exemplaire[]): string 
 /** Admin · Exemplaires d'un livre : ajout, changement d'état et de statut. */
 @Component({
   selector: 'app-exemplaires-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     PlurielPipe,
     ReactiveFormsModule,
     RouterLink,

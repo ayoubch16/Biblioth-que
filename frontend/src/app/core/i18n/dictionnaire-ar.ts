@@ -17,8 +17,8 @@ export const DICTIONNAIRE_AR: Record<string, string> = {
   'Trouver un livre': 'ابحث عن كتاب',
   'Recherchez parmi les ouvrages de la bibliothèque et vérifiez leur disponibilité.':
     'ابحث بين كتب المكتبة وتحقّق من توفّرها.',
-  'Rechercher un titre, un auteur ou un ISBN': 'ابحث عن عنوان أو مؤلف أو رقم ISBN',
-  'Titre, auteur, ISBN…': 'العنوان، المؤلف، ISBN…',
+  'Rechercher un titre, un auteur ou un ISBN': 'ابحث عن عنوان أو مؤلف أو ردمك',
+  'Titre, auteur, ISBN…': 'العنوان، المؤلف، ردمك…',
   'Effacer la recherche': 'مسح البحث',
   Filtres: 'المرشّحات',
   'Trier par': 'ترتيب حسب',

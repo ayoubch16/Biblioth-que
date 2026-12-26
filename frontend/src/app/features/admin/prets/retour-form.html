@@ -45,7 +45,7 @@
       @let echeance = echeanceEmprunt(e);
       <div class="apercu apercu--detail">
         <div class="bib-cell">
-          <span class="bib-cell__main">{{ e.livre.titre }}</span>
+          <span class="bib-cell__main">{{ (e.livre | titreLivre) }}</span>
           <span class="bib-cell__sub">
             Emprunté par {{ e.utilisateur.prenom }} {{ e.utilisateur.nom }}
           </span>

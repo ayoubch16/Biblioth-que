@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -29,7 +30,7 @@ const ETAPES: StatutCommande[] = ['en_attente', 'payee', 'expediee', 'livree'];
 /** Détail d'une commande : suivi par étapes, lignes (prix au moment de l'achat), total. */
 @Component({
   selector: 'app-commande-detail-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     RouterLink,
     DatePipe,
     MatButton,

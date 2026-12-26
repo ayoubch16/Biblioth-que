@@ -69,7 +69,7 @@
           <ul class="articles">
             @for (l of c.lignes.slice(0, LIGNES_VISIBLES); track l.id_livre) {
               <li>
-                <span class="bib-num">{{ l.quantite }} ×</span> {{ l.livre.titre }}
+                <span class="bib-num">{{ l.quantite }} ×</span> {{ (l.livre | titreLivre) }}
               </li>
             }
             @if (c.lignes.length > LIGNES_VISIBLES) {

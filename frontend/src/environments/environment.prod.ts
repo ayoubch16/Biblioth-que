@@ -5,7 +5,7 @@ export const environment = {
   production: true,
   useMock: false,
   apiUrl: '/api',
-  backendUrl: 'https://biblio-e5d1f12b.fastapicloud.dev',
+  backendUrl: 'https://biblio-2fbe2181.fastapicloud.dev',
   iaUrl: '/biblio/ia',
   iaModele: 'gemini-flash-lite-latest',
 };

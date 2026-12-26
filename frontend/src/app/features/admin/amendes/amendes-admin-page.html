@@ -79,7 +79,7 @@
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Emprunt') }}</th>
         <td mat-cell *matCellDef="let a; table: page.items" data-label="Emprunt">
           <div class="bib-cell">
-            <span class="bib-cell__main">{{ a.emprunt.livre.titre }}</span>
+            <span class="bib-cell__main">{{ (a.emprunt.livre | titreLivre) }}</span>
             <span class="bib-cell__sub bib-num">{{ a.emprunt.code_barre }}</span>
           </div>
         </td>

@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -16,7 +17,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
 /** « Mes commandes » : liste des achats, du plus récent au plus ancien. */
 @Component({
   selector: 'app-commandes-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     RouterLink,
     DatePipe,
     MatButton,
@@ -53,7 +54,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
               </div>
               <p class="commande__titres">
                 @for (l of c.lignes; track l.id_livre; let last = $last) {
-                  {{ l.livre.titre }}
+                  {{ (l.livre | titreLivre) }}
                   @if (l.quantite > 1) {
                     ×{{ l.quantite }}
                   }
@@ -65,7 +66,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
               <div class="commande__pied">
                 <span class="bib-muted">{{ c.date_commande | date: 'd MMMM y à HH:mm' }}</span>
                 <span class="commande__total">{{ c.montant_total | prix }}</span>
-                <mat-icon class="commande__fleche" aria-hidden="true">chevron_right</mat-icon>
+                <mat-icon class="commande__fleche bib-sens-rtl" aria-hidden="true">chevron_right</mat-icon>
               </div>
             </a>
           </li>

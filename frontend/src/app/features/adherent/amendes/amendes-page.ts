@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -17,7 +18,7 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
 /** « Mes amendes » : montant dû, détail par emprunt en retard. */
 @Component({
   selector: 'app-amendes-page',
-  imports: [DatePipe, MatButton, MatIcon, StatusBadge, EmptyState, ListSkeleton, PrixPipe],
+  imports: [TitreLivrePipe, DatePipe, MatButton, MatIcon, StatusBadge, EmptyState, ListSkeleton, PrixPipe],
   template: `
     <header class="bib-page-header">
       <h1>{{ langue.t('Mes amendes') }}</h1>
@@ -55,7 +56,7 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
           @for (a of amendes.value(); track a.id_amende) {
             <li class="amende" [class.is-payee]="a.payee">
               <div class="amende__infos">
-                <h3 class="amende__titre">{{ a.emprunt.livre.titre }}</h3>
+                <h3 class="amende__titre">{{ (a.emprunt.livre | titreLivre) }}</h3>
                 <p class="amende__detail">
                   Retour prévu le {{ a.emprunt.date_retour_prevue | date: 'd MMM y' }}
                   @if (a.emprunt.date_retour_effective; as rendu) {

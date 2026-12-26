@@ -120,7 +120,7 @@
       <div class="apercu">
         <mat-icon aria-hidden="true">menu_book</mat-icon>
         <span class="bib-cell">
-          <span class="bib-cell__main">{{ x.livre.titre }}</span>
+          <span class="bib-cell__main">{{ (x.livre | titreLivre) }}</span>
           <span class="bib-cell__sub">
             {{ x.livre.auteurs | auteurs }} · {{ ETAT_EXEMPLAIRE[x.etat].libelle }}
           </span>

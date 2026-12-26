@@ -61,12 +61,12 @@
           <app-book-cover
             class="ligne__cover"
             taille="sm"
-            [titre]="l.livre.titre"
+            [titre]="(l.livre | titreLivre)"
             [idCategorie]="l.livre.id_categorie"
           />
           <div>
             <a class="ligne__titre" [routerLink]="['/catalogue', l.id_livre]">{{
-              l.livre.titre
+              (l.livre | titreLivre)
             }}</a>
             <p class="bib-muted ligne__auteurs">{{ l.livre.auteurs | auteurs }}</p>
           </div>

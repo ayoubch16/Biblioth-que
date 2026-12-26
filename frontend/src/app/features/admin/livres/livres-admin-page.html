@@ -52,11 +52,11 @@
             <app-book-cover
               class="livre__cover"
               taille="sm"
-              [titre]="l.titre"
+              [titre]="(l | titreLivre)"
               [idCategorie]="l.id_categorie"
             />
             <div>
-              <a class="livre__titre" [routerLink]="['/catalogue', l.id_livre]">{{ l.titre }}</a>
+              <a class="livre__titre" [routerLink]="['/catalogue', l.id_livre]">{{ (l | titreLivre) }}</a>
               <span class="livre__auteurs">{{ l.auteurs | auteurs }}</span>
             </div>
           </div>
@@ -120,7 +120,7 @@
             mat-icon-button
             type="button"
             [matMenuTriggerFor]="menu"
-            [attr.aria-label]="'Actions pour ' + l.titre"
+            [attr.aria-label]="'Actions pour ' + (l | titreLivre)"
           >
             <mat-icon>more_vert</mat-icon>
           </button>

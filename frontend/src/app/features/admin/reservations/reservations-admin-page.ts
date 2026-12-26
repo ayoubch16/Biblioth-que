@@ -1,4 +1,5 @@
 import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -43,7 +44,7 @@ const cle = (r: Pick<Reservation, 'id_utilisateur' | 'id_livre'>) =>
  */
 @Component({
   selector: 'app-reservations-admin-page',
-  imports: [
+  imports: [TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

@@ -141,7 +141,7 @@
           <th mat-header-cell *matHeaderCellDef>{{ langue.t('Livre') }}</th>
           <td mat-cell *matCellDef="let x; table: items" data-label="Livre">
             <div class="bib-cell">
-              <span class="bib-cell__main">{{ x.livre.titre }}</span>
+              <span class="bib-cell__main">{{ (x.livre | titreLivre) }}</span>
               <span class="bib-cell__sub">{{ x.livre.auteurs.join(', ') }}</span>
             </div>
           </td>
@@ -168,7 +168,7 @@
               mat-icon-button
               [matTooltip]="langue.t('Gérer les exemplaires de ce livre')"
               [routerLink]="['/admin/livres', x.id_livre, 'exemplaires']"
-              [attr.aria-label]="'Gérer les exemplaires de ' + x.livre.titre"
+              [attr.aria-label]="'Gérer les exemplaires de ' + (x.livre | titreLivre)"
             >
               <mat-icon>edit_note</mat-icon>
             </a>

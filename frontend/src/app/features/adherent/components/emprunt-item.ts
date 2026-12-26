@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -12,18 +13,18 @@ import { amendeEstimee, echeanceEmprunt } from '../../../shared/utils/emprunts';
 /** Ligne d'emprunt (tableau de bord et page « Mes emprunts »). Retard mis en évidence. */
 @Component({
   selector: 'app-emprunt-item',
-  imports: [RouterLink, DatePipe, BookCover, StatusBadge, AuteursPipe, PrixPipe],
+  imports: [TitreLivrePipe, RouterLink, DatePipe, BookCover, StatusBadge, AuteursPipe, PrixPipe],
   template: `
     <article class="item" [class.is-retard]="emprunt().en_retard">
       <app-book-cover
         class="item__cover"
         taille="sm"
-        [titre]="emprunt().livre.titre"
+        [titre]="(emprunt().livre | titreLivre)"
         [idCategorie]="emprunt().livre.id_categorie"
       />
       <div class="item__corps">
         <h3 class="item__titre">
-          <a [routerLink]="['/catalogue', emprunt().livre.id_livre]">{{ emprunt().livre.titre }}</a>
+          <a [routerLink]="['/catalogue', emprunt().livre.id_livre]">{{ (emprunt().livre | titreLivre) }}</a>
         </h3>
         <p class="item__auteurs">{{ emprunt().livre.auteurs | auteurs }}</p>
         <p class="item__dates">
