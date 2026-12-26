@@ -47,7 +47,7 @@
         <div class="bib-cell">
           <span class="bib-cell__main">{{ (e.livre | titreLivre) }}</span>
           <span class="bib-cell__sub">
-            Emprunté par {{ e.utilisateur.prenom }} {{ e.utilisateur.nom }}
+            Emprunté par {{ e.utilisateur | nomComplet }}
           </span>
         </div>
         <dl class="apercu__dl">

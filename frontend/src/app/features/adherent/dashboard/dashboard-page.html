@@ -1,6 +1,6 @@
 <header class="bib-page-header">
   <p class="bib-eyebrow">{{ dateDuJour }}</p>
-  <h1>Bonjour {{ auth.utilisateur()?.prenom }}</h1>
+  <h1>{{ langue.f('Bonjour {prenom} !', { prenom: langue.nom(auth.utilisateur()?.prenom ?? '', auth.utilisateur()?.prenom_ar) }) }}</h1>
   <p>{{ langue.t('Voici l’essentiel de votre activité à la bibliothèque.') }}</p>
 </header>
 

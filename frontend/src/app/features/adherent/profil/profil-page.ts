@@ -1,4 +1,5 @@
 import { traduire } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
@@ -45,7 +46,7 @@ function actuelSiNouveau(group: AbstractControl): ValidationErrors | null {
 /** « Mon profil » : informations personnelles, photo et mot de passe. */
 @Component({
   selector: 'app-profil-page',
-  imports: [
+  imports: [NomCompletPipe, 
     ReactiveFormsModule,
     MatFormField,
     MatLabel,

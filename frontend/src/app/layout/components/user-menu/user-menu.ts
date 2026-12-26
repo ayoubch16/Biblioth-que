@@ -1,5 +1,6 @@
 import { LangueService } from '../../../core/i18n/langue.service';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -10,26 +11,26 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
 /** Avatar de l'utilisateur connecté + menu (espace, profil, déconnexion). */
 @Component({
   selector: 'app-user-menu',
-  imports: [Avatar, MatMenu, MatMenuItem, MatMenuTrigger, MatIcon, MatDivider, RouterLink],
+  imports: [NomCompletPipe, Avatar, MatMenu, MatMenuItem, MatMenuTrigger, MatIcon, MatDivider, RouterLink],
   template: `
     @if (auth.utilisateur(); as u) {
       <button type="button" class="trigger" [matMenuTriggerFor]="menu">
         <!-- Nom accessible par le contenu (et non aria-label) : les initiales sont décoratives -->
-        <span class="visually-hidden">Menu de {{ u.prenom }} {{ u.nom }}</span>
+        <span class="visually-hidden">Menu de {{ u | nomComplet }}</span>
         <app-avatar [personne]="u" [taille]="36" />
       </button>
 
       <mat-menu #menu="matMenu" xPosition="before">
         <div class="user-menu__contenu">
         <div class="entete">
-          <strong>{{ u.prenom }} {{ u.nom }}</strong>
+          <strong>{{ u | nomComplet }}</strong>
           <span class="entete__email">{{ u.email }}</span>
-          <span class="entete__role">{{ auth.estAdmin() ? 'Administrateur' : 'Adhérent' }}</span>
+          <span class="entete__role">{{ langue.t(auth.estAdmin() ? 'Administrateur' : 'Adhérent') }}</span>
         </div>
         <mat-divider />
         <a mat-menu-item [routerLink]="auth.accueil()">
           <mat-icon>{{ auth.estAdmin() ? 'admin_panel_settings' : 'space_dashboard' }}</mat-icon>
-          <span>{{ libelleEspace() }}</span>
+          <span>{{ langue.t(auth.estAdmin() ? 'Administration' : 'Mon espace') }}</span>
         </a>
         <a mat-menu-item [routerLink]="auth.profil()">
           <mat-icon>person</mat-icon>
@@ -71,15 +72,7 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
     .trigger:hover {
       box-shadow: 0 0 0 3px var(--bib-color-primary-soft);
     }
-    /* Contenu du menu aligné à gauche, même en arabe (le panneau reste sous l’avatar). */
-    .user-menu__contenu {
-      direction: ltr;
-      text-align: left;
-    }
-    .user-menu__contenu [mat-menu-item] {
-      text-align: left;
-      justify-content: flex-start;
-    }
+    /* Pas de direction forcée : en arabe, texte et icônes suivent le sens de la langue. */
     .entete {
       display: grid;
       gap: 2px;
@@ -106,7 +99,4 @@ import { Avatar } from '../../../shared/components/avatar/avatar';
 export class UserMenu {
   protected readonly langue = inject(LangueService);
   protected readonly auth = inject(AuthService);
-  protected readonly libelleEspace = computed(() =>
-    this.auth.estAdmin() ? 'Administration' : 'Mon espace',
-  );
 }

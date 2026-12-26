@@ -21,7 +21,7 @@ import { asBody } from '../mock/mock-utils';
 import { BackendClient, BackendError, erreur } from './backend-client';
 import { Snapshot, chargerSnapshot, versUtilisateur } from './backend-snapshot';
 import { TokensBackend, UtilisateurBackend } from './backend-types';
-import { ECRITURES, SANS_VALIDATION_MOCK, assurerPanier } from './backend-writes';
+import { ECRITURES, SANS_VALIDATION_MOCK, assurerPanier, modifierProfil } from './backend-writes';
 
 /** Durée pendant laquelle un snapshot est réutilisé entre deux lectures (ms). */
 const DUREE_CACHE = 5000;
@@ -139,6 +139,16 @@ async function traiter(
     cache.invalider();
     return cache.obtenir(req.connecte);
   };
+  // Profil : seul le compte est nécessaire ; le snapshot complet n'est pas rechargé.
+  const cleProfil = `${req.method} ${match.route.path}`;
+  if (cleProfil === `PUT ${API_PATHS.utilisateurs.moi}`) {
+    try {
+      return await modifierProfil(client, asBody(req.body ?? {}));
+    } finally {
+      cache.invalider();
+    }
+  }
+
   let snap = await cache.obtenir(req.connecte);
   // Le contrat crée le panier actif au premier accès.
   if (match.route.path.startsWith(API_PATHS.panier.panier))

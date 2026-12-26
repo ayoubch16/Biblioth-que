@@ -20,7 +20,7 @@
     <mat-select [value]="categorie()" (selectionChange)="changerCategorie($event.value)">
       <mat-option [value]="null">{{ langue.t('Toutes') }}</mat-option>
       @for (c of categories(); track c.id_categorie) {
-        <mat-option [value]="c.id_categorie">{{ c.nom }}</mat-option>
+        <mat-option [value]="c.id_categorie">{{ langue.nom(c.nom, c.nom_ar) }}</mat-option>
       }
     </mat-select>
   </mat-form-field>
@@ -73,7 +73,7 @@
       <ng-container matColumnDef="categorie">
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Catégorie') }}</th>
         <td mat-cell *matCellDef="let l; table: page.items" data-label="Catégorie">
-          {{ l.categorie?.nom ?? '—' }}
+          {{ l.categorie ? langue.nom(l.categorie.nom, l.categorie.nom_ar) : '—' }}
         </td>
       </ng-container>
 

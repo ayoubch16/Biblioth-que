@@ -561,6 +561,28 @@ const corpsProfil = (b: Body) => ({
   telephone: strOuNull(b, 'telephone'),
 });
 
+/**
+ * Profil de l'adhérent connecté : mot de passe (si fourni) puis fiche et photo.
+ * Ne lit que le compte : pas besoin du snapshot complet, donc enregistrer est rapide.
+ */
+export async function modifierProfil(client: BackendClient, body: Body): Promise<MockResponse> {
+  const nouveau = str(body, 'mot_de_passe');
+  // Le mot de passe d'abord : s'il est refusé, rien n'est modifié.
+  if (nouveau) {
+    const actuel =
+      typeof body['mot_de_passe_actuel'] === 'string' ? body['mot_de_passe_actuel'] : '';
+    if (!actuel)
+      throw erreur(400, 'Saisissez votre mot de passe actuel pour en choisir un nouveau.');
+    await client.post('/compte/changer-mot-de-passe', {
+      current_password: actuel,
+      new_password: nouveau,
+    });
+  }
+  const u = await client.patch<UtilisateurBackend>('/compte/moi', corpsProfil(body));
+  enregistrerPhoto(u.id_utilisateur, strOuNull(body, 'photo_profil'));
+  return ok(versUtilisateur(u));
+}
+
 const utilisateurs: Record<string, Ecriture> = {
   /** Le backend génère un mot de passe temporaire, à changer à la première connexion. */
   [`POST ${API_PATHS.utilisateurs.liste}`]: async (ctx) => {
@@ -610,23 +632,7 @@ const utilisateurs: Record<string, Ecriture> = {
       ),
     ),
 
-  [`PUT ${API_PATHS.utilisateurs.moi}`]: async (ctx) => {
-    const nouveau = str(ctx.body, 'mot_de_passe');
-    // Le mot de passe d'abord : s'il est refusé, rien n'est modifié.
-    if (nouveau) {
-      const actuel =
-        typeof ctx.body['mot_de_passe_actuel'] === 'string' ? ctx.body['mot_de_passe_actuel'] : '';
-      if (!actuel)
-        throw erreur(400, 'Saisissez votre mot de passe actuel pour en choisir un nouveau.');
-      await ctx.client.post('/compte/changer-mot-de-passe', {
-        current_password: actuel,
-        new_password: nouveau,
-      });
-    }
-    const u = await ctx.client.patch<UtilisateurBackend>('/compte/moi', corpsProfil(ctx.body));
-    enregistrerPhoto(u.id_utilisateur, strOuNull(ctx.body, 'photo_profil'));
-    return ok(versUtilisateur(u));
-  },
+  [`PUT ${API_PATHS.utilisateurs.moi}`]: (ctx) => modifierProfil(ctx.client, ctx.body),
 };
 
 /** Toutes les écritures, par « MÉTHODE chemin-du-contrat ». */

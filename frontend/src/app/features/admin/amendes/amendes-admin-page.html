@@ -68,7 +68,7 @@
           <div class="personne">
             <app-avatar [personne]="a.utilisateur" [taille]="32" />
             <div class="bib-cell">
-              <span class="bib-cell__main">{{ a.utilisateur.prenom }} {{ a.utilisateur.nom }}</span>
+              <span class="bib-cell__main">{{ a.utilisateur | nomComplet }}</span>
               <span class="bib-cell__sub">{{ a.utilisateur.email }}</span>
             </div>
           </div>

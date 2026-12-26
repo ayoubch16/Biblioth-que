@@ -43,7 +43,7 @@
             <span class="option-adherent">
               <app-avatar [personne]="u" [taille]="28" />
               <span class="bib-cell">
-                <span class="bib-cell__main">{{ u.prenom }} {{ u.nom }}</span>
+                <span class="bib-cell__main">{{ u | nomComplet }}</span>
                 <span class="bib-cell__sub">{{ u.actif ? u.email : 'Compte désactivé' }}</span>
               </span>
             </span>

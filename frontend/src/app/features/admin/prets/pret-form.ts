@@ -1,4 +1,5 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { formatDate } from '@angular/common';
@@ -81,7 +82,7 @@ function blocage(x: Exemplaire): string | null {
  */
 @Component({
   selector: 'app-pret-form',
-  imports: [TitreLivrePipe, 
+  imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
     MatFormField,
     MatLabel,

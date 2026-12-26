@@ -1,22 +1,23 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { traduire, traduireAvec } from '../../core/i18n/langue.service';
 
 /** Message d'erreur en français pour le premier problème d'un champ de formulaire. */
 export function messageErreurChamp(control: AbstractControl | null): string {
   const e = control?.errors;
   if (!e) return '';
-  if (e['required']) return 'Ce champ est obligatoire';
-  if (e['email']) return 'Adresse e-mail invalide';
+  if (e['required']) return traduire('Ce champ est obligatoire');
+  if (e['email']) return traduire('Adresse e-mail invalide');
   if (e['minlength']) {
-    return `Au moins ${(e['minlength'] as { requiredLength: number }).requiredLength} caractères`;
+    return traduireAvec('Au moins {n} caractères', { n: (e['minlength'] as { requiredLength: number }).requiredLength });
   }
   if (e['maxlength']) {
-    return `Au plus ${(e['maxlength'] as { requiredLength: number }).requiredLength} caractères`;
+    return traduireAvec('Au plus {n} caractères', { n: (e['maxlength'] as { requiredLength: number }).requiredLength });
   }
-  if (e['min']) return `Valeur minimale : ${(e['min'] as { min: number }).min}`;
-  if (e['max']) return `Valeur maximale : ${(e['max'] as { max: number }).max}`;
-  if (e['pattern']) return 'Format invalide';
-  if (e['motsDePasseDifferents']) return 'Les mots de passe ne correspondent pas';
-  return 'Valeur invalide';
+  if (e['min']) return traduireAvec('Valeur minimale : {min}', { min: (e['min'] as { min: number }).min });
+  if (e['max']) return traduireAvec('Valeur maximale : {max}', { max: (e['max'] as { max: number }).max });
+  if (e['pattern']) return traduire('Format invalide');
+  if (e['motsDePasseDifferents']) return traduire('Les mots de passe ne correspondent pas');
+  return traduire('Valeur invalide');
 }
 
 /**

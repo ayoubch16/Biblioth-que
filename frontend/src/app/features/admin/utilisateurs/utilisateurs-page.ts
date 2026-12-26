@@ -1,4 +1,5 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
 import {
@@ -40,7 +41,7 @@ const TAILLE_PAGE = 10;
 /** Admin · Utilisateurs : liste filtrée, création, modification, activation / désactivation. */
 @Component({
   selector: 'app-utilisateurs-page',
-  imports: [
+  imports: [NomCompletPipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

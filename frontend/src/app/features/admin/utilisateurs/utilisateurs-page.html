@@ -57,7 +57,7 @@
           <div class="personne" [class.is-inactif]="!u.actif">
             <app-avatar [personne]="u" [taille]="36" />
             <div>
-              <span class="personne__nom">{{ u.prenom }} {{ u.nom }}</span>
+              <span class="personne__nom">{{ u | nomComplet }}</span>
               <span class="personne__email">{{ u.email }}</span>
             </div>
           </div>

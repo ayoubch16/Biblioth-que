@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -42,7 +43,7 @@ const ANNEE_MAX = new Date().getFullYear() + 1;
 /** Création / modification d'un livre (choix multiple des auteurs). Se ferme avec le livre enregistré. */
 @Component({
   selector: 'app-livre-form-dialog',
-  imports: [
+  imports: [NomCompletPipe, 
     ReactiveFormsModule,
     MatDialogTitle,
     MatDialogContent,

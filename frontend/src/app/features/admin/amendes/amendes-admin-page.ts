@@ -1,4 +1,5 @@
 import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
@@ -34,7 +35,7 @@ const TAILLE_TOTAL = 1000;
 /** Admin · Amendes : suivi des retards facturés et encaissement. */
 @Component({
   selector: 'app-amendes-admin-page',
-  imports: [TitreLivrePipe, 
+  imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

@@ -1,4 +1,5 @@
 import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
@@ -44,7 +45,7 @@ const cle = (r: Pick<Reservation, 'id_utilisateur' | 'id_livre'>) =>
  */
 @Component({
   selector: 'app-reservations-admin-page',
-  imports: [TitreLivrePipe, 
+  imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

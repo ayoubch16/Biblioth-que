@@ -1,4 +1,5 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { DatePipe } from '@angular/common';
@@ -46,7 +47,7 @@ const ACTION_STATUT: Record<StatutCommande, { libelle: string; icone: string }> 
  */
 @Component({
   selector: 'app-commandes-admin-page',
-  imports: [TitreLivrePipe, 
+  imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     MatTableModule,

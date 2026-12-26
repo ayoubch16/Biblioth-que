@@ -30,7 +30,7 @@ import { StatusBadge } from '../status-badge/status-badge';
         <h3 class="card__titre">{{ langue.nom(livre().titre, livre().titre_ar) }}</h3>
         <p class="card__auteurs">{{ livre().auteurs | auteurs }}</p>
         @if (vue() === 'ligne' && livre().description) {
-          <p class="card__description">{{ livre().description }}</p>
+          <p class="card__description">{{ langue.nom(livre().description ?? '', livre().description_ar) }}</p>
         }
         <div class="card__meta">
           @if (livre().nb_exemplaires_disponibles === null) {

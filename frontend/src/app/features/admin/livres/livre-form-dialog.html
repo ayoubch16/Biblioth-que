@@ -31,7 +31,7 @@
         <mat-label>{{ langue.t('Auteurs') }}</mat-label>
         <mat-select formControlName="auteurs" multiple>
           @for (a of auteurs(); track a.id_auteur) {
-            <mat-option [value]="a.id_auteur">{{ a.prenom }} {{ a.nom }}</mat-option>
+            <mat-option [value]="a.id_auteur">{{ a | nomComplet }}</mat-option>
           }
         </mat-select>
         <mat-hint>{{ langue.t('Au moins un auteur') }}</mat-hint>
@@ -43,7 +43,7 @@
         <mat-select formControlName="id_categorie">
           <mat-option [value]="null">{{ langue.t('Aucune') }}</mat-option>
           @for (c of categories(); track c.id_categorie) {
-            <mat-option [value]="c.id_categorie">{{ c.nom }}</mat-option>
+            <mat-option [value]="c.id_categorie">{{ langue.nom(c.nom, c.nom_ar) }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
@@ -53,7 +53,7 @@
         <mat-select formControlName="id_editeur">
           <mat-option [value]="null">{{ langue.t('Aucun') }}</mat-option>
           @for (e of editeurs(); track e.id_editeur) {
-            <mat-option [value]="e.id_editeur">{{ e.nom }}</mat-option>
+            <mat-option [value]="e.id_editeur">{{ langue.nom(e.nom, e.nom_ar) }}</mat-option>
           }
         </mat-select>
       </mat-form-field>

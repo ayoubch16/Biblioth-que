@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { DatePipe } from '@angular/common';
 import {
@@ -33,7 +34,7 @@ import { amendeEstimee, echeanceEmprunt, messageRetour } from '../../../shared/u
  */
 @Component({
   selector: 'app-retour-form',
-  imports: [TitreLivrePipe, 
+  imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
     DatePipe,
     RouterLink,
