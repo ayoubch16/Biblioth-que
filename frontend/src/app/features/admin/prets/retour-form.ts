@@ -1,7 +1,7 @@
 import { LangueService } from '../../../core/i18n/langue.service';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -36,7 +36,7 @@ import { amendeEstimee, echeanceEmprunt, messageRetour } from '../../../shared/u
   selector: 'app-retour-form',
   imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
-    DatePipe,
+    DateLanguePipe,
     RouterLink,
     MatFormField,
     MatLabel,

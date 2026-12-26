@@ -1,6 +1,6 @@
 import { LangueService } from '../../../core/i18n/langue.service';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Emprunt } from '../../../core/models';
@@ -13,7 +13,7 @@ import { amendeEstimee, echeanceEmprunt } from '../../../shared/utils/emprunts';
 /** Ligne d'emprunt (tableau de bord et page « Mes emprunts »). Retard mis en évidence. */
 @Component({
   selector: 'app-emprunt-item',
-  imports: [TitreLivrePipe, RouterLink, DatePipe, BookCover, StatusBadge, AuteursPipe, PrixPipe],
+  imports: [TitreLivrePipe, RouterLink, DateLanguePipe, BookCover, StatusBadge, AuteursPipe, PrixPipe],
   template: `
     <article class="item" [class.is-retard]="emprunt().en_retard">
       <app-book-cover
@@ -28,11 +28,11 @@ import { amendeEstimee, echeanceEmprunt } from '../../../shared/utils/emprunts';
         </h3>
         <p class="item__auteurs">{{ emprunt().livre.auteurs | auteurs }}</p>
         <p class="item__dates">
-          Emprunté le {{ emprunt().date_emprunt | date: 'd MMM y' }} ·
+          {{ langue.t('Emprunté le') }} {{ emprunt().date_emprunt | dateLangue: 'd MMM y' }} ·
           @if (emprunt().date_retour_effective; as rendu) {
-            rendu le {{ rendu | date: 'd MMM y' }}
+            {{ langue.t('rendu le') }} {{ rendu | dateLangue: 'd MMM y' }}
           } @else {
-            retour prévu le <strong>{{ emprunt().date_retour_prevue | date: 'd MMM y' }}</strong>
+            {{ langue.t('retour prévu le') }} <strong>{{ emprunt().date_retour_prevue | dateLangue: 'd MMM y' }}</strong>
           }
           <span class="item__code">· {{ emprunt().code_barre }}</span>
         </p>

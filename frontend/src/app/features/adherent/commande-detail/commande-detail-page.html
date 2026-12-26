@@ -22,7 +22,7 @@
   <header class="bib-page-header entete">
     <div>
       <h1>{{ langue.f('Commande n° {id}', { id: c.id_commande }) }}</h1>
-      <p>{{ langue.t('Passée le') }} {{ c.date_commande | date: 'EEEE d MMMM y à HH:mm' }}</p>
+      <p>{{ langue.t('Passée le') }} {{ c.date_commande | dateLangue: 'EEEE d MMMM y à HH:mm' }}</p>
     </div>
     <app-status-badge [info]="statuts[c.statut]" />
   </header>

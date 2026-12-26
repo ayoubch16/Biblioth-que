@@ -1,6 +1,6 @@
 import { LangueService } from '../../../core/i18n/langue.service';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -32,7 +32,7 @@ const ETAPES: StatutCommande[] = ['en_attente', 'payee', 'expediee', 'livree'];
   selector: 'app-commande-detail-page',
   imports: [TitreLivrePipe, 
     RouterLink,
-    DatePipe,
+    DateLanguePipe,
     MatButton,
     MatIcon,
     BookCover,

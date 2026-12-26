@@ -1,6 +1,7 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { formatPrix } from '../../../shared/pipes/prix.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
@@ -18,12 +19,12 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
 /** « Mes amendes » : montant dû, détail par emprunt en retard. */
 @Component({
   selector: 'app-amendes-page',
-  imports: [TitreLivrePipe, DatePipe, MatButton, MatIcon, StatusBadge, EmptyState, ListSkeleton, PrixPipe],
+  imports: [TitreLivrePipe, DateLanguePipe, MatButton, MatIcon, StatusBadge, EmptyState, ListSkeleton, PrixPipe],
   template: `
     <header class="bib-page-header">
       <h1>{{ langue.t('Mes amendes') }}</h1>
       <p>
-        Chaque jour de retard est facturé {{ amendeJour | prix }}. Le règlement se fait à l’accueil.
+        {{ langue.f('Chaque jour de retard est facturé {amende}. Le règlement se fait à l’accueil.', { amende: prix(amendeJour) }) }}
       </p>
     </header>
 
@@ -42,10 +43,10 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
         <mat-icon aria-hidden="true">{{ du() > 0 ? 'payments' : 'verified' }}</mat-icon>
         <p>
           @if (du() > 0) {
-            <strong>{{ du() | prix }}</strong> à régler ({{ pluriel(nbImpayees(), 'amende') }}).
-            Présentez-vous à l’accueil de la bibliothèque.
+            <strong>{{ du() | prix }}</strong> {{ langue.t('à régler') }} ({{ pluriel(nbImpayees(), 'amende') }}).
+            {{ langue.t('Présentez-vous à l’accueil de la bibliothèque.') }}
           } @else {
-            Vous n’avez aucune amende à régler. Merci de votre ponctualité !
+            {{ langue.t('Vous n’avez aucune amende à régler. Merci de votre ponctualité !') }}
           }
         </p>
       </div>
@@ -58,10 +59,9 @@ import { joursEntre, pluriel } from '../../../shared/utils/dates';
               <div class="amende__infos">
                 <h3 class="amende__titre">{{ (a.emprunt.livre | titreLivre) }}</h3>
                 <p class="amende__detail">
-                  Retour prévu le {{ a.emprunt.date_retour_prevue | date: 'd MMM y' }}
+                  {{ langue.t('Retour prévu le') }} {{ a.emprunt.date_retour_prevue | dateLangue: 'd MMM y' }}
                   @if (a.emprunt.date_retour_effective; as rendu) {
-                    · rendu le {{ rendu | date: 'd MMM y' }} ({{ pluriel(retard(a), 'jour') }} de
-                    retard)
+                    · {{ langue.t('rendu le') }} {{ rendu | dateLangue: 'd MMM y' }} ({{ pluriel(retard(a), 'jour') }} {{ langue.t('de retard') }})
                   }
                 </p>
               </div>
@@ -141,6 +141,7 @@ export class AmendesPage {
   protected readonly du = computed(() => this.impayees().reduce((s, a) => s + a.montant, 0));
 
   protected readonly amendeJour = AMENDE_PAR_JOUR;
+  protected readonly prix = formatPrix;
   protected readonly pluriel = pluriel;
 
   protected retard(a: Amende): number {

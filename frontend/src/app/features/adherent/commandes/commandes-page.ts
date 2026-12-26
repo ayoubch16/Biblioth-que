@@ -1,6 +1,6 @@
 import { LangueService } from '../../../core/i18n/langue.service';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
@@ -19,7 +19,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
   selector: 'app-commandes-page',
   imports: [TitreLivrePipe, 
     RouterLink,
-    DatePipe,
+    DateLanguePipe,
     MatButton,
     MatIcon,
     StatusBadge,
@@ -49,7 +49,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
           <li>
             <a class="commande" [routerLink]="[c.id_commande]">
               <div class="commande__entete">
-                <span class="commande__numero">Commande n° {{ c.id_commande }}</span>
+                <span class="commande__numero">{{ langue.f('Commande n° {id}', { id: c.id_commande }) }}</span>
                 <app-status-badge [info]="statuts[c.statut]" />
               </div>
               <p class="commande__titres">
@@ -64,7 +64,7 @@ import { STATUT_COMMANDE } from '../../../shared/utils/statuts';
                 }
               </p>
               <div class="commande__pied">
-                <span class="bib-muted">{{ c.date_commande | date: 'd MMMM y à HH:mm' }}</span>
+                <span class="bib-muted">{{ c.date_commande | dateLangue: 'd MMMM y à HH:mm' }}</span>
                 <span class="commande__total">{{ c.montant_total | prix }}</span>
                 <mat-icon class="commande__fleche bib-sens-rtl" aria-hidden="true">chevron_right</mat-icon>
               </div>

@@ -1,7 +1,8 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { nomComplet } from '../../../shared/pipes/nom-complet.pipe';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -43,7 +44,7 @@ const TAILLE_PAGE = 10;
   selector: 'app-utilisateurs-page',
   imports: [NomCompletPipe, 
     ReactiveFormsModule,
-    DatePipe,
+    DateLanguePipe,
     MatTableModule,
     TypedCellDef,
     MatPaginator,
@@ -146,7 +147,7 @@ export class UtilisateursPage {
         if (u.mot_de_passe_temporaire) {
           // Vrai backend : le mot de passe est généré par le serveur et affiché une seule fois.
           this.notifications.important(
-            `Compte de ${u.prenom} ${u.nom} créé. Mot de passe temporaire à lui communiquer : ${u.mot_de_passe_temporaire}`,
+            traduireAvec('Compte de {nom} créé. Mot de passe temporaire à lui communiquer : {mdp}', { nom: nomComplet(u), mdp: u.mot_de_passe_temporaire }),
           );
         } else {
           this.notifications.succes(
@@ -166,8 +167,8 @@ export class UtilisateursPage {
       .confirmer({
         titre: desactiver ? traduire('Désactiver ce compte ?') : traduire('Réactiver ce compte ?'),
         message: desactiver
-          ? `${u.prenom} ${u.nom} ne pourra plus se connecter ni emprunter. L’historique est conservé.`
-          : `${u.prenom} ${u.nom} pourra de nouveau se connecter et emprunter.`,
+          ? traduireAvec('{nom} ne pourra plus se connecter ni emprunter. L’historique est conservé.', { nom: nomComplet(u) })
+          : traduireAvec('{nom} pourra de nouveau se connecter et emprunter.', { nom: nomComplet(u) }),
         confirmer: desactiver ? traduire('Désactiver') : traduire('Réactiver'),
         danger: desactiver,
       })

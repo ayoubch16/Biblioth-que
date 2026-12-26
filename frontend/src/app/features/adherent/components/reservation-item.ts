@@ -1,6 +1,6 @@
 import { LangueService } from '../../../core/i18n/langue.service';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -20,7 +20,7 @@ const AIDE: Partial<Record<Reservation['statut'], string>> = {
 /** Ligne de réservation (composant de présentation) ; émet la demande d'annulation. */
 @Component({
   selector: 'app-reservation-item',
-  imports: [TitreLivrePipe, RouterLink, DatePipe, MatButton, MatIcon, BookCover, StatusBadge, AuteursPipe],
+  imports: [TitreLivrePipe, RouterLink, DateLanguePipe, MatButton, MatIcon, BookCover, StatusBadge, AuteursPipe],
   template: `
     @let r = reservation();
     <article class="resa" [attr.data-statut]="r.statut">
@@ -35,7 +35,7 @@ const AIDE: Partial<Record<Reservation['statut'], string>> = {
           <a [routerLink]="['/catalogue', r.livre.id_livre]">{{ (r.livre | titreLivre) }}</a>
         </h3>
         <p class="resa__meta">
-          {{ r.livre.auteurs | auteurs }} · réservé le {{ r.date_reservation | date: 'd MMM y' }}
+          {{ r.livre.auteurs | auteurs }} · {{ langue.t('réservé le') }} {{ r.date_reservation | dateLangue: 'd MMM y' }}
         </p>
         @if (aide(); as texte) {
           <p class="resa__aide">{{ texte }}</p>

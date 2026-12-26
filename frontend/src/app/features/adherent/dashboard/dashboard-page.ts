@@ -98,9 +98,11 @@ export class DashboardPage {
   protected readonly pluriel = pluriel;
 
   /** Date du jour en toutes lettres, ex. « mercredi 9 décembre ». */
-  protected readonly dateDuJour = new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  }).format(new Date());
+  protected readonly dateDuJour = computed(() =>
+    new Intl.DateTimeFormat(this.langue.estArabe() ? 'ar' : 'fr-FR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    }).format(new Date()),
+  );
 }

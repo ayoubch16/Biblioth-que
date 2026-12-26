@@ -87,7 +87,7 @@
           data-label="Emprunté le"
           class="bib-num"
         >
-          {{ e.date_emprunt | date: 'd MMM y' }}
+          {{ e.date_emprunt | dateLangue: 'd MMM y' }}
         </td>
       </ng-container>
 
@@ -95,7 +95,7 @@
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Échéance') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items" data-label="Échéance">
           <div class="bib-cell">
-            <span class="bib-num">{{ e.date_retour_prevue | date: 'd MMM y' }}</span>
+            <span class="bib-num">{{ e.date_retour_prevue | dateLangue: 'd MMM y' }}</span>
             <app-status-badge [info]="echeanceEmprunt(e)" />
             @if (e.en_retard) {
               <span class="bib-cell__sub">{{ langue.t('Amende estimée') }} : {{ amendeEstimee(e) | prix }}</span>
@@ -108,7 +108,7 @@
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Rendu le') }}</th>
         <td mat-cell *matCellDef="let e; table: page.items" data-label="Rendu le">
           <div class="bib-cell">
-            <span class="bib-num">{{ e.date_retour_effective | date: 'd MMM y' }}</span>
+            <span class="bib-num">{{ e.date_retour_effective | dateLangue: 'd MMM y' }}</span>
             <app-status-badge [info]="echeanceEmprunt(e)" />
           </div>
         </td>

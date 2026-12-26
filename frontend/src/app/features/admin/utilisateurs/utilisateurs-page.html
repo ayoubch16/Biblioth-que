@@ -85,7 +85,7 @@
       <ng-container matColumnDef="inscription">
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Inscrit le') }}</th>
         <td mat-cell *matCellDef="let u; table: page.items" data-label="Inscrit le" class="bib-num">
-          {{ u.date_inscription | date: 'd MMM y' }}
+          {{ u.date_inscription | dateLangue: 'd MMM y' }}
         </td>
       </ng-container>
 

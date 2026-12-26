@@ -76,10 +76,10 @@
               hideSingleSelectionIndicator
             >
               <mat-button-toggle value="achat" [disabled]="l.livre.prix_vente === null">
-                <mat-icon>shopping_bag</mat-icon> Achat
+                <mat-icon>shopping_bag</mat-icon> {{ langue.t('Achat') }}
               </mat-button-toggle>
               <mat-button-toggle value="reservation"
-                ><mat-icon>bookmark</mat-icon> Réservation</mat-button-toggle
+                ><mat-icon>bookmark</mat-icon> {{ langue.t('Réservation') }}</mat-button-toggle
               >
             </mat-button-toggle-group>
           </div>

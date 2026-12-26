@@ -17,7 +17,7 @@
   <app-list-skeleton [nombre]="3" />
 } @else {
   <section aria-labelledby="titre-actives">
-    <h2 id="titre-actives" class="section-titre">En cours ({{ actives().length }})</h2>
+    <h2 id="titre-actives" class="section-titre">{{ langue.f('En cours ({n})', { n: actives().length }) }}</h2>
     <ul class="bib-list">
       @for (r of actives(); track r.id_livre) {
         <li>

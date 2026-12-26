@@ -52,9 +52,9 @@
         </div>
         <dl class="apercu__dl">
           <dt>{{ langue.t('Emprunté le') }}</dt>
-          <dd>{{ e.date_emprunt | date: 'd MMM y' }}</dd>
+          <dd>{{ e.date_emprunt | dateLangue: 'd MMM y' }}</dd>
           <dt>{{ langue.t('Retour prévu') }}</dt>
-          <dd>{{ e.date_retour_prevue | date: 'd MMM y' }}</dd>
+          <dd>{{ e.date_retour_prevue | dateLangue: 'd MMM y' }}</dd>
         </dl>
         <div>
           <app-status-badge [info]="echeance" />

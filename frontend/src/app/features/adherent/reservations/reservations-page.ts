@@ -1,4 +1,5 @@
 import { LangueService } from '../../../core/i18n/langue.service';
+import { traduire } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -68,7 +69,7 @@ export class ReservationsPage {
       )
       .subscribe({
         next: () => {
-          this.notifications.succes('Réservation annulée.');
+          this.notifications.succes(traduire('Réservation annulée.'));
           this.reservations.reload();
         },
         error: () => undefined, // message affiché par l'errorInterceptor

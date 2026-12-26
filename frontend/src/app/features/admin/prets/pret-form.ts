@@ -1,14 +1,14 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { nomComplet } from '../../../shared/pipes/nom-complet.pipe';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
-import { formatDate } from '@angular/common';
+import { formaterDate } from '../../../shared/pipes/date-langue.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  LOCALE_ID,
   computed,
   inject,
   output,
@@ -119,7 +119,6 @@ export class PretForm {
   private readonly exemplaires = inject(ExemplaireService);
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly locale = inject(LOCALE_ID);
 
   /** Émis après chaque prêt enregistré (la page recharge sa liste). */
   readonly enregistre = output<Emprunt>();
@@ -194,7 +193,7 @@ export class PretForm {
   });
 
   protected readonly afficherAdherent = (u: Utilisateur | string | null): string =>
-    typeof u === 'string' ? u : u ? `${u.prenom} ${u.nom}` : '';
+    typeof u === 'string' ? u : u ? nomComplet(u) : '';
 
   // --- Exemplaire -----------------------------------------------------------------
   private readonly codeSaisi = toSignal(
@@ -261,7 +260,7 @@ export class PretForm {
       )
       .subscribe({
         next: (e) => {
-          const echeance = formatDate(e.date_retour_prevue, 'd MMMM', this.locale);
+          const echeance = formaterDate(e.date_retour_prevue, 'd MMMM');
           this.notifications.succes(
             traduireAvec('Prêt enregistré : « {titre} », à rendre le {echeance}.', { titre: e.livre.titre, echeance }),
           );

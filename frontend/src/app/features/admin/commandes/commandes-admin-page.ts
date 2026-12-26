@@ -1,8 +1,9 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { nomComplet } from '../../../shared/pipes/nom-complet.pipe';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -49,7 +50,7 @@ const ACTION_STATUT: Record<StatutCommande, { libelle: string; icone: string }> 
   selector: 'app-commandes-admin-page',
   imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
-    DatePipe,
+    DateLanguePipe,
     MatTableModule,
     TypedCellDef,
     MatPaginator,
@@ -128,8 +129,8 @@ export class CommandesAdminPage {
     const confirmation: Observable<boolean> =
       statut === 'annulee'
         ? this.confirm.confirmer({
-            titre: `Annuler la commande n° ${c.id_commande} ?`,
-            message: `Les livres de ${c.utilisateur.prenom} ${c.utilisateur.nom} seront remis en stock. Cette action est définitive.`,
+            titre: traduireAvec('Annuler la commande n° {id} ?', { id: c.id_commande }),
+            message: traduireAvec('Les livres de {nom} seront remis en stock. Cette action est définitive.', { nom: nomComplet(c.utilisateur) }),
             confirmer: 'Annuler la commande',
             annuler: 'Retour',
             danger: true,

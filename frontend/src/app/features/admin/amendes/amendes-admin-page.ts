@@ -1,7 +1,9 @@
 import { LangueService, traduire, traduireAvec } from '../../../core/i18n/langue.service';
+import { titreDuLivre } from '../../../shared/pipes/titre-livre.pipe';
+import { nomComplet } from '../../../shared/pipes/nom-complet.pipe';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
 import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
-import { DatePipe } from '@angular/common';
+import { DateLanguePipe } from '../../../shared/pipes/date-langue.pipe';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -37,7 +39,7 @@ const TAILLE_TOTAL = 1000;
   selector: 'app-amendes-admin-page',
   imports: [NomCompletPipe, TitreLivrePipe, 
     ReactiveFormsModule,
-    DatePipe,
+    DateLanguePipe,
     MatTableModule,
     TypedCellDef,
     MatPaginator,
@@ -127,7 +129,7 @@ export class AmendesAdminPage {
     this.confirm
       .confirmer({
         titre: 'Encaisser cette amende ?',
-        message: `${a.utilisateur.prenom} ${a.utilisateur.nom} règle ${formatPrix(a.montant)} pour le retard de « ${a.emprunt.livre.titre} ».`,
+        message: traduireAvec('{nom} règle {montant} pour le retard de « {titre} ».', { nom: nomComplet(a.utilisateur), montant: formatPrix(a.montant), titre: titreDuLivre(a.emprunt.livre) }),
         get confirmer() { return traduire('Marquer comme payée'); },
       })
       .pipe(

@@ -63,7 +63,7 @@
         <th mat-header-cell *matHeaderCellDef>{{ langue.t('Réservé le') }}</th>
         <td mat-cell *matCellDef="let r; table: page.items" data-label="Réservé le">
           <div class="bib-cell">
-            <span class="bib-num">{{ r.date_reservation | date: 'd MMM y' }}</span>
+            <span class="bib-num">{{ r.date_reservation | dateLangue: 'd MMM y' }}</span>
             @if (r.statut === 'en_attente' || r.statut === 'prete') {
               <span class="bib-cell__sub bib-num">{{ anciennete(r) }}</span>
             }

@@ -98,7 +98,7 @@ export class LoginPage {
             void this.router.navigateByUrl(this.auth.profil());
             return;
           }
-          this.notifications.succes(traduireAvec('Bonjour {prenom} !', { prenom: u.prenom }));
+          this.notifications.succes(traduireAvec('Bonjour {prenom} !', { prenom: this.langue.nom(u.prenom, u.prenom_ar) }));
           void this.router.navigateByUrl(this.destination());
         },
         error: (err: unknown) => this.erreur.set(messageErreur(err)),

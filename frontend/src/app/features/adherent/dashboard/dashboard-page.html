@@ -1,5 +1,5 @@
 <header class="bib-page-header">
-  <p class="bib-eyebrow">{{ dateDuJour }}</p>
+  <p class="bib-eyebrow">{{ dateDuJour() }}</p>
   <h1>{{ langue.f('Bonjour {prenom} !', { prenom: langue.nom(auth.utilisateur()?.prenom ?? '', auth.utilisateur()?.prenom_ar) }) }}</h1>
   <p>{{ langue.t('Voici l’essentiel de votre activité à la bibliothèque.') }}</p>
 </header>
@@ -9,9 +9,8 @@
   <div class="bib-alert" data-ton="danger" role="alert">
     <mat-icon aria-hidden="true">warning</mat-icon>
     <p>
-      <strong>{{ pluriel(nbRetards(), 'livre') }} en retard.</strong>
-      Rapportez-{{ nbRetards() > 1 ? 'les' : 'le' }} au plus vite : chaque jour de retard est
-      facturé.
+      <strong>{{ pluriel(nbRetards(), 'livre') }} {{ langue.t('en retard') }}.</strong>
+      {{ nbRetards() > 1 ? langue.t('Rapportez-les au plus vite : chaque jour de retard est facturé.') : langue.t('Rapportez-le au plus vite : chaque jour de retard est facturé.') }}
     </p>
     <a mat-button routerLink="/espace/emprunts">{{ langue.t('Voir') }}</a>
   </div>
@@ -46,7 +45,7 @@
     lien="/espace/emprunts"
     [ton]="nbRetards() > 0 ? 'danger' : 'success'"
     [valeur]="nbRetards()"
-    [detail]="nbRetards() > 0 ? 'À rapporter rapidement' : 'Tout est en ordre'"
+    [detail]="nbRetards() > 0 ? langue.t('À rapporter rapidement') : langue.t('Tout est en ordre')"
     [chargement]="emprunts.isLoading()"
   />
   <app-stat-card

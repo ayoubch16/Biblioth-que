@@ -91,9 +91,9 @@
           <div class="bib-cell">
             <span class="bib-num">{{ joursRetard(a) }}</span>
             <span class="bib-cell__sub bib-num">
-              Prévu le {{ a.emprunt.date_retour_prevue | date: 'd MMM' }}
+              Prévu le {{ a.emprunt.date_retour_prevue | dateLangue: 'd MMM' }}
               @if (a.emprunt.date_retour_effective) {
-                · rendu le {{ a.emprunt.date_retour_effective | date: 'd MMM' }}
+                · rendu le {{ a.emprunt.date_retour_effective | dateLangue: 'd MMM' }}
               }
             </span>
           </div>

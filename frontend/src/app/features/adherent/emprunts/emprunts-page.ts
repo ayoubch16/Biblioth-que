@@ -10,7 +10,7 @@ import { AMENDE_PAR_JOUR, DUREE_EMPRUNT_JOURS } from '../../../core/config/app.c
 import { EmpruntService } from '../../../core/services/emprunt.service';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { ListSkeleton } from '../../../shared/components/skeleton/list-skeleton';
-import { PrixPipe } from '../../../shared/pipes/prix.pipe';
+import { formatPrix } from '../../../shared/pipes/prix.pipe';
 import { EmpruntItem } from '../components/emprunt-item';
 
 type Onglet = 'en_cours' | 'historique';
@@ -27,14 +27,12 @@ type Onglet = 'en_cours' | 'historique';
     EmpruntItem,
     EmptyState,
     ListSkeleton,
-    PrixPipe,
   ],
   template: `
     <header class="bib-page-header">
       <h1>{{ langue.t('Mes emprunts') }}</h1>
       <p>
-        Durée de prêt : {{ duree }} jours. Chaque jour de retard est facturé
-        {{ amendeJour | prix }}.
+        {{ langue.f('Durée de prêt : {duree} jours. Chaque jour de retard est facturé {amende}.', { duree, amende: prix(amendeJour) }) }}
       </p>
     </header>
 
@@ -45,9 +43,9 @@ type Onglet = 'en_cours' | 'historique';
       [attr.aria-label]="langue.t('Afficher les emprunts')"
       hideSingleSelectionIndicator
     >
-      <mat-button-toggle value="en_cours">En cours ({{ enCours().length }})</mat-button-toggle>
+      <mat-button-toggle value="en_cours">{{ langue.f('En cours ({n})', { n: enCours().length }) }}</mat-button-toggle>
       <mat-button-toggle value="historique"
-        >Historique ({{ historique().length }})</mat-button-toggle
+        >{{ langue.f('Historique ({n})', { n: historique().length }) }}</mat-button-toggle
       >
     </mat-button-toggle-group>
 
@@ -63,7 +61,7 @@ type Onglet = 'en_cours' | 'historique';
       <app-list-skeleton [nombre]="3" />
     } @else {
       <h2 class="visually-hidden">
-        {{ onglet() === 'en_cours' ? 'Emprunts en cours' : 'Historique des emprunts' }}
+        {{ onglet() === 'en_cours' ? langue.t('Emprunts en cours') : langue.t('Historique des emprunts') }}
       </h2>
       <ul class="bib-list">
         @for (e of affiches(); track e.id_emprunt) {
@@ -78,7 +76,7 @@ type Onglet = 'en_cours' | 'historique';
               >
                 <a mat-flat-button routerLink="/catalogue">
                   <mat-icon>menu_book</mat-icon>
-                  Explorer le catalogue
+                  {{ langue.t('Explorer le catalogue') }}
                 </a>
               </app-empty-state>
             } @else {
@@ -123,4 +121,5 @@ export class EmpruntsPage {
 
   protected readonly duree = DUREE_EMPRUNT_JOURS;
   protected readonly amendeJour = AMENDE_PAR_JOUR;
+  protected readonly prix = formatPrix;
 }
