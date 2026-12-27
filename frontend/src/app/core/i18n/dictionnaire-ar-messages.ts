@@ -368,4 +368,12 @@ export const DICTIONNAIRE_AR_MESSAGES: Record<string, string> = {
   "Marocaine": "مغربية",
   "Gérer les exemplaires": "إدارة النسخ",
   "Non renseigné": "غير مُدرج",
+  "Ce nom n’existe pas dans la bibliothèque.": "هذا الاسم غير موجود في المكتبة.",
+  "DH": "درهم",
+  "mise de côté, à retirer au comptoir": "محجوز، يُستلم من المكتبة",
+  "annulée": "ملغاة",
+  "honorée (livre emprunté)": "تمت (الكتاب مُعار)",
+  "Quels livres avez-vous dans un genre donné ?": "ما الكتب التي لديكم في نوع معيّن؟",
+  "Avez-vous des livres d’un auteur donné ?": "هل لديكم كتب لمؤلف معيّن؟",
+  "Catégorie inconnue": "تصنيف غير معروف",
 };

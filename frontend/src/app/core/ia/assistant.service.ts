@@ -96,7 +96,7 @@ const LANGUE_REPONSE: Record<Langue, { reponse: string; dates: string }> = {
   },
   ar: {
     reponse:
-      'Réponds uniquement en arabe, en quelques phrases, même si la question est écrite dans une autre langue. N’écris en français que les titres des livres.',
+      'Réponds uniquement en arabe, en quelques phrases, même si la question est écrite dans une autre langue. Écris les titres des livres et les noms des auteurs tels que les outils les donnent, en arabe.',
     dates: 'Écris les dates en arabe, au format « 12 ديسمبر 2026 ».',
   },
 };

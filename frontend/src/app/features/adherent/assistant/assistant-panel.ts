@@ -30,6 +30,8 @@ const SUGGESTIONS = [
   'Quand dois-je rendre mes livres ?',
   'Ai-je des amendes à payer ?',
   'Quels romans sont disponibles en ce moment ?',
+  'Quels livres avez-vous dans un genre donné ?',
+  'Avez-vous des livres d’un auteur donné ?',
 ];
 
 /** Questions proposées au visiteur non connecté. */
@@ -37,6 +39,8 @@ const SUGGESTIONS_VISITEUR = [
   'Avez-vous des romans de science-fiction ?',
   'Le Petit Prince est-il disponible ?',
   'Quels genres proposez-vous ?',
+  'Quels livres avez-vous dans un genre donné ?',
+  'Avez-vous des livres d’un auteur donné ?',
   'Quels livres sont en vente en ligne ?',
   'Comment réserver un livre ?',
   'Combien coûte un retard ?',

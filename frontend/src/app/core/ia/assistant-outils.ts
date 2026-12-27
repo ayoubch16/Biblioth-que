@@ -7,6 +7,8 @@ import {
   DEVISE_SYMBOLE,
   DUREE_EMPRUNT_JOURS,
 } from '../config/app.constants';
+import { traduire } from '../i18n/langue.service';
+import { titreDuLivre } from '../../shared/pipes/titre-livre.pipe';
 import { Amende, Categorie, Emprunt, Page, Reservation } from '../models';
 import { OutilIa } from './ia.model';
 import { TOUT, lireApi, outilsCatalogue } from './outils-catalogue';
@@ -69,7 +71,7 @@ export class AssistantOutils {
       size: TOUT,
     });
     return page.items.map((e) => ({
-      livre: e.livre.titre,
+      livre: titreDuLivre(e.livre),
       date_emprunt: e.date_emprunt,
       date_retour_prevue: e.date_retour_prevue,
       rendu_le: e.date_retour_effective,
@@ -83,17 +85,17 @@ export class AssistantOutils {
       size: TOUT,
     });
     return page.items.map((r) => ({
-      livre: r.livre.titre,
+      livre: titreDuLivre(r.livre),
       date_reservation: r.date_reservation,
-      statut: LIBELLES_RESERVATION[r.statut] ?? r.statut,
+      statut: LIBELLES_RESERVATION[r.statut] ? traduire(LIBELLES_RESERVATION[r.statut]) : r.statut,
     }));
   }
 
   private async mesAmendes() {
     const page = await lireApi<Page<Amende>>(this.http, API_PATHS.amendes.moi, { size: TOUT });
     return page.items.map((a) => ({
-      livre: a.emprunt.livre.titre,
-      montant: `${a.montant} ${DEVISE_SYMBOLE}`,
+      livre: titreDuLivre(a.emprunt.livre),
+      montant: `${a.montant} ${traduire(DEVISE_SYMBOLE)}`,
       payee: a.payee,
     }));
   }

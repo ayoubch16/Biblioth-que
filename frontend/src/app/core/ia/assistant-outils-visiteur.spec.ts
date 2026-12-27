@@ -23,6 +23,7 @@ describe('AssistantOutilsVisiteur', () => {
       'chercher_livres',
       'details_livre',
       'lister_categories',
+      'chercher_auteur_ou_editeur',
       'livres_en_vente',
     ]);
   });
