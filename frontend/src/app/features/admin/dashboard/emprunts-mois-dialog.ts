@@ -110,16 +110,22 @@ export interface EmpruntsMoisDialogData {
     </mat-dialog-actions>
   `,
   styles: `
+    [mat-dialog-title] {
+      margin-top: var(--bib-space-3);
+    }
     .chiffre {
       display: flex;
       align-items: baseline;
       gap: var(--bib-space-2);
       margin-bottom: var(--bib-space-3);
+      padding-top: var(--bib-space-2);
+      line-height: 1.6;
     }
     .chiffre__valeur {
       font-family: var(--bib-font-display);
       font-size: var(--bib-text-3xl);
       font-weight: 600;
+      line-height: 1.6;
       color: var(--viz-1);
     }
     .chiffre__unite,
