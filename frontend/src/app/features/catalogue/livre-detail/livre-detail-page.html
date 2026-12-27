@@ -95,7 +95,7 @@
           <div class="actions">
             <a mat-flat-button [routerLink]="['/admin/livres', l.id_livre, 'exemplaires']">
               <mat-icon>inventory_2</mat-icon>
-              Gérer les exemplaires
+              {{ langue.t('Gérer les exemplaires') }}
             </a>
           </div>
         } @else {
@@ -153,10 +153,10 @@
               @if (l.editeur; as e) {
                 {{ langue.nom(e.nom, e.nom_ar) }}
                 @if (e.pays) {
-                  <span class="bib-muted">({{ e.pays }})</span>
+                  <span class="bib-muted">({{ langue.t(e.pays) }})</span>
                 }
               } @else {
-                Non renseigné
+                {{ langue.t('Non renseigné') }}
               }
             </dd>
           </div>

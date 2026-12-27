@@ -74,11 +74,11 @@
             }
             @if (c.lignes.length > LIGNES_VISIBLES) {
               <li class="bib-cell__sub">
-                et {{ c.lignes.length - LIGNES_VISIBLES }} autre{{
-                  c.lignes.length - LIGNES_VISIBLES > 1 ? 's' : ''
-                }}
-                titre{{ c.lignes.length - LIGNES_VISIBLES > 1 ? 's' : '' }} ({{ nbArticles(c) }}
-                livres au total)
+                @if (c.lignes.length - LIGNES_VISIBLES > 1) {
+                  {{ langue.f('et {n} autres titres ({total} livres au total)', { n: c.lignes.length - LIGNES_VISIBLES, total: nbArticles(c) }) }}
+                } @else {
+                  {{ langue.f('et {n} autre titre ({total} livres au total)', { n: c.lignes.length - LIGNES_VISIBLES, total: nbArticles(c) }) }}
+                }
               </li>
             }
           </ul>

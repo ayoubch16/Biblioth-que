@@ -33,6 +33,10 @@ export interface LivreResume {
   id_categorie: number | null;
   /** Noms complets des auteurs, ex. ["Albert Camus"]. */
   auteurs: string[];
+  /** Version arabe du titre (facultative). */
+  titre_ar?: string | null;
+  /** Noms complets des auteurs en arabe, dans le même ordre que `auteurs`. */
+  auteurs_ar?: string[];
 }
 
 /** Version courte d'un utilisateur, intégrée dans les autres ressources. */

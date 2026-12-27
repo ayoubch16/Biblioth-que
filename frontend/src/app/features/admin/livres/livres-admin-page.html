@@ -101,7 +101,7 @@
           @if (l.prix_vente !== null) {
             <span class="bib-num">{{ l.prix_vente | prix }}</span>
             <span class="stock" [class.is-rupture]="l.stock_vente === 0"
-              >· stock {{ l.stock_vente }}</span
+              >· {{ langue.t('stock') }} {{ l.stock_vente }}</span
             >
           } @else {
             <span class="bib-muted">{{ langue.t('Non vendu') }}</span>

@@ -40,7 +40,8 @@
         <ng-container [matColumnDef]="champ.cle">
           <th mat-header-cell *matHeaderCellDef>{{ champ.libelle }}</th>
           <td mat-cell *matCellDef="let l; table: data" [attr.data-label]="champ.libelle">
-            {{ l.valeurs[champ.cle] ?? '—' }}
+            @let valeur = l.valeurs[champ.cle];
+            {{ valeur ? langue.t(valeur) : '—' }}
           </td>
         </ng-container>
       }

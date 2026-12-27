@@ -80,11 +80,15 @@ def obtenir_commande(db: Session, id_commande: int) -> Commande | None:
 
 
 def lister_commandes(db: Session, id_utilisateur: int | None) -> list[Commande]:
-    stmt = select(Commande.id_commande).order_by(Commande.id_commande.desc())
+    # Une seule requête, lignes et livres chargés en lot.
+    stmt = (
+        select(Commande)
+        .options(selectinload(Commande.lignes).selectinload(LigneCommande.livre).selectinload(Livre.auteurs))
+        .order_by(Commande.id_commande.desc())
+    )
     if id_utilisateur is not None:
         stmt = stmt.where(Commande.id_utilisateur == id_utilisateur)
-    ids = list(db.scalars(stmt).all())
-    return [_charger(db, i) for i in ids]
+    return list(db.scalars(stmt).all())
 
 
 def _livre_vendable(db: Session, id_livre: int, quantite: int) -> Livre:

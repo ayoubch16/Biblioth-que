@@ -10,7 +10,7 @@
     (click)="exporter()"
   >
     <mat-icon>download</mat-icon>
-    Exporter en CSV
+    {{ langue.t('Exporter en CSV') }}
     @if (fonds.hasValue()) {
       ({{ filtres().length }})
     }
@@ -142,7 +142,7 @@
           <td mat-cell *matCellDef="let x; table: items" data-label="Livre">
             <div class="bib-cell">
               <span class="bib-cell__main">{{ (x.livre | titreLivre) }}</span>
-              <span class="bib-cell__sub">{{ x.livre.auteurs.join(', ') }}</span>
+              <span class="bib-cell__sub">{{ auteursAffiches(x.livre, langue.estArabe()) }}</span>
             </div>
           </td>
         </ng-container>

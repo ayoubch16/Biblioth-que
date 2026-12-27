@@ -173,6 +173,9 @@ async function siAutorise<T>(lecture: Promise<T[]>): Promise<T[]> {
 }
 
 export async function chargerSnapshot(client: BackendClient, connecte: boolean): Promise<Snapshot> {
+  // Le catalogue est public : il part en même temps que la lecture du compte, sans l'attendre.
+  const livresEnVol = client.toutesLesPages<LivreBackend>('/catalogue/livres', false);
+  livresEnVol.catch(() => undefined);
   const moiBrut = connecte ? await client.get<UtilisateurBackend>('/compte/moi') : null;
   // Un compte au mot de passe temporaire n'a accès à rien d'autre qu'à son profil.
   const lecteur = moiBrut !== null && !moiBrut.doit_changer_mot_de_passe;
@@ -191,7 +194,7 @@ export async function chargerSnapshot(client: BackendClient, connecte: boolean):
     commandes,
     comptes,
   ] = await Promise.all([
-    client.toutesLesPages<LivreBackend>('/catalogue/livres', false),
+    livresEnVol,
     lecteur ? siAutorise(client.get<CategorieBackend[]>('/categories')) : vide<CategorieBackend>(),
     lecteur ? siAutorise(client.get<EditeurBackend[]>('/editeurs')) : vide<EditeurBackend>(),
     lecteur ? siAutorise(client.get<AuteurBackend[]>('/auteurs')) : vide<AuteurBackend>(),

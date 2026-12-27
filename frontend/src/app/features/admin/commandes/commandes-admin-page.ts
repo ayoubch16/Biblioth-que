@@ -132,7 +132,7 @@ export class CommandesAdminPage {
             titre: traduireAvec('Annuler la commande n° {id} ?', { id: c.id_commande }),
             message: traduireAvec('Les livres de {nom} seront remis en stock. Cette action est définitive.', { nom: nomComplet(c.utilisateur) }),
             confirmer: 'Annuler la commande',
-            annuler: 'Retour',
+            annuler: traduire('Retour'),
             danger: true,
           })
         : of(true);

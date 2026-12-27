@@ -1,7 +1,7 @@
 import { traduire, traduireAvec } from '../../../core/i18n/langue.service';
 import { nomComplet } from '../../../shared/pipes/nom-complet.pipe';
 import { NomCompletPipe } from '../../../shared/pipes/nom-complet.pipe';
-import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
+import { TitreLivrePipe, titreDuLivre } from '../../../shared/pipes/titre-livre.pipe';
 import { LangueService } from '../../../core/i18n/langue.service';
 import { formaterDate } from '../../../shared/pipes/date-langue.pipe';
 import {
@@ -262,7 +262,7 @@ export class PretForm {
         next: (e) => {
           const echeance = formaterDate(e.date_retour_prevue, 'd MMMM');
           this.notifications.succes(
-            traduireAvec('Prêt enregistré : « {titre} », à rendre le {echeance}.', { titre: e.livre.titre, echeance }),
+            traduireAvec('Prêt enregistré : « {titre} », à rendre le {echeance}.', { titre: titreDuLivre(e.livre), echeance }),
           );
           // L'adhérent reste sélectionné : on enchaîne avec le livre suivant.
           // resetForm (et non reset) remet aussi « submitted » à false : sinon le

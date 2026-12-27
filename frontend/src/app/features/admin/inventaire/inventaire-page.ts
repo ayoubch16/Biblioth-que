@@ -1,5 +1,5 @@
-import { LangueService } from '../../../core/i18n/langue.service';
-import { TitreLivrePipe } from '../../../shared/pipes/titre-livre.pipe';
+import { LangueService, langueCourante, traduire } from '../../../core/i18n/langue.service';
+import { TitreLivrePipe, titreDuLivre } from '../../../shared/pipes/titre-livre.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -183,19 +183,24 @@ export class InventairePage {
     this.pageIndex.set(e.pageIndex);
   }
 
+  /** Noms des auteurs d'un livre, en arabe si la langue est l'arabe et que les noms existent. */
+  protected auteursAffiches(l: { auteurs: string[]; auteurs_ar?: string[] }, arabe: boolean): string {
+    return (arabe && l.auteurs_ar?.length ? l.auteurs_ar : l.auteurs).join(', ');
+  }
+
   /** Exporte la liste filtrée (ou tout le fonds sans filtre). */
   protected exporter(): void {
     const lignes = this.filtres().map((x: Exemplaire) => [
       x.code_barre,
-      x.livre.titre,
-      x.livre.auteurs.join(', '),
+      titreDuLivre(x.livre),
+      this.auteursAffiches(x.livre, langueCourante() === 'ar'),
       x.livre.isbn,
       ETAT_EXEMPLAIRE[x.etat].libelle,
       STATUT_EXEMPLAIRE[x.statut].libelle,
     ]);
     telechargerCsv(
       `inventaire-${aujourdhui()}.csv`,
-      ['Code-barres', 'Titre', 'Auteurs', 'ISBN', 'État', 'Statut'],
+      [traduire('Code-barres'), traduire('Titre'), traduire('Auteurs'), traduire('ISBN'), traduire('État'), traduire('Statut')],
       lignes,
     );
   }

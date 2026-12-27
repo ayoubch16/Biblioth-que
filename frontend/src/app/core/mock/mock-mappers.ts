@@ -4,6 +4,7 @@
  */
 import {
   Amende,
+  Auteur,
   Commande,
   Emprunt,
   Exemplaire,
@@ -79,13 +80,18 @@ export function toLivreResume(db: MockDb, l: LivreRow): LivreResume {
   return {
     id_livre: l.id_livre,
     titre: l.titre,
+    titre_ar: l.titre_ar ?? null,
     isbn: l.isbn,
     id_categorie: l.id_categorie,
-    auteurs: l.auteurs
-      .map((id) => db.auteurs.find((a) => a.id_auteur === id))
-      .filter((a) => a !== undefined)
-      .map((a) => `${a.prenom} ${a.nom}`),
+    auteurs: auteursDuLivre(db, l).map((a) => `${a.prenom} ${a.nom}`),
+    auteurs_ar: auteursDuLivre(db, l).map((a) => `${a.prenom_ar ?? a.prenom} ${a.nom_ar ?? a.nom}`),
   };
+}
+
+function auteursDuLivre(db: MockDb, l: LivreRow): Auteur[] {
+  return l.auteurs
+    .map((id) => db.auteurs.find((a) => a.id_auteur === id))
+    .filter((a): a is Auteur => a !== undefined);
 }
 
 export const nbExemplairesDisponibles = (db: MockDb, idLivre: number) =>

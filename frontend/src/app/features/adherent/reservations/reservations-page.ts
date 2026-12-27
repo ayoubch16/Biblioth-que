@@ -1,4 +1,5 @@
-import { LangueService } from '../../../core/i18n/langue.service';
+import { LangueService, traduireAvec } from '../../../core/i18n/langue.service';
+import { titreDuLivre } from '../../../shared/pipes/titre-livre.pipe';
 import { traduire } from '../../../core/i18n/langue.service';
 import {
   ChangeDetectionStrategy,
@@ -54,7 +55,7 @@ export class ReservationsPage {
     this.confirm
       .confirmer({
         titre: 'Annuler la réservation ?',
-        message: `Votre réservation pour « ${r.livre.titre} » sera annulée.`,
+        message: traduireAvec('Votre réservation pour « {titre} » sera annulée.', { titre: titreDuLivre(r.livre) }),
         confirmer: 'Annuler la réservation',
         annuler: 'Conserver',
         danger: true,

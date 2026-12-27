@@ -153,11 +153,11 @@ export class ReservationsAdminPage {
       r,
       this.confirm.confirmer({
         titre: traduire('Remettre le livre ?'),
-        message: traduireAvec('Un prêt de « {titre} » sera enregistré pour {prenom} {nom}, à rendre dans {jours} jours.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom, jours: DUREE_EMPRUNT_JOURS }),
+        message: traduireAvec('Un prêt de « {titre} » sera enregistré pour {prenom} {nom}, à rendre dans {jours} jours.', { titre: titreDuLivre(r.livre), prenom: r.utilisateur.prenom, nom: r.utilisateur.nom, jours: DUREE_EMPRUNT_JOURS }),
         confirmer: traduire('Enregistrer le prêt'),
       }),
       'honoree',
-      traduireAvec('Prêt enregistré : « {titre} » remis à {prenom} {nom}.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
+      traduireAvec('Prêt enregistré : « {titre} » remis à {prenom} {nom}.', { titre: titreDuLivre(r.livre), prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
     );
   }
 
@@ -169,7 +169,7 @@ export class ReservationsAdminPage {
         message:
           r.statut === 'prete'
             ? traduireAvec('L’exemplaire mis de côté pour {prenom} {nom} sera remis en rayon.', { prenom: r.utilisateur.prenom, nom: r.utilisateur.nom })
-            : traduireAvec('La réservation de « {titre} » par {prenom} {nom} sera annulée.', { titre: r.livre.titre, prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
+            : traduireAvec('La réservation de « {titre} » par {prenom} {nom} sera annulée.', { titre: titreDuLivre(r.livre), prenom: r.utilisateur.prenom, nom: r.utilisateur.nom }),
         confirmer: traduire('Annuler la réservation'),
         annuler: traduire('Retour'),
         danger: true,
