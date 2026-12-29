@@ -62,15 +62,10 @@ def panier_actif(db: Session, id_utilisateur: int) -> Panier | None:
 
 
 def lister_paniers(db: Session, id_utilisateur: int | None) -> list[Panier]:
-    # Une seule requête, lignes et livres chargés en lot.
-    stmt = (
-        select(Panier)
-        .options(selectinload(Panier.lignes).selectinload(LignePanier.livre).selectinload(Livre.auteurs))
-        .order_by(Panier.id_panier.desc())
-    )
+    stmt = select(Panier.id_panier).order_by(Panier.id_panier.desc())
     if id_utilisateur is not None:
         stmt = stmt.where(Panier.id_utilisateur == id_utilisateur)
-    return list(db.scalars(stmt).all())
+    return [_charger(db, i) for i in db.scalars(stmt).all()]
 
 
 def creer_panier(db: Session, id_utilisateur: int) -> Panier:

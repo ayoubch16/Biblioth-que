@@ -80,15 +80,11 @@ def obtenir_commande(db: Session, id_commande: int) -> Commande | None:
 
 
 def lister_commandes(db: Session, id_utilisateur: int | None) -> list[Commande]:
-    # Une seule requête, lignes et livres chargés en lot.
-    stmt = (
-        select(Commande)
-        .options(selectinload(Commande.lignes).selectinload(LigneCommande.livre).selectinload(Livre.auteurs))
-        .order_by(Commande.id_commande.desc())
-    )
+    stmt = select(Commande.id_commande).order_by(Commande.id_commande.desc())
     if id_utilisateur is not None:
         stmt = stmt.where(Commande.id_utilisateur == id_utilisateur)
-    return list(db.scalars(stmt).all())
+    ids = list(db.scalars(stmt).all())
+    return [_charger(db, i) for i in ids]
 
 
 def _livre_vendable(db: Session, id_livre: int, quantite: int) -> Livre:
@@ -98,7 +94,7 @@ def _livre_vendable(db: Session, id_livre: int, quantite: int) -> Livre:
     if livre.prix_vente is None:
         raise LivrePrixManquant()
     if livre.stock_vente < quantite:
-        raise StockInsuffisant(f"Stock insuffisant pour « {livre.titre} » (disponible : {livre.stock_vente})")
+        raise StockInsuffisant(f"Stock insuffisant pour « {livre.titre_fr} » (disponible : {livre.stock_vente})")
     return livre
 
 
@@ -195,7 +191,7 @@ def modifier_ligne(db: Session, commande: Commande, ligne: LigneCommande, quanti
     delta = quantite - ligne.quantite
     if delta > 0 and ligne.livre.stock_vente < delta:
         raise StockInsuffisant(
-            f"Stock insuffisant pour « {ligne.livre.titre} » (disponible : {ligne.livre.stock_vente})"
+            f"Stock insuffisant pour « {ligne.livre.titre_fr} » (disponible : {ligne.livre.stock_vente})"
         )
     ligne.livre.stock_vente -= delta
     ligne.quantite = quantite

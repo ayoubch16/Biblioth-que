@@ -4,7 +4,7 @@ from sqlalchemy import engine_from_config, pool
 
 from alembic import context
 from src.core.config import settings
-from src.db import Base
+from src.db import DB_CONNECT_ARGS, Base
 import src.models  # noqa: F401  registers every table on Base.metadata
 
 config = context.config
@@ -12,7 +12,7 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Default: DATABASE_URL from .env. Override for one run with:
+# Default: DATABASE_URL from the env file for APP_ENV (.env.dev or .env.production). Override for one run with:
 #   uv run alembic -x url=sqlite:///some/file.db ...
 url = context.get_x_argument(as_dictionary=True).get("url", settings.DATABASE_URL)
 config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
@@ -36,6 +36,7 @@ def run_migrations_online() -> None:
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=DB_CONNECT_ARGS,
     )
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)

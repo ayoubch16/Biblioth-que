@@ -46,11 +46,10 @@ def obtenir_emprunt(db: Session, id_emprunt: int) -> Emprunt | None:
 
 
 def lister_emprunts(db: Session, id_utilisateur: int | None) -> list[Emprunt]:
-    # Une seule requête (amendes chargées en lot) au lieu d'une requête par emprunt.
-    stmt = select(Emprunt).options(selectinload(Emprunt.amendes)).order_by(Emprunt.id_emprunt)
+    stmt = select(Emprunt.id_emprunt).order_by(Emprunt.id_emprunt)
     if id_utilisateur is not None:
         stmt = stmt.where(Emprunt.id_utilisateur == id_utilisateur)
-    return list(db.scalars(stmt).all())
+    return [_charger(db, i) for i in db.scalars(stmt).all()]
 
 
 def creer_emprunt(db: Session, data: EmpruntCreate) -> Emprunt:

@@ -2,6 +2,7 @@ import secrets
 from dataclasses import dataclass
 
 from sqlalchemy import exists, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from src.core.roles import ROLE_SUPER_ADMIN
@@ -70,8 +71,8 @@ def trouver_par_email(db: Session, email: str) -> Utilisateur | None:
 def _creer(
     db: Session,
     *,
-    nom: str,
-    prenom: str,
+    nom_fr: str,
+    prenom_fr: str,
     email: str,
     mot_de_passe: str,
     role: Role,
@@ -84,8 +85,8 @@ def _creer(
         raise EmailDejaUtilise(email)
 
     utilisateur = Utilisateur(
-        nom=nom,
-        prenom=prenom,
+        nom_fr=nom_fr,
+        prenom_fr=prenom_fr,
         email=email,
         mot_de_passe_hash=hash_password(mot_de_passe),
         role=role,
@@ -103,8 +104,8 @@ def inscrire_adherent(db: Session, data: UtilisateurCreate) -> Utilisateur:
     """Self-registration. The user chooses their own password, so no forced change."""
     return _creer(
         db,
-        nom=data.nom,
-        prenom=data.prenom,
+        nom_fr=data.nom_fr,
+        prenom_fr=data.prenom_fr,
         email=data.email,
         mot_de_passe=data.mot_de_passe,
         role="adherent",
@@ -120,9 +121,9 @@ def _appliquer_filtres_utilisateurs(stmt, filtres: FiltresUtilisateurs, roles: f
         roles = roles & {filtres.role}
     stmt = stmt.where(Utilisateur.role.in_([RoleModele(r) for r in roles]))
     if filtres.nom:
-        stmt = stmt.where(Utilisateur.nom.icontains(filtres.nom, autoescape=True))
+        stmt = stmt.where(Utilisateur.nom_fr.icontains(filtres.nom, autoescape=True))
     if filtres.prenom:
-        stmt = stmt.where(Utilisateur.prenom.icontains(filtres.prenom, autoescape=True))
+        stmt = stmt.where(Utilisateur.prenom_fr.icontains(filtres.prenom, autoescape=True))
     if filtres.email:
         stmt = stmt.where(Utilisateur.email.icontains(filtres.email, autoescape=True))
     if filtres.telephone:
@@ -199,8 +200,8 @@ def creer_compte_temporaire(db: Session, data: CompteTemporaireCreate, role: Rol
     temporaire = generer_mot_de_passe_temporaire()
     utilisateur = _creer(
         db,
-        nom=data.nom,
-        prenom=data.prenom,
+        nom_fr=data.nom_fr,
+        prenom_fr=data.prenom_fr,
         email=data.email,
         mot_de_passe=temporaire,
         role=role,
@@ -208,6 +209,39 @@ def creer_compte_temporaire(db: Session, data: CompteTemporaireCreate, role: Rol
         pic_profile=data.pic_profile,
         doit_changer_mot_de_passe=True,
     )
+    return utilisateur, temporaire
+
+
+def creer_super_admin_initial(
+    db: Session, *, email: str, nom: str, prenom: str
+) -> tuple[Utilisateur, str] | None:
+    """Create the first super_admin with a generated temporary password, if no super_admin exists yet.
+
+    Returns the account and the plain password, which the caller shows once. Returns None when a
+    super_admin already exists or another worker created it first. The account must change its
+    password at first login. If the email already belongs to a non-super_admin account,
+    EmailDejaUtilise is raised so the conflict is visible.
+    """
+    deja_present = db.scalar(select(exists().where(Utilisateur.role == RoleModele.super_admin)))
+    if deja_present:
+        return None
+    temporaire = generer_mot_de_passe_temporaire()
+    try:
+        utilisateur = _creer(
+            db,
+            nom_fr=nom,
+            prenom_fr=prenom,
+            email=email,
+            mot_de_passe=temporaire,
+            role=ROLE_SUPER_ADMIN,
+            telephone=None,
+            pic_profile=None,
+            doit_changer_mot_de_passe=True,
+        )
+    except IntegrityError:
+        # Another worker inserted the same email at the same moment (unique index on email).
+        db.rollback()
+        return None
     return utilisateur, temporaire
 
 
