@@ -12,3 +12,6 @@ wheels/
 # Local environment files (contain secrets)
 .env
 .env.*
+
+# Tests
+.pytest_cache/

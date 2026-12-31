@@ -28,3 +28,14 @@ build-backend = "uv_build"
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+# Où pytest cherche les tests (dossier tests/).
+testpaths = ["tests"]
+# Ajoute la racine backend/ au chemin d'import, pour que "from src..." et "from tests..." marchent.
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
