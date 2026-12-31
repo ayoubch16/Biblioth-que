@@ -175,10 +175,10 @@ img {
   }
 }
 
-/* Arabe : police Lalezar pour les titres et le texte (les icônes gardent leur police). */
+/* Arabe : Reem Kufi pour les titres, Almarai pour le texte (les icônes gardent leur police). */
 html[lang='ar'] {
-  --bib-font-display: 'Lalezar', 'Tahoma', sans-serif;
-  --bib-font-body: 'Lalezar', 'Tahoma', sans-serif;
+  --bib-font-display: 'Reem Kufi', 'Almarai', 'Tahoma', sans-serif;
+  --bib-font-body: 'Almarai', 'Tahoma', sans-serif;
 }
 
 /* Icônes directionnelles : retournées en mode droite-à-gauche. */
